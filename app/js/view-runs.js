@@ -210,7 +210,7 @@ function runModal(existing = null, preset = {}) {
   const m = openModal({
     title: existing ? 'Edit playthrough' : 'New playthrough', wide: true,
     body: `<div class="form-grid">
-      <label class="field">Game <select class="select" name="game"><optgroup label="Paradox Interactive">${famOpts('paradox')}</optgroup><optgroup label="Total War">${famOpts('totalwar')}</optgroup><optgroup label="Wargames">${famOpts('wargame')}</optgroup></select></label>
+      <label class="field">Game <select class="select" name="game"><optgroup label="Paradox Interactive">${famOpts('paradox')}</optgroup><optgroup label="Total War">${famOpts('totalwar')}</optgroup><optgroup label="Wargames">${famOpts('wargame')}</optgroup><optgroup label="Strategy">${famOpts('strategy')}</optgroup><optgroup label="Sandbox">${famOpts('sandbox')}</optgroup></select></label>
       <label class="field">Status <select class="select" name="status">${RUN_STATUS.map((s) => `<option value="${s.k}" ${r.status === s.k ? 'selected' : ''}>${s.l}</option>`).join('')}</select></label>
       <label class="field">Title <input class="input" name="title" maxlength="120" value="${esc(r.title)}" placeholder="e.g. Byzantium Restored"></label>
       <label class="field">Nation / faction <input class="input" name="nation" maxlength="80" value="${esc(r.nation)}" placeholder="e.g. Byzantium, Julii, Oda"></label>
@@ -235,7 +235,7 @@ function runModal(existing = null, preset = {}) {
     // missions first for wargames, as 'm:<id>' so they never collide with achievement ids
     const mis = missionList(g).map((x) => ({ id: 'm:' + x.id, name: misLabel(x), desc: [(g.mGroup[x.group] || {}).n || 'Custom mission', x.desc].filter(Boolean).join(' · '), mis: x, done: isMDone(g.id, x.id) }));
     const ach = gameList(g).map((a) => ({ id: a.id, name: a.name, desc: a.desc, a, pct: a.pct, done: isUnlocked(g.id, a.id) }));
-    const list = (g.family === 'wargame' ? mis.concat(ach) : ach.concat(mis)).filter((x) => matches(`${x.name} ${x.desc}`, tQ.value));
+    const list = (gameDefaultTab(g) === 'missions' ? mis.concat(ach) : ach.concat(mis)).filter((x) => matches(`${x.name} ${x.desc}`, tQ.value));
     const sel = list.filter((a) => targets.has(a.id)), rest = list.filter((a) => !targets.has(a.id));
     m.querySelector('#tLabel').textContent = g.hasMis ? 'Target missions & achievements' : 'Target achievements';
     m.querySelector('#tList').innerHTML = sel.concat(rest).slice(0, 400).map((x) => `<label class="pick"><input type="checkbox" class="tchk" data-a="${esc(x.id)}" ${targets.has(x.id) ? 'checked' : ''} style="display:none">${x.mis ? misThumb(g, x.mis) : achThumb(g, x.a)}<div style="min-width:0;flex:1"><div><b>${esc(x.name)}</b> ${x.mis ? '<span class="chip acc" style="height:18px">Mission</span>' : ''} ${x.done ? `<span class="chip good" style="height:18px">${icon('check', 'sm')}</span>` : ''}</div><div class="d ellipsis">${esc(x.desc)}</div></div><span class="p">${x.pct != null ? x.pct + '%' : ''}</span><span class="tog ${targets.has(x.id) ? 'on' : ''}" style="width:28px;height:28px">${icon(targets.has(x.id) ? 'check' : 'plus', 'sm')}</span></label>`).join('') || '<div class="empty small">No matches</div>';

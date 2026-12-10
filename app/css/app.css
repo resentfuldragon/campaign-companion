@@ -210,6 +210,10 @@ input[type="range"] { accent-color: var(--accent); width: 100%; }
 .page-head h1 { font-size: 28px; font-weight: 650; }
 .page-head p { margin: 4px 0 0; color: var(--text-3); }
 .page-head .tools { margin-left: auto; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.page-head .tools { max-width: 100%; min-width: 0; }
+.page-head .tools .seg { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.page-head .tools .seg::-webkit-scrollbar { display: none; }
+.seg button { flex: none; white-space: nowrap; }
 .section-t { display: flex; align-items: center; gap: 10px; margin: 26px 2px 12px; font: 600 12px var(--font); text-transform: uppercase; letter-spacing: .14em; color: var(--text-3); }
 .section-t::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, var(--line), transparent); }
 .back { display: inline-flex; align-items: center; gap: 6px; color: var(--text-3); font-weight: 600; font-size: 12.5px; margin-bottom: 10px; }

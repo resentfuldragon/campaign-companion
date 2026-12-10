@@ -14,7 +14,7 @@ function viewGame(gid, tab) {
   const runs = S().runs.filter((r) => r.game === gid);
   const misTab = g.hasMis ? [['missions', 'Missions', missionList(g).length]] : [];
   const achTab = hasAchTab(g) || tab === 'achievements' ? [['achievements', g.official ? 'Achievements' : 'Challenges', gameList(g).length]] : [];
-  const tabs = [...(g.family === 'wargame' ? misTab.concat(achTab) : achTab.concat(misTab)), ['runs', 'Playthroughs', runs.length], ['codex', 'Codex', null], ['notes', 'Notes & goals', null]];
+  const tabs = [...(gameDefaultTab(g) === 'missions' ? misTab.concat(achTab) : achTab.concat(misTab)), ['runs', 'Playthroughs', runs.length], ['codex', 'Codex', null], ['notes', 'Notes & goals', null]];
   let body = '';
   if (tab === 'missions') body = gameMisTab(g);
   else if (tab === 'runs') body = gameRunsTab(g, runs);
@@ -28,7 +28,7 @@ function viewGame(gid, tab) {
       <div class="hero-in">
         <img class="hero-cover" src="${g.cover}" alt="">
         <div style="min-width:0;flex:1 1 280px">
-          <div class="row wrap" style="gap:6px;margin-bottom:10px"><span class="chip">${icon(FAMILY_IC[g.family] || 'shield', 'sm')} ${g.family_l}</span>${g.official ? '<span class="chip">Steam achievements</span>' : g.family === 'wargame' ? '<span class="chip">No Steam achievements</span>' : '<span class="chip acc">Unofficial challenges</span>'}${g.hasMis ? `<span class="chip acc">${icon('target', 'sm')} ${plural(g.mlist.length, 'mission')}</span>` : ''}</div>
+          <div class="row wrap" style="gap:6px;margin-bottom:10px"><span class="chip">${icon(FAMILY_IC[g.family] || 'shield', 'sm')} ${g.family_l}</span>${g.official ? '<span class="chip">Steam achievements</span>' : g.hasMis && !gameList(g).length ? '<span class="chip">No Steam achievements</span>' : '<span class="chip acc">Unofficial challenges</span>'}${g.hasMis ? `<span class="chip acc">${icon('target', 'sm')} ${plural(g.mlist.length, 'mission')}</span>` : ''}</div>
           <h1>${esc(g.title)}</h1>
           <div class="meta"><span>${icon('calendar', 'sm')} ${g.year}</span><span>${icon('clock', 'sm')} ${esc(g.era)}</span><span>${icon('user', 'sm')} ${esc(g.dev)}</span></div>
         </div>
@@ -132,7 +132,7 @@ function filteredMis(g) {
     if (f.status === 'planned' && !s.p) return false;
     if (f.group !== 'all' && m.group !== f.group) return false;
     if (f.side !== 'all' && (m.side || '') !== f.side) return false;
-    if (f.owned && m.group !== 'custom' && !dlcOwnedName(g, (g.mGroup[m.group] || {}).dlc)) return false;
+    if (f.owned && m.group !== 'custom' && !dlcOwnedName(g, m.dlc || (g.mGroup[m.group] || {}).dlc)) return false;
     if (f.q && !matches(`${m.name} ${m.side || ''} ${m.desc} ${(g.mGroup[m.group] || {}).n || ''} ${s.n || ''}`, f.q)) return false;
     return true;
   });
@@ -147,7 +147,7 @@ function gameMisTab(g) {
   const c = misCounts(g);
   const sides = [...new Set(missionList(g).map((m) => m.side).filter(Boolean))];
   const groups = g.mgroups.concat((S().customMis[g.id] || []).length ? [{ id: 'custom', n: 'Your missions' }] : []);
-  const hasDlc = g.mgroups.some((x) => x.dlc && x.dlc !== 'free');
+  const hasDlc = g.mgroups.some((x) => x.dlc && x.dlc !== 'free') || g.mlist.some((m) => m.dlc);
   return `<div class="toolbar-sentinel" id="achSentinel"></div><div class="toolbar" id="achToolbar">
       <div class="search-in">${icon('search', 'sm')}<input class="input pill" id="misQ" placeholder="Search missions, battles, places…" value="${esc(f.q)}" autocomplete="off"></div>
       <div class="seg" id="misStatus">${[['all', 'All'], ['todo', 'To do'], ['done', 'Done'], ['planned', 'Planned']].map(([k, l]) => `<button data-st="${k}" class="${f.status === k ? 'on' : ''}">${l} <span class="n">${c[k]}</span></button>`).join('')}</div>
@@ -232,7 +232,7 @@ function gameCodexTab(g) {
       </div>
     </div>
     <div class="panel pad">
-      <div class="panel-h"><h3>${g.family === 'wargame' ? 'How progress is tracked' : g.official ? 'Keeping achievements enabled' : 'About these challenges'}</h3></div>
+      <div class="panel-h"><h3>${g.hasMis ? 'How progress is tracked' : g.official ? 'Keeping achievements enabled' : 'About these challenges'}</h3></div>
       <ul>${(g.rules || []).map((r) => `<li>${esc(r)}</li>`).join('')}</ul>
       <div class="panel-h" style="margin-top:16px"><h3>Planning tips</h3></div>
       <ul>${(g.tips || []).map((r) => `<li>${esc(r)}</li>`).join('')}</ul>
@@ -254,7 +254,7 @@ function gameCodexTab(g) {
     <div class="panel pad">
       <div class="panel-h"><h3>DLC &amp; expansions</h3><span class="spacer"></span><label class="check small"><input type="checkbox" id="dlcExtra" ${showX ? 'checked' : ''}> Show cosmetic &amp; music</label></div>
       ${dlcs.length ? `<p class="small dim" style="margin:0 0 6px">Tick what you own. It's only a note for planning runs.</p><div class="dlc-list">${dlcs.map((d) => { const key = d.id || d.n; return `<label class="dlc check"><input type="checkbox" data-dlc="${esc(String(key))}" ${owned.has(String(key)) ? 'checked' : ''}><span>${esc(d.n)}${d.soon ? ' <span class="chip" style="height:18px">Upcoming</span>' : ''}</span><span class="d">${/^\d{4}-/.test(d.d) ? fmtDate(d.d) : esc(d.d || '')}</span></label>`; }).join('')}</div>`
-        : `<p class="small dim" style="margin:0">${g.family === 'totalwar' && ['empire', 'napoleon', 'med2'].includes(g.id) ? 'The Definitive Edition includes all of this game\'s DLC.' : g.family === 'wargame' ? 'This game has no DLC on Steam, or its expansions are already included.' : 'No DLC list available for this game.'}</p>`}
+        : `<p class="small dim" style="margin:0">${g.family === 'totalwar' && ['empire', 'napoleon', 'med2'].includes(g.id) ? 'The Definitive Edition includes all of this game\'s DLC.' : g.family !== 'paradox' ? 'This game has no DLC on Steam, or its expansions are already included.' : 'No DLC list available for this game.'}</p>`}
       ${g.dlc && g.dlc.length ? `<p class="tiny dim" style="margin:10px 0 0">From the Steam store, ${fmtDate(DATA.generated)}.</p>` : ''}
     </div>
   </div>`;

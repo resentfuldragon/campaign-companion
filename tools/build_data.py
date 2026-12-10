@@ -70,7 +70,9 @@ def build_missions(gid):
                 mid = grp['id'] + ':' + slug(name) + ('@' + slug(side) if side else '')
                 assert mid not in seen, mid
                 seen.add(mid)
-                rows.append([mid, name, desc, grp['id'], side, extra.get('c')])
+                row = [mid, name, desc, grp['id'], side, extra.get('c')]
+                if extra.get('dlc'): row.append(extra['dlc'])
+                rows.append(row)
     return groups, rows
 
 out = {'generated': datetime.date.today().isoformat(), 'games': []}
@@ -87,7 +89,7 @@ for g in GAMES:
         x = store.get(str(d))
         if not x: continue
         rd = x.get('release_date') or {}
-        dl.append({'id': d, 'n': short_dlc_series(x['name'], s['name']) if g['family'] == 'wargame' else short_dlc(x['name'], g['title']), 'd': iso(rd.get('date', '')), 'soon': bool(rd.get('coming_soon')),
+        dl.append({'id': d, 'n': short_dlc_series(x['name'], s['name']) if g['family'] in ('wargame', 'strategy', 'sandbox') else short_dlc(x['name'], g['title']), 'd': iso(rd.get('date', '')), 'soon': bool(rd.get('coming_soon')),
                    'x': bool(EXTRA.search(x['name']))})
     for n, dte in DLC_EXTRA.get(g['id'], []):
         if not any(r['n'] == n for r in dl): dl.append({'id': None, 'n': n, 'd': dte, 'soon': False, 'x': False})

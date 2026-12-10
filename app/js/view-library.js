@@ -16,7 +16,7 @@ function gameCard(g) {
   const hidden = isHidden(g.id);
   const showAch = !ms || g.official || s.total;
   const complete = (!showAch || (s.total && s.unlocked === s.total)) && (!ms || (ms.total && ms.done === ms.total));
-  const badge = !g.official ? (g.family === 'wargame' ? `<span class="chip badge" style="background:rgba(10,12,40,.6);color:#fff">${icon('target', 'sm')} Missions</span>` : '<span class="chip badge" style="background:rgba(10,12,40,.6);color:#fff">Unofficial goals</span>') : '';
+  const badge = !g.official ? (g.hasMis && !gameList(g).length ? `<span class="chip badge" style="background:rgba(10,12,40,.6);color:#fff">${icon('target', 'sm')} Missions</span>` : '<span class="chip badge" style="background:rgba(10,12,40,.6);color:#fff">Unofficial goals</span>') : '';
   return `<a class="game-card ${hidden ? 'dimmed' : ''}" href="#/game/${g.id}" style="--h:${g.hue}" title="${esc(g.title)}">
     <img src="${g.cover}" alt="" loading="lazy" decoding="async">
     ${badge}
@@ -55,7 +55,7 @@ function viewLibrary() {
     <div class="page-head">
       <div><h1>Library</h1><p>${GAMES.length} games · ${fmtNum(GAMES.reduce((a, g) => a + g.list.length, 0))} achievements and challenges · ${fmtNum(GAMES.reduce((a, g) => a + g.mlist.length, 0))} missions, all stored offline</p></div>
       <div class="tools">
-        <div class="seg">${[['all', 'All'], ['paradox', 'Paradox'], ['totalwar', 'Total War'], ['wargame', 'Wargames']].map(([k, l]) => `<button data-lib-fam="${k}" class="${libUI.family === k ? 'on' : ''}">${l}</button>`).join('')}</div>
+        <div class="seg">${[['all', 'All'], ['paradox', 'Paradox'], ['totalwar', 'Total War'], ['wargame', 'Wargames'], ['strategy', 'Strategy'], ['sandbox', 'Sandbox']].map(([k, l]) => `<button data-lib-fam="${k}" class="${libUI.family === k ? 'on' : ''}">${l}</button>`).join('')}</div>
         <select class="select pill" id="libSort">${[['progress', 'Sort: Progress'], ['name', 'Sort: Name'], ['year', 'Sort: Newest'], ['count', 'Sort: Most content']].map(([k, l]) => `<option value="${k}" ${libUI.sort === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
         ${hiddenCount ? `<button class="btn sm ${libUI.showHidden ? '' : 'ghost'}" id="libHidden">${icon(libUI.showHidden ? 'eye' : 'eyeoff', 'sm')} ${hiddenCount} hidden</button>` : ''}
       </div>
@@ -63,10 +63,15 @@ function viewLibrary() {
     ${fam('paradox', 'Paradox Interactive', 'crown')}
     ${fam('totalwar', 'Total War · Historical', 'shield')}
     ${fam('wargame', 'Wargames · Eugen Systems', 'target', 'eugen')}
+    ${fam('wargame', 'Wargames · Graviteam Tactics', 'target', 'graviteam')}
     ${fam('wargame', 'Wargames · Gates of Hell', 'target', 'goh')}
     ${fam('wargame', 'Wargames · Combat Mission', 'target', 'cm')}
     ${fam('wargame', 'Wargames · Strategic Command', 'target', 'sc')}
-    ${fam('wargame', 'Wargames · Sea Power', 'target', 'seapower')}
+    ${fam('wargame', 'Wargames · More', 'target', 'more')}
+    ${fam('strategy', 'Strategy · Civilization', 'globe', 'civ')}
+    ${fam('strategy', 'Strategy · Historical 4X', 'globe', 'hist')}
+    ${fam('sandbox', 'Sandbox · Mount & Blade', 'castle', 'mb')}
+    ${fam('sandbox', 'Sandbox · Colony & city builders', 'castle', 'colony')}
     ${!list.length ? `<div class="empty">${icon('library')}<h4>Nothing to show</h4><p>All games in this filter are hidden. Show them again from Settings.</p></div>` : ''}
   </div>`;
 }

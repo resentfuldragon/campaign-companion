@@ -5,9 +5,9 @@
 const DATA = window.PC_DATA || { games: [] };
 const GAMES = DATA.games;
 const GAME = {};
-const FAMILY_L = { paradox: 'Paradox Interactive', totalwar: 'Total War', wargame: 'Wargames' };
-const FAMILY_IC = { paradox: 'crown', totalwar: 'shield', wargame: 'target' };
-const SERIES_L = { eugen: 'Eugen Systems', cm: 'Combat Mission', goh: 'Gates of Hell', seapower: 'Sea Power', sc: 'Strategic Command' };
+const FAMILY_L = { paradox: 'Paradox Interactive', totalwar: 'Total War', wargame: 'Wargames', strategy: 'Strategy', sandbox: 'Sandbox' };
+const FAMILY_IC = { paradox: 'crown', totalwar: 'shield', wargame: 'target', strategy: 'globe', sandbox: 'castle' };
+const SERIES_L = { eugen: 'Eugen Systems', cm: 'Combat Mission', goh: 'Gates of Hell', graviteam: 'Graviteam Tactics', sc: 'Strategic Command', civ: 'Civilization', hist: 'Historical 4X', mb: 'Mount & Blade', colony: 'Colony & city builders' };
 const MKIND_L = { campaign: 'Campaign', mission: 'Mission', battle: 'Battle', skirmish: 'Skirmish', conquest: 'Conquest', tutorial: 'Tutorial', custom: 'Custom' };
 for (const g of GAMES) {
   g.official = g.official !== false;
@@ -16,10 +16,10 @@ for (const g of GAMES) {
   g.groupName = Object.fromEntries((g.groups || []).map((x) => [x.id, x.name]));
   g.cover = `assets/covers/${g.appid}_capsule.jpg`;
   g.heroImg = `assets/covers/${g.appid}_hero.jpg`;
-  g.family_l = g.family === 'wargame' ? (SERIES_L[g.series] || FAMILY_L.wargame) : FAMILY_L[g.family];
+  g.family_l = g.series === 'more' ? g.dev : SERIES_L[g.series] || FAMILY_L[g.family];
   g.mgroups = g.mgroups || [];
   g.mGroup = Object.fromEntries(g.mgroups.map((x) => [x.id, x]));
-  g.mlist = (g.mis || []).map((r) => ({ id: r[0], name: r[1], desc: r[2], group: r[3], side: r[4] || null, c: r[5] || null }));
+  g.mlist = (g.mis || []).map((r) => ({ id: r[0], name: r[1], desc: r[2], group: r[3], side: r[4] || null, c: r[5] || null, dlc: r[6] || null }));
   g.mById = Object.fromEntries(g.mlist.map((m) => [m.id, m]));
   g.hasMis = g.mlist.length > 0;
   GAME[g.id] = g;
@@ -28,7 +28,7 @@ const achIcon = (g, a) => (a && a.icon ? `assets/ach/${g.appid}/${a.icon}` : nul
 function achThumb(g, a, cls = '') {
   const src = achIcon(g, a);
   if (src) return `<img class="${cls}" src="${src}" alt="" loading="lazy" decoding="async">`;
-  const ic = a && a.custom ? 'pen' : a && a.mis ? 'target' : g.family === 'paradox' ? 'crown' : g.family === 'wargame' ? 'target' : 'swords';
+  const ic = a && a.custom ? 'pen' : a && a.mis ? 'target' : g.family === 'totalwar' ? 'swords' : FAMILY_IC[g.family] || 'swords';
   return `<div class="ph ${cls}" style="--h:${g.hue}">${icon(ic)}</div>`;
 }
 

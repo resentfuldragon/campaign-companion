@@ -286,7 +286,7 @@ function misRow(g, m) {
   const n = m.c ? clamp(s.c || 0, 0, 99999) : 0;
   return `<div class="mis ${done ? 'u' : ''} ${m.c ? 'counter' : ''}" data-g="${g.id}" data-m="${esc(m.id)}" data-action="open-mis" tabindex="0" style="--h:${g.hue}">
     <div class="mis-body">
-      <div class="mis-name"><span>${esc(m.name)}</span>${m.side ? `<span class="chip side">${esc(m.side)}</span>` : ''}</div>
+      <div class="mis-name"><span>${esc(m.name)}</span>${m.side ? `<span class="chip side">${esc(m.side)}</span>` : ''}${m.dlc ? `<span class="chip side ${dlcOwnedName(g, m.dlc) ? '' : 'dim'}" title="${dlcOwnedName(g, m.dlc) ? 'DLC' : 'DLC not ticked as owned in the Codex tab'}">DLC</span>` : ''}</div>
       ${m.desc ? `<div class="mis-desc clamp2">${esc(m.desc)}</div>` : ''}
       ${m.c ? `<div class="mis-count">${progressBar((n / m.c) * 100, 'thin blue')}<span class="num small">${n} / ${m.c}</span></div>` : ''}
       ${done || s.r || s.n || s.pt || m.custom ? `<div class="ach-tags">

@@ -179,7 +179,7 @@ function welcome() {
   openModal({
     title: 'Welcome to Campaign Companion',
     body: `<div class="col" style="gap:14px">
-      <p class="muted" style="margin:0">Your offline tracker for ${GAMES.filter((g) => g.family === 'paradox').length} Paradox games, ${GAMES.filter((g) => g.family === 'totalwar').length} historical Total War games and ${GAMES.filter((g) => g.family === 'wargame').length} wargames. It holds ${fmtNum(GAMES.reduce((a, g) => a + g.list.length, 0))} achievements and challenges plus ${fmtNum(GAMES.reduce((a, g) => a + g.mlist.length, 0))} missions and campaigns, so it never needs the internet or access to your game files.</p>
+      <p class="muted" style="margin:0">Your offline tracker for ${GAMES.length} games: ${GAMES.filter((g) => g.family === 'paradox').length} Paradox, ${GAMES.filter((g) => g.family === 'totalwar').length} historical Total War, ${GAMES.filter((g) => g.family === 'wargame').length} wargames, ${GAMES.filter((g) => g.family === 'strategy').length} strategy and ${GAMES.filter((g) => g.family === 'sandbox').length} sandbox games. It holds ${fmtNum(GAMES.reduce((a, g) => a + g.list.length, 0))} achievements and challenges plus ${fmtNum(GAMES.reduce((a, g) => a + g.mlist.length, 0))} missions and campaigns, so it never needs the internet or access to your game files.</p>
       <div class="form-grid">
         <label class="field">What should we call you? <input class="input" name="name" maxlength="60" placeholder="Commander"></label>
         <label class="field"><span class="lbl-row">Channel / handle <span class="hint">optional</span></span><input class="input" name="handle" maxlength="60" placeholder="@yourchannel"></label>

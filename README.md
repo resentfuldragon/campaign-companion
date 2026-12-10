@@ -1,6 +1,6 @@
 # Campaign Companion
 
-An offline achievement tracker, mission checklist and playthrough journal for Paradox grand strategy, historical Total War and tactical/operational wargames, with a frosted-glass (glassmorphism) interface.
+An offline achievement tracker, mission checklist and playthrough journal for Paradox grand strategy, historical Total War, wargames, Civilization, Mount & Blade and colony builders, with a frosted-glass (glassmorphism) interface.
 
 Every achievement, mission list, icon, rarity figure and wiki note is baked into the app. It never connects to the internet and never reads your game installs or Steam account. You tick things off yourself.
 
@@ -49,7 +49,7 @@ Download the source (**Code → Download ZIP**) and open `app/index.html` in Edg
 
 ## What's inside
 
-**43 games, 2,626 achievements and challenges, 384 missions**
+**68 games, 4,395 achievements and challenges, 547 missions**
 
 ### Paradox and Total War
 
@@ -73,10 +73,12 @@ Download the source (**Code → Download ZIP**) and open `app/index.html` in Edg
 | Total War: Three Kingdoms | 99 Steam achievements |
 | A Total War Saga: Troy | 69 Steam achievements |
 | Total War: Pharaoh (incl. Dynasties) | 76 Steam achievements |
+| Imperator: Rome | 72 Steam achievements |
+| Stellaris | 226 Steam achievements |
 
 ### Wargames
 
-Wargames get a **Missions** tab: campaigns, operations, historical battles and scenarios to tick off. Games that also have Steam achievements keep them in their own **Achievements** tab, so the two are never mixed. Each game page shows two progress rings, one for each.
+Wargames (and RimWorld, Manor Lords and Civ IV) get a **Missions** tab: campaigns, operations, historical battles and scenarios to tick off. Games that also have Steam achievements keep them in their own **Achievements** tab, so the two are never mixed. Each game page shows two progress rings, one for each.
 
 | Game | Missions | Steam achievements |
 |---|---|---|
@@ -89,6 +91,29 @@ Wargames get a **Missions** tab: campaigns, operations, historical battles and s
 | Combat Mission (10 titles, from Beyond Overlord to Cold War) | named campaigns plus scenario counters you tick up (e.g. "Scenarios 12 / 40") | — |
 | Sea Power (early access) | 5 campaigns and 27 single missions | — |
 | Strategic Command (8 titles, incl. Classic editions) | campaigns and DLC campaigns (e.g. Empires in Turmoil, Battles for Ypres) | — |
+| Graviteam Tactics: Operation Star | 8 base operations (counter) + 7 add-on operations, each tagged with its DLC | 31 |
+| Graviteam Tactics: Mius-Front | 4 base operations (counter) + 30 add-on operations, each tagged with its DLC | 39 |
+| Broken Arrow | 19 campaign missions (11 US, 8 Russian) | 84 |
+| The Great War: Western Front | Campaign for each side, Siege of Paris, 7 Historic Battles | 12 |
+| Grand Tactician: The Civil War | 5 campaign starts and 16 historical battles, each for Union and Confederacy, plus Whiskey & Lemons | — |
+| Rule the Waves 3 | a campaign for each of the 10 navies and each of the 4 start years | — |
+
+### Strategy and sandbox
+
+| Game | Tracked |
+|---|---|
+| Civilization III Complete | 10 unofficial challenges |
+| Civilization IV | 10 unofficial challenges + 11 Beyond the Sword scenarios |
+| Civilization IV: Colonization | 8 unofficial challenges |
+| Civilization V / VI / VII / Beyond Earth | 286 / 320 / 47 / 90 Steam achievements |
+| Imperiums: Greek Wars | 138 Steam achievements |
+| Aggressors: Ancient Rome | 103 Steam achievements |
+| Mount & Blade | 12 unofficial challenges |
+| Mount & Blade: Warband / With Fire & Sword / II: Bannerlord | 80 / 21 / 50 Steam achievements |
+| RimWorld | 8 scenarios and 5 endings as missions (DLC tagged) |
+| Manor Lords | 11 Steam achievements + 5 scenarios and 6 maps as missions |
+| Norland | 25 Steam achievements |
+| Going Medieval | 94 Steam achievements |
 
 **Features**
 
@@ -167,6 +192,6 @@ tools/          data-refresh scripts and the raw snapshot they build from
 
 - Achievement names, descriptions, icons and global unlock rates: Steam (snapshot 10 Dec 2026).
 - Europa Universalis V starting conditions, requirements, notes and difficulty ratings: [Europa Universalis 5 Wiki](https://eu5.paradoxwikis.com/Achievements), CC BY-SA 3.0.
-- Wargame mission lists: the games' Steam store pages and the WARNO, Steel Division, Wargame and Gates of Hell community wikis.
+- Mission lists: the games' Steam store pages and news posts, Steam community guides, and the WARNO, Steel Division, Wargame, Gates of Hell, Grand Tactician, RimWorld and Manor Lords community wikis.
 - Fonts: Plus Jakarta Sans and Outfit (SIL Open Font License).
-- Not affiliated with Paradox Interactive, Creative Assembly, SEGA, Eugen Systems, Battlefront, Slitherine/Matrix Games, Fury Software, Barbedwire Studios, Digitalmindsoft, Triassic Games, MicroProse or Valve. Game names and art belong to their owners. This is a personal companion tool.
+- Not affiliated with Paradox Interactive, Creative Assembly, SEGA, Firaxis, 2K, TaleWorlds, Ludeon Studios, Slavic Magic, Hooded Horse, Graviteam, Steel Balalaika, Petroglyph, Frontier Foundry, Grand Engineer Corps, Naval Warfare Simulations, Kube Games, Foxy Voxel, Long Jaunt, Eugen Systems, Battlefront, Slitherine/Matrix Games, Fury Software, Barbedwire Studios, Digitalmindsoft, Triassic Games, MicroProse or Valve. Game names and art belong to their owners. This is a personal companion tool.

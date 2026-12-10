@@ -311,6 +311,184 @@ SCCWW1 = [dict(id='base', n='Campaigns', k='campaign', d='', items=[
     ('The Great War', 'The flagship campaign, from the German offensive into France in August 1914.'),
     ('Breakthrough! scenarios', 'The extra scenarios from the included Breakthrough! expansion.')])]
 
+# ------------------------------------------------------------------ batch 3
+def _ops(rows):
+    return [(n, d, {'dlc': n}) for n, d in rows]
+
+GTOS = [
+    dict(id='base', n='Operation Star', k='campaign', d='The base game: eight operations for the Red Army and Wehrmacht around Kharkov in early 1943.', items=[
+        ('Base-game operations', 'Kharkov, February – March 1943. Tick one off for each operation you finish.', {'c': 8})]),
+    dict(id='ef', n='Eastern Front add-ons', k='campaign', d='Each add-on is a separate DLC on Steam.', items=_ops([
+        ('Volokonovka 1942', 'Summer 1942, Operation Blau: new operations for the Red Army and Wehrmacht around Volokonovka.'),
+        ('Shilovo 1942', 'July 1942 on the Voronezh front: two operations for the Red Army and Wehrmacht.'),
+        ('Sokolovo 1943', 'March 1943: the 1st Czechoslovak Battalion fighting with the Red Army near Sokolovo.'),
+        ('Krasnaya Polyana 1943', 'Hold Krasnaya Polyana and break out of the encirclement near Zmiyev, en route to Kharkov.'),
+    ])),
+    dict(id='cw', n='Cold War add-ons', k='campaign', d='Post-war conflicts and one alternative history.', items=_ops([
+        ('Zhalanashkol 1969', 'August 1969: Soviet border guards against the People\'s Liberation Army at Lake Zhalanashkol.'),
+        ('Operation Hooper', 'Angola, around Cuito Cuanavale.'),
+        ('Shield of the Prophet', 'Alternative history of the Soviet invasion of Afghanistan in 1979.'),
+    ])),
+]
+GTMF = [
+    dict(id='base', n='Mius-Front', k='campaign', d='The base game: four large-scale operations for the Red Army and Wehrmacht.', items=[
+        ('Base-game operations', 'Tick one off for each of the four base-game operations you finish.', {'c': 4})]),
+    dict(id='ef', n='Eastern Front add-ons', k='campaign', d='Each add-on is a separate DLC on Steam, listed here in release order.', items=_ops([
+        ('Dawn of Blau', 'Summer 1942, the first days of Operation Blau on the Oskol river. Two operations.'),
+        ('Croatian Legion', 'Summer 1942 on the Oskol: Soviet 13th Tank Corps against the Croatian 369th Infantry Regiment.'),
+        ('Drive on Voronezh', '4 July 1942: German 24th Panzer Division crosses the Don towards Voronezh.'),
+        ('Final Offensive', '4th Guards Mechanized Corps breaks through near Kalinovka.'),
+        ('Black Snow', 'Soviet 8th Army attacks German 223rd Infantry Division positions near Karbusel.'),
+        ('Raid', 'German 320th Infantry Division tries to break out to Kharkov, with LSAH coming to the rescue.'),
+        ('Under the Cruel Star', 'February 1943, south of Kharkov: 6th Guards Cavalry Corps behind enemy lines.'),
+        ('Against the Tide', 'August 1943, south-west of Kharkov: 5th Guards Tank Army against Panther-reinforced defences.'),
+        ('Fateful Strike', 'May 1942: the finale of the Soviet offensive on Kharkov.'),
+        ('Furtive Spring', 'Soviet 38th Army crosses the Northern Donets around Chuguev and Andreevka.'),
+        ('Grim of Death', 'Soviet 8th Army attacks German 96th Infantry Division on the Mga river near Vinyagolovo.'),
+        ('Strong Point', 'Soviet 232nd Rifle Division forces the Don near the Veduga against German 387th Infantry Division.'),
+        ('Dark Forest', 'Soviet 53rd Army fights German 11th Army Corps in the forests west of Kharkov.'),
+        ('Edge of Storm', 'Soviet 38th Army makes a fighting retreat south of Kharkov.'),
+        ('Typhoon Rising', '30 September 1941: the start of Operation Typhoon near Glukhov.'),
+        ('Cold Spring', 'May 1942: Soviet 38th Army attacks towards Kharkov.'),
+        ('Raging Bridgehead', '8 August 1941: German 1st Panzer Division attacks the bridgehead near Bolshoi Sabsk.'),
+        ('Pivot Point', 'Mid-December 1942: Soviet 44th Army pushes German 3rd Panzer Division back from Ischerskaya.'),
+        ('Predators in the Mist', 'September 1943: Army Detachment Kempf withdraws from Kharkov, pursued by 1st Mechanized Corps.'),
+        ('Bird Grove', 'September 1942: Soviet 38th Army attacks towards Olkhovatka near Voronezh.'),
+        ('Counter Blow', 'November 1941: Soviet 4th Army counter-attacks at Tikhvin.'),
+        ('Don Bend', 'Summer 1942: German troops push for the Don crossings near Kalach.'),
+        ('Stalemate on Donets', '17 – 27 July 1943: the Izyum-Barvenkovo offensive.'),
+        ('The Far Escape', '1941: Belov\'s cavalry-mechanized group tries to reach the forces encircled near Kiev.'),
+        ('Treacherous Lakes', 'Late 1942: Soviet troops break through at the Sarpinskie Lakes south of Stalingrad.'),
+    ])),
+    dict(id='cw', n='Cold War add-ons', k='campaign', d='Sino-Soviet border clashes, the Angolan Bush War and the Iran–Iraq War.', items=_ops([
+        ('Tielieketi Incident', 'August 1969: border clash between China and the Soviet Union.'),
+        ('Operation Moduler', '1987, Angolan Bush War: SADF and UNITA attack the Angolan 47th Brigade.'),
+        ('The Day of the Olifant', '1987, Angolan Bush War: two SADF battlegroups attack near Cuito Cuanavale.'),
+        ("Leopard's Leap", '1987, Angolan Bush War: SADF/SWATF ambush the Angolan 21st Brigade.'),
+        ('Operation Victory', 'January 1981: Operation Nasr, the first major Iranian counter-offensive of the Iran–Iraq War.'),
+    ])),
+]
+BROKENARROW = [
+    dict(id='us', n='US campaign', k='mission', d='Eleven missions, from a Baltic exercise to open war over Kaliningrad.', items=[
+        ('Show Time', 'The largest-ever military exercise in the Baltic States is about to begin.'),
+        ('Peacekeeper', 'Tension escalates rapidly between NATO and Russia.'),
+        ('Airbase Heist', 'Take control of Chkalovsk air base with an airdrop.'),
+        ('The Big Wave', 'Assault the port of Baltiysk from the sea.'),
+        ('Tracked and Furious', 'Punch through towards Kaliningrad with an armoured fist.'),
+        ('We Own the Night', 'Delta Force operators are sent into Kaliningrad.'),
+        ('Vampires', 'The Marine Expeditionary Unit sails to Riga with General Bennet on board.'),
+        ('Heavy Rain', 'Take out the 152nd Missile Brigade at Chernyakhovsk.'),
+        ('Hunting Season', 'Hit the overextended Russian supply lines with 101st Airborne helicopters.'),
+        ('With a Little Help from Our Friends', 'A warm welcome to our German allies and their Leopard 2 tanks.'),
+        ('Broken Arrow', 'Desperate times call for desperate measures.'),
+    ]),
+    dict(id='ru', n='Russian campaign', k='mission', d='Eight missions across Estonia, Lithuania and Latvia.', items=[
+        ('Papers Please', 'Cross the border at Narva.'),
+        ('Blackout', 'Take control of the Ignalina nuclear power plant.'),
+        ('Operation Cold Harbour', 'Cut off the retreating Estonian forces with a sea landing before they reach Tallinn.'),
+        ('Self Service', 'The Russian advance has stalled for lack of fuel.'),
+        ('Forbidden Waters', 'The US Marines must be landing somewhere, and Pärnu is the obvious place.'),
+        ('Search & Rescue', 'Russian troops have reached Jelgava but lost their commander.'),
+        ('The Ride of the VDV', 'Take Riga airport with airdropped VDV.'),
+        ("Road to Fiddler's Green", 'The US Marine fleet has been found.'),
+    ]),
+]
+TGWWF = [
+    dict(id='campaign', n='Campaign', k='campaign', d='The 1914 – 1919 campaign: a turn-based theatre map with real-time battles.', sides=['Allies', 'Central Powers'], items=[
+        ('The Great War', 'Win the war on the Western Front.')]),
+    dict(id='paris', n='Siege of Paris', k='campaign', dlc='free', d='Extra campaign added in update 2.1.3.', items=[
+        ('Siege of Paris', 'Alternative campaign around Paris.')]),
+    dict(id='historic', n='Historic Battles', k='battle', d='Scenario battles with bronze, silver and gold medals. Some put you in charge of the Allies, some of the Central Powers.', items=[
+        ('Second Battle of Ypres', '1915, Flanders.'),
+        ('Champagne', 'Champagne region, France.'),
+        ('Verdun', '1916.'),
+        ('The Somme', '1916.'),
+        ('Passchendaele', '1917, Flanders.'),
+        ('Cantigny', '1918, the first major American offensive of the war.'),
+        ('Vimy Ridge', '1917. Added in the August 2023 update; you command the Allied forces.'),
+    ]),
+]
+_GT_BATTLES = [
+    ('1st Manassas', '21 July 1861 · First Bull Run · brigade scale'),
+    ("Wilson's Creek", '10 August 1861 · regiment scale'),
+    ('Pea Ridge', '7 March 1862 · brigade scale'),
+    ('Glorieta Pass', '28 March 1862 · company and regiment scale'),
+    ('Shiloh', '6 April 1862 · brigade scale'),
+    ('2nd Manassas', '28 August 1862 · Second Bull Run · brigade scale'),
+    ('Antietam', '17 September 1862 · brigade scale'),
+    ('Perryville', '8 October 1862 · brigade scale'),
+    ('Chancellorsville', '1 May 1863 · brigade scale'),
+    ('Gettysburg', '1 July 1863 · brigade scale'),
+    ('Chickamauga', '18 September 1863 · brigade scale'),
+    ('Olustee', '20 February 1864 · regiment scale'),
+    ('Wilderness', '5 May 1864 · brigade scale'),
+    ('New Market', '15 May 1864 · regiment scale'),
+    ('Bentonville', '19 March 1865 · brigade scale'),
+    ('Appomattox', '8 April 1865 · special surrender rules for the Confederate army'),
+]
+GTCW = [
+    dict(id='campaign', n='Campaigns', k='campaign', sides=['Union', 'Confederacy'], d='Five start dates, each playable as either side.', items=[
+        ('Spring 1861', 'Starts 23 February 1861, before the war breaks out.'),
+        ('Summer 1861', 'Starts 8 June 1861, weeks before First Manassas.'),
+        ('Spring 1862', 'Starts 21 March 1862.'),
+        ('Spring 1863', 'Starts 10 May 1863, after Chancellorsville: the Gettysburg campaign.'),
+        ('Spring 1864', 'Starts 1 May 1864: the Overland campaign and Sherman\'s March to the Sea.')]),
+    dict(id='battles', n='Historical battles', k='battle', sides=['Union', 'Confederacy'], d='Stand-alone battles, each playable as either side. Add any newer ones as custom missions.', items=_GT_BATTLES),
+    dict(id='wl', n='Whiskey & Lemons', k='campaign', dlc='Whiskey & Lemons', sides=['Union', 'Confederacy'], d='Career mode and a regiment-scale Eastern Theater campaign.', items=[
+        ('Eastern Theater regimental campaign', 'Regiment-level campaign from South Carolina to Ohio and New York City.'),
+        ('Career mode', 'Create a commander and rise through the ranks (any campaign start except Spring 1861).')]),
+]
+RTW3 = [
+    dict(id='nations', n='Campaigns by nation', k='campaign', d='Run a campaign with each of the ten playable navies.', items=[
+        'Great Britain', 'Germany', 'United States', 'Japan', 'France', 'Italy', 'Austria-Hungary', 'Russia', 'Spain', 'China']),
+    dict(id='starts', n='Start years', k='campaign', d='Every campaign runs to 1970, whatever the start year.', items=[
+        ('1890 start', 'The pre-dreadnought era.'), ('1900 start', ''), ('1920 start', 'New in Rule the Waves 3.'), ('1935 start', 'New in Rule the Waves 3.')]),
+]
+RIMWORLD = [
+    dict(id='scen', n='Scenarios', k='campaign', d='The four scenarios in the base game.', items=[
+        ('Crashlanded', 'Three crashlanded survivors: the classic RimWorld experience.'),
+        ('Lost Tribe', 'Five lost tribespeople attempt to rebuild. Difficult.'),
+        ('The Rich Explorer', 'One rich explorer out to experience the universe. Extra difficult.'),
+        ('Naked Brutality', 'Naked, alone and utterly unprepared. Extremely difficult and unfair.')]),
+    dict(id='scen-bio', n='Biotech scenarios', k='campaign', dlc='Biotech', items=[
+        ('The Mechanitor', 'One mechanitor and a few servant mechanoids.'),
+        ('The Sanguophage', 'One crashlanded sanguophage needing blood to survive, and one human colonist.')]),
+    dict(id='scen-ano', n='Anomaly scenario', k='campaign', dlc='Anomaly', items=[
+        ('The Anomaly', 'Three researchers and a ghoul investigate an ancient monolith.')]),
+    dict(id='scen-ody', n='Odyssey scenario', k='campaign', dlc='Odyssey', items=[
+        ('The Gravship', 'A crew of three hunted by mechanoids.')]),
+    dict(id='end', n='Endings', k='conquest', d='The ways a colony can win. Several can be done in one colony, but the Archonexus must come last.', items=[
+        ('Ship to the stars', 'Find or build a ship and take your colonists to the stars.'),
+        ('Royal ascent', 'Join the court of the High Stellarch of the Empire.', {'dlc': 'Royalty'}),
+        ('The Archonexus', 'Ascend through the archonexus.', {'dlc': 'Ideology'}),
+        ('Void awakening', 'Awaken the void.', {'dlc': 'Anomaly'}),
+        ('The Mechhive', 'Defeat the mechhive.', {'dlc': 'Odyssey'})]),
+]
+MANORLORDS = [
+    dict(id='scen', n='Scenarios', k='campaign', d='Each scenario can be played on the Relaxing, Default or Challenging template.', items=[
+        ('Rise to Prosperity', 'No combat. Win by reaching the Large Town settlement level.'),
+        ('Restoring the Peace', 'An illegitimate baron holds territories from off the map and bandits hold the rest. Win by conquering every region.'),
+        ('On the Edge', 'Raiders plague the land. Win by surviving every attack and reaching Large Town.'),
+        ('A Duel', 'Your family and a rival\'s share a long, bitter history. Win by conquering your rival.'),
+        ('Fractured Realm', 'Four noble families were granted the same lands. Win by conquering all rivals.')]),
+    dict(id='maps', n='Maps', k='skirmish', d='Win a game on each map. Add any newer map as a custom mission.', items=[
+        'Germanic Valley', 'High Peaks', 'Winding River', "Devil's Hill", 'Jagged Cliffs', 'Lake Lemm']),
+]
+CIV4 = [
+    dict(id='bts', n='Beyond the Sword scenarios', k='campaign', dlc='Beyond the Sword', d='The scenarios and official mods that come with Beyond the Sword.', items=[
+        ('Final Frontier', 'Control a human colony and expand your territory in space.'),
+        ('Afterworld', 'A squad-based tactical thriller against the undead.'),
+        ('Gods of Old', 'A scenario built around Sumerian religion.'),
+        ('Next War', 'Near future: clone armies, cyborgs and more.'),
+        ('Charlemagne', 'Conquer Dark Ages Europe and win the Pope\'s favour to be crowned Holy Roman Emperor.'),
+        ('Crossroads of the World', 'Explore and conquer Africa, the Middle East and Asia in the late medieval age.'),
+        ('Broken Star', 'Civil war has struck Russia. Unite the country.'),
+        ('WWII: The Road to War', 'Play the Allies or the Axis in the Pacific or Europe.'),
+        ('Fall from Heaven: Age of Ice', 'The fantasy mod, improved for the expansion.'),
+        ("Rhye's and Fall of Civilization", 'History-following mod on a world map.'),
+        ('Mesoamerica', 'Mesoamerican tribes fight each other and the Spanish. Added in patch 3.17.')]),
+]
+
 MISSIONS = {
     'warno': WARNO, 'sd2': SD2, 'wgee': WGEE, 'wgalb': WGALB, 'wgrd': WGRD,
     'cmbn': CMBN, 'cmrt': CMRT, 'cmfi': CMFI, 'cmfb': CMFB, 'cmsf2': CMSF2, 'cmbs': CMBS, 'cmcw': CMCW,
@@ -318,4 +496,6 @@ MISSIONS = {
     'goh': GOH, 'seapower': SEAPOWER,
     'scwie': SCWIE, 'scwaw': SCWAW, 'scww1': SCWW1, 'scacw': SCACW, 'scwitp': SCWITP,
     'sccwii': SCCWII, 'sccgc': SCCGC, 'sccww1': SCCWW1,
+    'gtos': GTOS, 'gtmf': GTMF, 'brokenarrow': BROKENARROW, 'tgwwf': TGWWF, 'gtcw': GTCW, 'rtw3': RTW3,
+    'rimworld': RIMWORLD, 'manorlords': MANORLORDS, 'civ4': CIV4,
 }
