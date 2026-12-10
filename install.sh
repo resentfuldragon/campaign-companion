@@ -74,9 +74,12 @@ download() { # url dest
 
 fetch_release() { # asset-name dest
   if ! download "$BASE/$1" "$2"; then
+    local how="bash install.sh --file ~/Downloads/$1"
+    case "$1" in *.deb) how="sudo apt install ~/Downloads/$1" ;; esac
     die "could not download $1 from $BASE
-       If the repository is private, download it from the Releases page while signed in and run:
-       bash install.sh --file ~/Downloads/$1"
+       Check your internet connection. If no release is published yet, or the repository is private,
+       download $1 from https://github.com/$REPO/releases (signed in), then run:
+       $how"
   fi
 }
 

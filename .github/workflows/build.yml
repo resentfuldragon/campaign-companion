@@ -1,16 +1,26 @@
-# Builds the Linux (.deb, AppImage) and Windows (installer, portable .exe, .zip) packages.
+# Builds the Linux (.deb, AppImage) and Windows (installer, portable .exe, .zip) packages
+# and attaches them to a GitHub release, which is what install.sh downloads.
 #
-# To publish a new version: bump "version" in package.json, commit, then push a matching tag:
-#   git tag v1.2.0 && git push origin v1.2.0
-# The packages are attached to a GitHub release for that tag, which is what install.sh downloads.
-# Running the workflow by hand (Actions tab) only builds; the files appear under the run's artifacts.
+# Publish a release, either way:
+#   - Actions tab -> "build" -> Run workflow (leave "publish" ticked). It releases the version
+#     in package.json (v1.1.0 -> tag v1.1.0), creating the tag and release if they don't exist.
+#   - Or push a tag that matches package.json:  git tag v1.2.0 && git push origin v1.2.0
+# Untick "publish" to only build; the files then appear under the run's artifacts.
 name: build
 on:
   push:
     tags: ['v*']
   workflow_dispatch:
+    inputs:
+      publish:
+        description: Attach the packages to a GitHub release for the version in package.json
+        type: boolean
+        default: true
 permissions:
   contents: write
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   build:
     strategy:
@@ -47,10 +57,11 @@ jobs:
             dist/*.deb
 
   release:
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.publish)
     needs: build
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
           path: dist
@@ -59,7 +70,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then tag="$GITHUB_REF_NAME"; else tag="v$(node -p "require('./package.json').version")"; fi
+          echo "Release: $tag"
           ls -la dist
-          gh release view "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 \
-            || gh release create "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" --title "Campaign Companion ${GITHUB_REF_NAME#v}" --generate-notes
-          gh release upload "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" --clobber dist/*
+          gh release view "$tag" >/dev/null 2>&1 \
+            || gh release create "$tag" --target "$GITHUB_SHA" --title "Campaign Companion ${tag#v}" --notes-file .github/release-notes.md
+          gh release upload "$tag" --clobber dist/*

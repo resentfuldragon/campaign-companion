@@ -132,13 +132,11 @@ npm run dist:win-installer    # NSIS installer (run this on Windows, or on Linux
 
 ### Publishing a new version
 
-GitHub Actions (`.github/workflows/build.yml`) builds every package and attaches them to a release when you push a version tag:
+GitHub Actions (`.github/workflows/build.yml`) builds every package (Linux `.deb` and AppImage; Windows installer, portable `.exe` and `.zip`) and attaches them to a GitHub release:
 
-```bash
-# bump "version" in package.json first, commit it, then:
-git tag v1.2.0
-git push origin main v1.2.0
-```
+1. Bump `"version"` in `package.json`, update `.github/release-notes.md`, commit and push.
+2. On GitHub, open **Actions → build → Run workflow**. It releases that version (tag `v1.2.0` for version 1.2.0) in about 15 minutes.
+   Or push a matching tag instead: `git tag v1.2.0 && git push origin v1.2.0`.
 
 The installer always fetches the newest release, so everyone gets the update by re-running the install command.
 
