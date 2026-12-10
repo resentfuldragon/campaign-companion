@@ -98,6 +98,8 @@ install_deb() { # path-to-deb
   # apt reads the file as an unprivileged user, so keep it somewhere world-readable.
   chmod 755 "$(dirname "$deb")"; chmod 644 "$deb"
   say "Installing with apt (it may ask for your password)"
+  # Refresh the package lists first so apt can find the libraries the app needs.
+  sudo_cmd apt-get update -qq || warn "apt-get update reported problems; trying the install anyway"
   sudo_cmd apt-get install -y "$deb"
   if remove_user_install; then say "Removed the older per-user copy"; fi
 }
@@ -146,7 +148,7 @@ Exec="$LAUNCHER" %U
 Icon=$ICON_FILE
 Terminal=false
 Categories=Utility;Game;
-StartupWMClass=Campaign Companion
+StartupWMClass=campaign-companion
 EOF
   if command -v update-desktop-database >/dev/null 2>&1; then update-desktop-database "$DATA_HOME/applications" >/dev/null 2>&1 || true; fi
 
@@ -157,7 +159,7 @@ uninstall() {
   local any=0
   if has_deb_install; then
     say "Removing the $PKG package"
-    sudo_cmd apt-get remove -y "$PKG" || sudo_cmd dpkg -r "$PKG"
+    sudo_cmd apt-get purge -y "$PKG" || sudo_cmd dpkg --purge "$PKG"
     any=1
   fi
   if remove_user_install; then say "Removed the per-user install"; any=1; fi
