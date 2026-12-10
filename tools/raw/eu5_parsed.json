@@ -1,0 +1,524 @@
+{
+ "500 Miles": {
+  "start": "",
+  "req": "Own at least 100 locations with 5 roads each",
+  "notes": "France and Castile (after annexing Aragon) have enough locations to fulfill the criteria.",
+  "di": "H"
+ },
+ "A Brave New World": {
+  "start": "Capital is not on the American continent",
+  "req": "Discovered any location on the American continent",
+  "notes": "Play as Greenland.",
+  "di": "E"
+ },
+ "A Cabinet of Curiosities": {
+  "start": "",
+  "req": "• Have an active cabinet action in:\n  • Administration\n  • Diplomacy\n  • Military",
+  "notes": "Play as a country with the Empire country rank to have 3 cabinet seats.",
+  "di": "E"
+ },
+ "A Manchurian Candidate": {
+  "start": "Primary culture is Jurchen",
+  "req": "Is leader of the Middle Kingdom international organization",
+  "notes": "Yehe is the strongest individual tribe with Jurchen culture.\n• Break away from your Jurchen Confederation and wait for the Red Turban Rebellions, which has an event that breaks the Yuan subjugation of all Jurchen tribes.\n• Once you are free, declare war on your former federation leader, Minor Tribe of Hada, and annex all their land to gain access to their Horse and Silver provinces in order to turbo boost your economy. From here focus on conquering as much land and subjugate as many tribes as you can.\n• When you feel its time to fight Great Yuan (they are much weaker than one would imagine since all their vassals are disloyal), simply build a spy network and fabricate a CB to take the Mandate of Heaven and declare a war using that CB, it allows you to take control of the Middle Kingdom through the peace deal. Can be done before year 1450 without declaring a single no-CB war.",
+  "di": "H"
+ },
+ "A Pile of Gold": {
+  "start": "",
+  "req": "• Own at least 35 locations producing either:\n  • Gold\n  • Silver",
+  "notes": "Great Yuán owns 33 locations that produce gold or silver at the start of the game.\n• The neighboring Chagatai Horde is a good target for an early war of conquest as they, together with their subjects, own seven locations producing the required goods.\n• Colonizing the gold-producing locations of the East Siberia region, which starts as Terra Incognita, is another option.\n• The very easy way to get this achievement, would be to use the \"Settle Tribesman\" Cabinet Action in the provinces Shilka and Amur (Jing is another one, but with more control) all the way in the North, on the Manchu-Mongolian Region border. Labourers start appearing when the province reaches 500 peasants. This should get you the achievement before the event fires that turns unintegrated Manchuria back to uncolonized.",
+  "di": "E"
+ },
+ "All in Favor": {
+  "start": "",
+  "req": "Passed a parliament issue",
+  "notes": "Choose a parliament issue from the estate with the highest estate power and accept parliament agendas if needed.",
+  "di": "VE"
+ },
+ "At Every Continent": {
+  "start": "",
+  "req": "• Own at least one location on all the following continents: ** America\n  • Africa\n  • Asia\n  • Europe\n  • Oceania\n2",
+  "notes": "",
+  "di": "E"
+ },
+ "Be In All The Clubs": {
+  "start": "",
+  "req": "Be a member in at least 6 international organizations",
+  "notes": "Franche-Comté begins as a member of four international organizations\n• It can reliably bring the tally up to six within the first few years of a campaign by doing the following:\n  • Forming a Defensive League with any willing nation;\n  • Joining a faction in the Guelphs and Ghibellines situation. For this, declare an early war to secure a province in the Italy region, integrate it, core it by accepting its dominant culture, and make it your capital.\n  • Marrying your ruler to anyone available.",
+  "di": "H"
+ },
+ "Break the Yoke": {
+  "start": "• Is not Golden Horde\n• Is a member of the Tatar Yoke international organization",
+  "req": "Is not a member of the Tatar Yoke international organization",
+  "notes": "Muscovy has the most potential and flavor. They also start with a city, which gives them a lot of control and opportunity to grow strong literacy in the capital.",
+  "di": "M"
+ },
+ "Brothers in Arms": {
+  "start": "",
+  "req": "• In an on-going war:\n  • Is not the war leader\n  • Warscore is over 90%",
+  "notes": "Play as a powerful country, wait for two weak countries to be at war and then intervene in the war.",
+  "di": "VE"
+ },
+ "Cities Skylines": {
+  "start": "",
+  "req": "An owned location has at least 200 total building levels",
+  "notes": "Make sure to develop your location and improve its rank to city.",
+  "di": "M"
+ },
+ "City of Cities": {
+  "start": "",
+  "req": "Any core location has at least 100 development",
+  "notes": "Great Yuán or Sultanate of Delhi offer the best starts.",
+  "di": "VE"
+ },
+ "City of Man's Desire": {
+  "start": "Is Ottomans",
+  "req": "• Own Constantinople\n• Win in \"Rise of the Turks\" situation",
+  "notes": "",
+  "di": "E"
+ },
+ "Cold War": {
+  "start": "",
+  "req": "• In an on-going war:\n  • Nation's forces were not involved in a battle for at least 2 years.",
+  "notes": "Starting as Ashikaga, wait for an event to get a casus belli against another daimyo. There will be one battle, but since you control the war goal, the enemy cannot raise any more levies, and war score will tick up. Eventually, 2 years will pass before war score reaches 100%.",
+  "di": "VE"
+ },
+ "Combined Arms": {
+  "start": "",
+  "req": "• Have units types that are:\n  • A levy\n  • An army\n  • A mercenary",
+  "notes": "",
+  "di": "VE"
+ },
+ "Crusader Kings": {
+  "start": "",
+  "req": "Won a crusade or a jihad",
+  "notes": "Start as Egypt, wait 1 month, then declare Jihad on Cilicia. Alternatively, start as Lithuania and win the initial war.",
+  "di": "M"
+ },
+ "Doge Coins": {
+  "start": "Is Venice",
+  "req": "Is economic hegemon",
+  "notes": "• Focus on increasing monthly income from trade and tax until the Age of Discovery.\n• You can use the Guelphs and Ghibellines situation to fabricate claims and get CBs on a lot of italian tags, expanding your influence militarily.",
+  "di": "M"
+ },
+ "Felix Austria": {
+  "start": "Is Austria",
+  "req": "• Is leader of the HRE international organization\n• Is a great power",
+  "notes": "• Just improve relations and ally with the electors. Typically, you automatically become a great power when you become Emperor as it gives 250 great power score.\n• Playing right you can get it in the first 10 years of the game.",
+  "di": "M"
+ },
+ "For the Glory": {
+  "start": "",
+  "req": "Annexed a subject diplomatically",
+  "notes": "Play as a country that has subjects with high opinion (i.e. France or Great Yuán), raise the opinion of the subject with the highest opinion by giving them gifts, economic support, and market access preference, and then start the annexation.",
+  "di": "VE"
+ },
+ "Grand Coalition": {
+  "start": "",
+  "req": "Is in a coalition of more than 5 members",
+  "notes": "Brabant often gets coalitioned in first 10 years of the game, can be combined with Je Maintiendrai",
+  "di": "E"
+ },
+ "Hearts and Minds": {
+  "start": "",
+  "req": "Improved the opinion of another country",
+  "notes": "You must interact with the culture leader (can be checked out at culture map mode). Use 50 favors if it's an independent ruler or subject interaction if it's a vassal.",
+  "di": "E"
+ },
+ "Here I Stand": {
+  "start": "",
+  "req": "• Belongs to the Lutheran religion\n• Have 3 aspects of faith",
+  "notes": "Lutheranism will only appear when the Reformation situation starts. Only countries that have Catholicism as their primary religion can convert to Lutheranism.",
+  "di": "VE"
+ },
+ "Hóngwǔ Dì": {
+  "start": "Is Yuán",
+  "req": "• Is Míng\n• Is leader of the Middle Kingdom international organization\n• Own all locations in the following regions:\n  • North China\n  • South China\n  • West China",
+  "notes": "Weaken Yuán as much as possible before the Red Turban Rebellions situation starts. Afterwards change country to Míng when the option is offered.",
+  "di": "M"
+ },
+ "House for Hus": {
+  "start": "Is Bohemia",
+  "req": "• Primary religion is Hussite\n• Win the Hussite Wars situation",
+  "notes": "Play with Historical AI to be sure Papal States will start the Hussite Wars situation. Then you need to survive for 30 years.",
+  "di": "M"
+ },
+ "It Belongs in a Museum!": {
+  "start": "",
+  "req": "Gained a work of art",
+  "notes": "Kingdom of Goryeo starts with 3 artists.",
+  "di": "E"
+ },
+ "It's just Business": {
+  "start": "",
+  "req": "Created a Market",
+  "notes": "Right click on a market access icon in province view to create a market",
+  "di": "VE"
+ },
+ "Je Maintiendrai": {
+  "start": "Has a culture from the Netherlandish group",
+  "req": "Is Netherlands",
+  "notes": "• Flanders is very strong, but it might not be trivial to break from France.\n• Brabant is the strongest independent contender\n• Holland has the most flavor and unique advancements, but they have a disaster that happens at the same time as Black Death, so it might be tricky to deal with.",
+  "di": "M"
+ },
+ "Just a Little Bit More Patience": {
+  "start": "",
+  "req": "The year is at least 1836",
+  "notes": "",
+  "di": "M"
+ },
+ "L'État, C'est Moi": {
+  "start": "",
+  "req": "• 100 Centralization societal value\n• 100 Absolutism societal value",
+  "notes": "Absolutism is only available during the Age of Absolutism. Court and Country provides plentiful increases of Centralization and Absolutism.",
+  "di": "H"
+ },
+ "Lingua Franca": {
+  "start": "Is France",
+  "req": "Is cultural hegemon",
+  "notes": "Focus on increasing Cultural Influence until the Age of Discovery.",
+  "di": "M"
+ },
+ "Lion of the North": {
+  "start": "Is Sweden",
+  "req": "• Belongs to the Lutheran religion\n• The HRE's primary religion is Lutheran",
+  "notes": "• Lutheranism will only appear when the Reformation situation starts. Convert to Lutheranism and increase your score as much as possible to be chosen as the leader of the Protestant Union when the War of Religions situation starts. After 10 years you will unlock the casus belli.",
+  "di": "M"
+ },
+ "Moneytalks": {
+  "start": "",
+  "req": "Is economic hegemon",
+  "notes": "Focus on increasing monthly income from trade and tax until the Age of Discovery.",
+  "di": "M"
+ },
+ "Patron of the Arts": {
+  "start": "",
+  "req": "Invited an artist to your country",
+  "notes": "Begin as Castile and immediately use the ‘Invite Artist’ action on Portugal.",
+  "di": "VE"
+ },
+ "Plus Ultra": {
+  "start": "Is Castile",
+  "req": "• Is one of the following countries:\n  • Castile\n  • Spain\n• The country has presence in the following regions:\n  • Iberia\n  • Maghreb\n  • Caribbean\n  • Mesoamerica\n  • Andes",
+  "notes": "• Though Peru is mentioned in the description, it is not a region; the achievement checks for presence in the Andes region instead.\n• Spain is only eligible for this achievement if it was formed by Castile.\n• You do not need to own the land, just setting up a overseas trading building is enough for the achievement.",
+  "di": "E"
+ },
+ "Potato Potato": {
+  "start": "Capital is on the European continent",
+  "req": "potato Any owned location produces potato",
+  "notes": "Potatoes can only be found in the New World. Either colonize a producing province or use the Colombian Exchange situation.",
+  "di": "M"
+ },
+ "Respected": {
+  "start": "",
+  "req": "Have:\n• 100 Prestige\n• 100 Stability\n• 100 Legitimacy",
+  "notes": "Will not work for countries that use a different Government Power resource (i.e. not monarchy).",
+  "di": "H"
+ },
+ "Rule Britannia": {
+  "start": "Is England",
+  "req": "• Is Great Britain\n• Is naval hegemon",
+  "notes": "Focus on building heavy ships until the Age of Discovery.",
+  "di": "E"
+ },
+ "Rule of Law": {
+  "start": "",
+  "req": "Changed a policy",
+  "notes": "",
+  "di": "VE"
+ },
+ "Scientific Victory": {
+  "start": "",
+  "req": "Research 450 advances",
+  "notes": "Increase your literacy, take institution as soon as possible and research earlier advances for reduced cost.",
+  "di": "M"
+ },
+ "That is Mine!": {
+  "start": "",
+  "req": "Conquered a location",
+  "notes": "",
+  "di": "VE"
+ },
+ "The Navigator": {
+  "start": "Is Portugal",
+  "req": "• Have a presence in all the following:\n  • Africa continent\n  • America continent\n  • South Asia sub-continent\n  • Indonesia region",
+  "notes": "• Colonization is relatively affordable, but exploration costs are high. Start early to outpace Castile and the Papacy in claiming the Azores and African islands. You cannot explore overseas before Age 3, but you can explore and colonize West African lands.\n• To strengthen your economy, consider supporting Tlemcen against Morocco and Tunis - this will break the hugbox in the Maghreb and open opportunities for expansion.\n• Castile is not always hostile, so if they are, you can restart until they appear friendly.\n• You do not need to control provinces in the regions. Having a foreign building (like Feitorias or Overseas Trading Posts) counts as having a presence. Combine exploration with building spy networks to steal maps to quickly get this achievement as early as 1480.",
+  "di": "M"
+ },
+ "The Spice Must Flow": {
+  "start": "Capital is on the European continent",
+  "req": "cloves",
+  "notes": "",
+  "di": "M"
+ },
+ "The Three Mountains": {
+  "start": "Primary culture is Ryukyu",
+  "req": "Is Ryūkyū",
+  "notes": "Start as Chūzan as they have the highest population. Rival Nanzan and declare on Hokuzan as soon as you can. Nanzan should ally Hokuzan soon after you've beaten their armies and occupied their capital. You can then occupy both of them and annex both locations in separate peace deals to maximize the money you get.",
+  "di": "M"
+ },
+ "Till Death Do Us Part": {
+  "start": "",
+  "req": "Have a royal marriage",
+  "notes": "",
+  "di": "VE"
+ },
+ "Total Control": {
+  "start": "",
+  "req": "Have 20 locations with 100% control",
+  "notes": "• Build up cities relatively close to your capital and use the Increase Control cabinet action.\n• A quicker way to achieve this is to annex a lot of capitals at once. This can be done quite easily by starting as Yuan, then switching to a Rebel Country during the Red Turban Rebellion and annexing all the tiny subjects in South China.",
+  "di": "H"
+ },
+ "True Heir of Timur": {
+  "start": "",
+  "req": "• Is Mughal\n• Had Timur as a ruler",
+  "notes": "• Barlas start provides an event that allows to switch to Timurids. With their unique conquest mechanic it's not a problem to get control of Hindustan region. The biggest issue is AE that still fully generates from the occupied provinces.\n• IMPORTANT: you need to wait until Timur dies and the event Death of Timur (2% trigger after Timur dead, gives 10 prestige) before forming the country.\n• Note that the decision to form it won't show up until you move your capital to Delhi.",
+  "di": "H"
+ },
+ "Victorious!": {
+  "start": "",
+  "req": "Won a war",
+  "notes": "Play as a great power and declare war on the weakest neighbor.",
+  "di": "VE"
+ },
+ "Welfare State": {
+  "start": "",
+  "req": "• Have any market in the country with:\n  • At least 20000 food\n  • Full food stockpile",
+  "notes": "Can be obtained from the start by playing as Great Yuan.",
+  "di": "H"
+ },
+ "What a Great Guy": {
+  "start": "",
+  "req": "The country has a presence on the following subcontinents:\nIn Asia:\n  • East Asia\n  • North Asia\n  • Central Asia\n  • Middle East\n  • South Asia\n  • South East Asia\nIn Oceania:\n  • Pacific Islands\n  • Australasia\n• In America:\n  • North America\n  • South America\nIn Africa:\n  • North Africa\n  • Western Africa\n  • East Africa\n  • Central Africa\n  • Southern Africa\nIn Europe:\n  • Western Europe\n  • Eastern Europe",
+  "notes": "• It is highly recommended to play as a colonizer (England, France, Castile, Portugal).\nThe following subcontinents are not required:\n  • North Atlantic Ocean\n  • South Atlantic Ocean\n  • Indian Ocean\n  • North Pacific Ocean\n  • South Pacific Ocean\n  • Antarctic Ocean\n• You do not need to own the land, just setting up a overseas trading building is enough for the achievement.",
+  "di": "M"
+ },
+ "What the Lord Giveth": {
+  "start": "The Nobility estate has at least 8 privileges",
+  "req": "The Nobility estate has 0 privileges",
+  "notes": "• France, Ashikaga, and Serbia begin with eight or more privileges enacted. Ashikaga is the easiest as they have no vassals, no natural enemies, and receive lots of events that boost Samurai estate satisfaction, Stability, and Centralization.\n• Due to a quirk in how conditions are checked, the achievement will not trigger if the Nobility estate had less than eight privileges at the time of loading the save, even if it had the required amount at game start.\n• Ashikaga (Japan) has an event in February 1338 which enables them to play as a pirate republic completing the achievement.",
+  "di": "VE"
+ },
+ "African Trade": {
+  "start": "Is Kilwa",
+  "req": "Has a market center in Africa with higher trade value than any other market center",
+  "notes": "",
+  "di": "H"
+ },
+ "Goose step by step": {
+  "start": "",
+  "req": "• Is Prussia\n• Quality and Offensive Social values are both over 50",
+  "notes": "Starting as Teutonic Order fullfills the majority of requirements, as they start with prussian culture and owning all required provinces to form Prussia",
+  "di": "H"
+ },
+ "Greatness from small beginnings": {
+  "start": "Is a County rank country",
+  "req": "• Acquire the rank of Empire\n• Is not HRE Emperor",
+  "notes": "Easily acquired as starting as one of the hordes that form Timurid, for example Barlas.",
+  "di": "H"
+ },
+ "I am inevitable": {
+  "start": "",
+  "req": "Is every type of Hegemon at the same time",
+  "notes": "",
+  "di": "H"
+ },
+ "I'll be Wittelsback": {
+  "start": "Is Brandenburg",
+  "req": "• Ruler with the dynasty of Wittelsbach\n• Wittelsbacher investment score of +100\n• Situation \"Turmoil in Brandenburg\" Ended",
+  "notes": "• Increasing the nobles satisfaction and even decreasing their taxing is a good way to prepare for the event that gives an positive investment as they often give negatives in satisfaction for your nobles.\n• The second part of the event is the Baron revolts, they revolt in every owned province so it's recommended to expand as little as possible before and during the disaster \"Turmoil in Brandenburg\".\n• The disasters ends after the last owned provinces barons have been quelled.\n• During the plague its very likely your dynasty could die so moving your court into hiding is a good way to increase your odds.",
+  "di": "H"
+ },
+ "Reformatio Imperii": {
+  "start": "",
+  "req": "• Is the HRE Emperor\n• Has enacted the HRE policies:\n  • Direct Taxation\n  • Ewiger Landfriede\n  • Perpetual Diet",
+  "notes": "",
+  "di": "H"
+ },
+ "Saladin's Legacy": {
+  "start": "Is Ayyubids",
+  "req": "• Fully owns Egypt region\n• Fully owns the following areas:** Hejaz\n  • North Yemen\n  • South Yemen\n  • Levant\n  • Jazira\n2",
+  "notes": "",
+  "di": "H"
+ },
+ "A Tale of Two Cities": {
+  "start": "",
+  "req": "Own two locations at City or Megalopolis rank in the same province that have different maximum Town Rights.",
+  "notes": "",
+  "di": "H"
+ },
+ "Megalopolis": {
+  "start": "",
+  "req": "Owns a Megalopolis that started as a Rural Settlement",
+  "notes": "",
+  "di": "H"
+ },
+ "Stefan's Dream": {
+  "start": "Is Serbia",
+  "req": "• Is Serbia\n• Owns Constatinople\n• Is Empire rank\n• Fully owns the following areas:** Albania\n  • Macedonia\n  • Serbia\n2\n• Fully owns the following provinces:** Neopatras\n  • Slavonia Proper\n  • Southern Epirus\n  • Sredets\n  • Thessaly\n2",
+  "notes": "",
+  "di": "H"
+ },
+ "The Empire Strikes Back": {
+  "start": "• Has French, Iberian, or Italian group primary culture\n• Is a non-Orthodox Christian religion\nIs one of:\n  • Achaea\n  • Albania\n  • Argos\n  • Athens\n  • Bodonitsa\n  • Constantiople\n  • Cephalonia\n  • Candia\n  • Knights Hospitaller\n  • Naxos\n  • Negroponte\n  • Neopatria\n  • Patras\n  • Salona\n  • Thessalonica",
+  "req": "Is Constantiople",
+  "notes": "",
+  "di": "M"
+ },
+ "The Great Great Wall": {
+  "start": "",
+  "req": "Owns all of the following locations with a City Walls building:\n• Ānbiān\n• Báimǎchéng\n• Bǎo'ān\n• Dàlínghé\n• Dìngliáo\n• Dúshíkǒu\n• Èrdào\n• Fushun\n• Fēihú\n• Fǔgǔ\n• Guōzhōu\n• Gānzhōu\n• Gāotái\n• Gǔlàng\n• Huáiróu\n• Huáiyuǎn\n• Huánzhōu\n• Hébīn\n• Jiānzhōu\n• Jìngbiān\n• Jìngníng\n• Jíníng\n• Jīntǎ\n• Kuānhé\n• Kāichéng\n• Kāichéng\n• Kāiguāng\n• Kǔyù\n• Liángchéng\n• Liǔyuán\n• Luányáng\n• Língqiū\n• Língwǔ\n• Língxiān\n• Língzhōu\n• Lóngmén\n• Lóngshān\n• Lútáng\n• Lǒngxī\n• Mìyún\n• Míngshā\n• Nàimàn\n• Níngbiān\n• Níngxià\n• Piāntóuguān\n• Píngdì\n• Qinhe\n• Quánníng\n• Shénmù\n• Shénshuǐ\n• Shénwǔ\n• Shāndān\n• Shāzhōu\n• Shěnyáng\n• Sùzhōu\n• Sānchuān\n• Sānchàkǒu\n• Sōngzhōu\n• Tōngwèi\n• Wēiníng\n• Wǔchuān\n• Xiàbǎnchéng\n• Xiánkāng\n• Xuāndé\n• Xuānpíng\n• Xīliáng\n• Yánchí\n• Yángguān\n• Yìnglǐ\n• Yìzhōu\n• Yìzhōuzhàn\n• Yíxīngzhōu\n• Yùmén\n• Yúlín\n• Yīnshān\n• Yǒngchāng\n• Zhènwǔ",
+  "notes": "",
+  "di": "H"
+ },
+ "There Can Be Only One": {
+  "start": "",
+  "req": "• Either:\n  • Is the HRE emperor, owns Constantiople, and Byzantium does not exist\n  • Is Byzantium, owns Aachen, and the HRE does not exist",
+  "notes": "",
+  "di": "H"
+ },
+ "Belisar’s Legacy": {
+  "start": "Is Byzantium",
+  "req": "• Is Byzantium\n• Has Mended the Schism\n• Fully owns all of the Justinian Borders geographic region",
+  "notes": "",
+  "di": "VH"
+ },
+ "Give Me Back My Legions!": {
+  "start": "Is Byzantium",
+  "req": "Has an army with at least 10 Legionary type units",
+  "notes": "",
+  "di": "M"
+ },
+ "Holy Flush": {
+  "start": "",
+  "req": "• Is Orthodox\n• Owns Constantinople, Rome, Jerusalem, Antioch, and Alexandria",
+  "notes": "",
+  "di": "H"
+ },
+ "Mare Nostrum": {
+  "start": "",
+  "req": "• Is Rome\n• Has 100 Latinitas societal value\n• Owns every province adjacent to the Mediterranean",
+  "notes": "",
+  "di": "VH"
+ },
+ "Nut Allergy": {
+  "start": "",
+  "req": "Has at least six cabinet members with the Eunuch trait",
+  "notes": "",
+  "di": "M"
+ },
+ "Reborn from the Ashes": {
+  "start": "Is Byzantium",
+  "req": "Has won the Fate of the Phoenix distaster",
+  "notes": "• You need a certain number of provinces (should happen naturally) and the Rise of the Turks situation to be ended.\n• Which means annexing / vassalizing all the independent Anatolyan beyliks.\n• If the Eretnids stay as a vassal of the Jalayarid Horde, you can ignore them.",
+  "di": "H"
+ },
+ "Counting Circles": {
+  "start": "Is a County rank country",
+  "req": "Is the leader of an Imperial Circle",
+  "notes": "",
+  "di": "H"
+ },
+ "Cowabunga!": {
+  "start": "",
+  "req": "Has a painter, sculptor, architect and scientist artist at the same time",
+  "notes": "",
+  "di": "M"
+ },
+ "Gilt-Edged": {
+  "start": "",
+  "req": "• Has never declared bankruptcy\n• Has at least 80 creditworthiness",
+  "notes": "",
+  "di": "M"
+ },
+ "If You Can't Beat 'Em, Join 'Em": {
+  "start": "• Any of:\n  • Has presence in the Italy region\n  • Is the Papal States\n  • Is the HRE Emperor",
+  "req": "• Win the Guelphs and Ghibellines situation\n• Spent at least a month in each faction",
+  "notes": "",
+  "di": "H"
+ },
+ "League of Legends": {
+  "start": "• Either:\n  • Has presence in any of the Italy, France, Iberia, or Balkan regions\n  • Is a member of the HRE",
+  "req": "Win the Italian Wars situation",
+  "notes": "",
+  "di": "VH"
+ },
+ "Uomo Universale": {
+  "start": "",
+  "req": "• Has an Italian group primary culture\n• owns the birthplace of the Renaissance institution\n• Has 100 Innovative societal value",
+  "notes": "",
+  "di": "H"
+ },
+ "Divide the Land!": {
+  "start": "",
+  "req": "",
+  "notes": "",
+  "di": "E"
+ },
+ "Family Matters": {
+  "start": "Is Tunis",
+  "req": "",
+  "notes": "",
+  "di": "M"
+ },
+ "Getting Things Strait": {
+  "start": "Is Castile",
+  "req": "",
+  "notes": "",
+  "di": "M"
+ },
+ "Live Forever": {
+  "start": "",
+  "req": "",
+  "notes": "",
+  "di": "E"
+ },
+ "Re-Re-Reconquista": {
+  "start": "Is Granada",
+  "req": "",
+  "notes": "",
+  "di": "H"
+ },
+ "The Catalan Atlas": {
+  "start": "• Is one of the following countries:\n  • Aragon\n  • Mallorca\n  • Sicily",
+  "req": "",
+  "notes": "",
+  "di": "VH"
+ },
+ "The Last Crusade": {
+  "start": "",
+  "req": "",
+  "notes": "",
+  "di": "H"
+ },
+ "There and Back Again": {
+  "start": "",
+  "req": "",
+  "notes": "",
+  "di": "M"
+ },
+ "Crossing the Pillars": {
+  "start": "• Is one of the following countries:\n  • Castile\n  • Morocco\n  • Granada",
+  "req": "",
+  "notes": "",
+  "di": "VH"
+ },
+ "Endured Atlas": {
+  "start": "Is Morocco",
+  "req": "",
+  "notes": "Can be achieved at the start of the game by granting the \"Tribal Cabinet\" estate privilege to the Tribes estate.",
+  "di": "VH"
+ },
+ "The Road to El Dorado": {
+  "start": "",
+  "req": "",
+  "notes": "",
+  "di": "M"
+ },
+ "Tinto Monta": {
+  "start": "• Is one of the following countries:\n  • Castile\n  • Aragon",
+  "req": "",
+  "notes": "",
+  "di": "H"
+ }
+}

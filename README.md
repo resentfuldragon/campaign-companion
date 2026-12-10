@@ -1,0 +1,174 @@
+# Campaign Companion
+
+An offline achievement tracker, mission checklist and playthrough journal for Paradox grand strategy, historical Total War and tactical/operational wargames, with a frosted-glass (glassmorphism) interface.
+
+Every achievement, mission list, icon, rarity figure and wiki note is baked into the app. It never connects to the internet and never reads your game installs or Steam account. You tick things off yourself.
+
+![Dashboard](screenshots/dashboard.jpg)
+
+## Install
+
+### Linux (Ubuntu, Debian, Mint, Pop!_OS, Fedora, Arch, …)
+
+Paste this into a terminal:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/resentfuldragon/campaign-companion/main/install.sh | bash
+```
+
+Then open **Campaign Companion** from your app menu, or run `campaign-companion`.
+
+- On Ubuntu, Debian and other apt-based systems it installs the `.deb` with apt, which asks for your password once and pulls in anything missing.
+- On other distros it installs for your user only (no sudo, no FUSE needed) into `~/.local/share/campaign-companion`, with a menu entry.
+- **Update:** run the same command again.
+- **Uninstall:** `curl -fsSL https://raw.githubusercontent.com/resentfuldragon/campaign-companion/main/install.sh | bash -s -- --uninstall`. Your saved progress is kept.
+- Other options: `--user` (per-user install even on Ubuntu), `--version 1.1.0`, `--file <downloaded .deb or .AppImage>`. Run with `--help` to see them all.
+
+Prefer to do it by hand? Download from [Releases](https://github.com/resentfuldragon/campaign-companion/releases/latest):
+
+```bash
+sudo apt install ./Campaign-Companion-linux-amd64.deb
+```
+
+or run the `Campaign-Companion-linux-x86_64.AppImage` directly (`chmod +x` it first; AppImages need FUSE 2, which is `sudo apt install libfuse2t64` on Ubuntu 24.04).
+
+Progress is saved in `~/.config/Campaign Companion/`.
+
+### Windows 10 / 11
+
+From [Releases](https://github.com/resentfuldragon/campaign-companion/releases/latest):
+
+- **`Campaign-Companion-Portable.exe`**: a single file, nothing to install. Your data is saved in a `CampaignCompanionData` folder next to the .exe.
+- **`Campaign-Companion-windows-x64.zip`**: extract it anywhere and run `Campaign Companion.exe`. Data is saved in `%APPDATA%\Campaign Companion\`.
+
+The app isn't code-signed, so SmartScreen may warn you the first time. Click **More info**, then **Run anyway**.
+
+### No install at all (any OS)
+
+Download the source (**Code → Download ZIP**) and open `app/index.html` in Edge, Chrome or Firefox. Everything works the same, but progress is kept in the browser's storage rather than in a file. Export a backup now and then (Settings, then Your data), because clearing browser data would erase it.
+
+## What's inside
+
+**43 games, 2,626 achievements and challenges, 384 missions**
+
+### Paradox and Total War
+
+| Game | Tracked |
+|---|---|
+| Hearts of Iron IV | 298 Steam achievements |
+| Hearts of Iron III | 20 unofficial challenges (no Steam achievements exist) |
+| Europa Universalis IV | 373 Steam achievements |
+| Europa Universalis V | 87 Steam achievements, plus wiki requirements, notes and difficulty |
+| Victoria 3 | 152 Steam achievements, grouped by DLC |
+| Victoria II | 20 unofficial challenges (no Steam achievements exist) |
+| Rome: Total War (2004) | 18 unofficial challenges (no Steam achievements exist) |
+| Total War: Rome Remastered | 192 Steam achievements |
+| Medieval II: Total War | 20 unofficial challenges (no Steam achievements exist) |
+| Total War: Empire | 30 Steam achievements |
+| Total War: Napoleon | 71 Steam achievements |
+| Total War: Shogun 2 (incl. Rise/Fall of the Samurai) | 106 Steam achievements |
+| Total War: Rome II | 188 Steam achievements |
+| Total War: Attila | 118 Steam achievements |
+| Thrones of Britannia | 137 Steam achievements |
+| Total War: Three Kingdoms | 99 Steam achievements |
+| A Total War Saga: Troy | 69 Steam achievements |
+| Total War: Pharaoh (incl. Dynasties) | 76 Steam achievements |
+
+### Wargames
+
+Wargames get a **Missions** tab: campaigns, operations, historical battles and scenarios to tick off. Games that also have Steam achievements keep them in their own **Achievements** tab, so the two are never mixed. Each game page shows two progress rings, one for each.
+
+| Game | Missions | Steam achievements |
+|---|---|---|
+| WARNO (incl. NORTHAG, SOUTHAG, Tropic Storm) | 36: Army General campaigns (NATO and PACT sides) and Operations | 51 |
+| Steel Division 2 | 34: Army General campaigns (Allied and Axis sides) and historical battles | 58 |
+| Wargame: European Escalation | 27 battles across its 5 campaigns | 29 |
+| Wargame: AirLand Battle | 4 dynamic campaigns plus a tutorial counter | — |
+| Wargame: Red Dragon | 5 dynamic campaigns | — |
+| Call to Arms – Gates of Hell: Ostfront (incl. DLC) | 95: story missions with date, place and side; skirmish missions; Dynamic Conquest per faction | 414 |
+| Combat Mission (10 titles, from Beyond Overlord to Cold War) | named campaigns plus scenario counters you tick up (e.g. "Scenarios 12 / 40") | — |
+| Sea Power (early access) | 5 campaigns and 27 single missions | — |
+| Strategic Command (8 titles, incl. Classic editions) | campaigns and DLC campaigns (e.g. Empires in Turmoil, Battles for Ypres) | — |
+
+**Features**
+
+- **Dashboard:** your profile, headline stats, charts of unlocks and episodes over time, running playthroughs, library progress, recent unlocks and your planned list.
+- **Achievement tracker:** search, filter by locked/unlocked/planned, rarity (from Steam global unlock rates), DLC group or wiki difficulty, and sort by rarity. Star the ones you're planning. Each achievement opens a detail panel with an unlock date, the playthrough it was earned in, and your notes.
+- **Bulk setup:** filter a list and mark everything shown as unlocked in one go, which is handy for entering achievements you already have.
+- **Custom goals:** add your own challenges to any game ("One Tag", "No allies", viewer dares).
+- **Missions (wargames):** tick off campaigns and battles, filter by side (NATO/PACT, Allies/Axis, Germany/USSR…), content pack, DLC you own or status, and star the ones you're planning. Each mission opens a panel with the date, result (decisive victory to decisive defeat), difficulty, the playthrough it was part of and notes. Scenario packs without fixed names use counters. Add your own missions, or paste a whole list in one go (one per line).
+- **Weekly historical playthroughs:** every Monday the dashboard suggests one historically minded run each for Europa Universalis (IV or V), Victoria (II or 3) and Hearts of Iron (III or IV), picked from a curated list of interesting nations (no backwaters). Each pick has a start date, historical goals and house rules. **Start this playthrough** creates it on your board with the goals in its notes. You can browse past and upcoming weeks, and the same nation won't come back within three weeks.
+- **Playthroughs (content tracking):** a drag-and-drop board (Idea, Planned, In progress, On hold, Finished, Abandoned) with:
+  - target achievements and missions, plus suggestions: type a nation such as "Byzantium" and it finds every achievement that mentions it
+  - an episode log (planned, recorded, edited, scheduled, published, with dates, length and link)
+  - a session journal with real and in-game dates (war, milestone, setback, content idea)
+- **Codex per game:** about, timeframe and start dates, how to keep achievements enabled, planning tips, rarity breakdown, quick wins, hardest remaining, and a DLC list you can tick as owned.
+- **Search everything** (achievements, missions, games) with <kbd>Ctrl</kbd>+<kbd>K</kbd>.
+- **Themes:** Nebula, Aurora, Ember, Ocean and Dusk, with adjustable blur, a reduce-transparency mode and game-art backgrounds.
+- **Backups:** export or import a JSON file. The desktop app also keeps one automatic backup per day for the last 14 days.
+
+| | |
+|---|---|
+| ![Game page](screenshots/game.jpg) | ![Playthrough](screenshots/playthrough.jpg) |
+| ![Wargame missions](screenshots/missions.jpg) | ![Weekly playthroughs](screenshots/weekly.jpg) |
+| ![Wargames library](screenshots/wargames.jpg) | ![Library](screenshots/library.jpg) |
+
+## Your data
+
+- Desktop app: `campaign-companion-data.json` in the folder shown under **Settings → Your data** (there's an "Open data folder" button). Daily backups are in `backups/` beside it.
+- Backups are plain JSON. **Import backup** restores one, on either OS and in either the desktop or browser version.
+
+## Building from source
+
+Needs Node.js 20 or newer.
+
+```bash
+npm install
+npm start                     # run the desktop app in development
+npm run dist:linux            # AppImage + .deb   → dist/
+npm run dist:win              # portable .exe + zip → dist/ (works on Linux too)
+npm run dist:win-installer    # NSIS installer (run this on Windows, or on Linux with Wine)
+```
+
+### Publishing a new version
+
+GitHub Actions (`.github/workflows/build.yml`) builds every package and attaches them to a release when you push a version tag:
+
+```bash
+# bump "version" in package.json first, commit it, then:
+git tag v1.2.0
+git push origin main v1.2.0
+```
+
+The installer always fetches the newest release, so everyone gets the update by re-running the install command.
+
+### Updating the baked-in data (developer only)
+
+The app never goes online, but you can refresh its data snapshot from a machine that can:
+
+```bash
+npm run data:refresh   # re-downloads Steam lists, icons, store info and EU5 wiki notes, then rebuilds app/data/data.js
+npm run data:build     # rebuilds app/data/data.js from tools/raw without going online
+```
+
+Game metadata, achievement rules, tips and the unofficial challenge lists are in `tools/meta.py`. Wargame mission lists are in `tools/missions.py`. The weekly playthrough pool is in `app/data/weekly.js` (plain JS, no build step). Edit them and run `npm run data:build`.
+
+## Project layout
+
+```
+app/            the whole UI: plain HTML, CSS and JS with no framework, runs from file://
+  data/data.js  generated catalogue (achievements, missions, rarity, DLC, wiki notes)
+  data/weekly.js curated nations for the weekly historical playthroughs
+  assets/       achievement icons, cover art, fonts (OFL), app icon
+electron/       desktop shell: file storage, backups, network blocked
+build/          app icons and the Windows icon-embedding hook
+tools/          data-refresh scripts and the raw snapshot they build from
+```
+
+## Credits
+
+- Achievement names, descriptions, icons and global unlock rates: Steam (snapshot 10 Dec 2026).
+- Europa Universalis V starting conditions, requirements, notes and difficulty ratings: [Europa Universalis 5 Wiki](https://eu5.paradoxwikis.com/Achievements), CC BY-SA 3.0.
+- Wargame mission lists: the games' Steam store pages and the WARNO, Steel Division, Wargame and Gates of Hell community wikis.
+- Fonts: Plus Jakarta Sans and Outfit (SIL Open Font License).
+- Not affiliated with Paradox Interactive, Creative Assembly, SEGA, Eugen Systems, Battlefront, Slitherine/Matrix Games, Fury Software, Barbedwire Studios, Digitalmindsoft, Triassic Games, MicroProse or Valve. Game names and art belong to their owners. This is a personal companion tool.

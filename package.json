@@ -1,0 +1,95 @@
+{
+  "name": "campaign-companion",
+  "productName": "Campaign Companion",
+  "version": "1.1.0",
+  "description": "Offline achievement, mission and playthrough tracker for Paradox, historical Total War and wargames",
+  "author": "Campaign Companion",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist:linux": "electron-builder --linux",
+    "dist:win": "electron-builder --win",
+    "dist:win-installer": "electron-builder --win nsis",
+    "data:refresh": "bash tools/refresh_data.sh",
+    "data:build": "python3 tools/build_data.py tools/raw/steam tools/raw/store/store_cache.json tools/raw/eu5_parsed.json app/data/data.js"
+  },
+  "build": {
+    "appId": "app.campaigncompanion.desktop",
+    "productName": "Campaign Companion",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "app/**/*",
+      "electron/**/*",
+      "build/icon.png",
+      "package.json"
+    ],
+    "asar": true,
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Utility",
+      "icon": "build/icon.png",
+      "synopsis": "Offline achievement and mission tracker for strategy games",
+      "artifactName": "Campaign-Companion-linux-${arch}.${ext}",
+      "maintainer": "Campaign Companion <noreply@example.com>",
+      "syncDesktopName": true,
+      "executableName": "campaign-companion"
+    },
+    "deb": {
+      "packageName": "campaign-companion"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "signAndEditExecutable": false,
+      "artifactName": "Campaign-Companion-windows-x64.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "Campaign Companion",
+      "artifactName": "Campaign-Companion-Setup.${ext}"
+    },
+    "portable": {
+      "artifactName": "Campaign-Companion-Portable.${ext}"
+    },
+    "publish": null,
+    "afterPack": "build/afterPack.js"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0",
+    "resedit": "^2.0.3"
+  },
+  "homepage": "https://github.com/resentfuldragon/campaign-companion",
+  "desktopName": "campaign-companion.desktop",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/resentfuldragon/campaign-companion.git"
+  },
+  "bugs": {
+    "url": "https://github.com/resentfuldragon/campaign-companion/issues"
+  }
+}

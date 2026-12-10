@@ -1,0 +1,332 @@
+{
+ "Absolute Zero": {
+  "date": "November 16th, 1941",
+  "place": "Volokolamsk, near Moscow"
+ },
+ "Among the Heavens": {
+  "date": "September 1942",
+  "place": "Mount Elbrus, Caucasus"
+ },
+ "Back to Square One": {
+  "date": "January 16th, 1942",
+  "place": "Glushkovo"
+ },
+ "Battle of Smolensk": {
+  "date": "21 July, 1941",
+  "place": "East of Smolensk, relief offensive"
+ },
+ "Bloodshed at Seelow Heights": {
+  "date": "April, 1945",
+  "place": "Seelow, Germany"
+ },
+ "Carpathian Turmoil": {
+  "date": "September 25th, 1944",
+  "place": "Carpathian mountains, Belgrade region, Yugoslavia"
+ },
+ "Clash at Narva": {
+  "date": "March 10th, 1944",
+  "place": "West of Narva"
+ },
+ "Closing the Pocket": {
+  "date": "October 8, 1944",
+  "place": "South of Memel, Lithuania"
+ },
+ "Downfall": {
+  "date": "April, 1945",
+  "place": "Berlin, Germany"
+ },
+ "Escaping the Pocket": {
+  "date": "August 19th, 1944",
+  "place": "Magny, Normandy, France",
+  "faction": "3rd Fallschirmjäger Division"
+ },
+ "In Spite of Everything": {
+  "date": "November 23rd, 1943",
+  "faction": "Armeegruppe 35/46"
+ },
+ "Kharkov": {
+  "date": "February, 1943",
+  "place": "On the west side of Kharkov"
+ },
+ "Last Stand at the Ruhr": {
+  "date": "April 17th, 1945",
+  "place": "Attern, Ruhr, Germany",
+  "faction": "116th Panzer Division"
+ },
+ "Mamayev Kurgan": {
+  "date": "September, 1942",
+  "place": "Stalingrad"
+ },
+ "Operation Bagration": {
+  "date": "4 July, 1944",
+  "place": "Berezina line"
+ },
+ "Operation Bustard Hunt": {
+  "date": "May 5th, 1942",
+  "place": "Kerch peninsula"
+ },
+ "Operation Luttich": {
+  "date": "August 7th-8th, 1944",
+  "place": "Mortain, Normandy, France",
+  "faction": "116th Panzer Division"
+ },
+ "Pavlov's House": {
+  "date": "September 27th, 1942",
+  "place": "Stalingrad"
+ },
+ "Street to Street": {
+  "date": "November 7th, 1943",
+  "place": "Fastiv, Kyiv oblast"
+ },
+ "The Ace of Swords": {
+  "date": "July 9th, 1943",
+  "place": "Petrovka, south of Kursk"
+ },
+ "The Big Prize": {
+  "date": "October 20th, 1941",
+  "place": "Glushkovo, north of Vyazma"
+ },
+ "The Bloody Ardennes": {
+  "date": "January 13th, 1945",
+  "place": "Thirimont, Ardennes, Belgium",
+  "faction": "3rd Fallschirmjäger Division"
+ },
+ "The Citadel": {
+  "date": "July 7th, 1943",
+  "place": "Ponyri, Kursk Oblast"
+ },
+ "The Cold Supper": {
+  "date": "November 9th, 1941",
+  "place": "Tikhvin railway hub"
+ },
+ "The Final Offensive": {
+  "date": "March 10th, 1945",
+  "place": "East of Lake Balaton, Hungary"
+ },
+ "The Hills of Saint-Lo": {
+  "date": "June 10th-16th, 1944",
+  "place": "Hill 192, Normandy, France",
+  "faction": "3rd Fallschirmjäger Division"
+ },
+ "The Koenigsberg Cauldron": {
+  "date": "April 6th, 1945",
+  "place": "Königsberg, Eastern Prussia"
+ },
+ "The Legend of Krasny Bor": {
+  "date": "10th of February, 1943",
+  "place": "Krasny Bor, Leningrad Oblast"
+ },
+ "The Siege of Sevastopol": {
+  "date": "June 17th, 1942",
+  "place": "Sevastopol, Crimea"
+ },
+ "Unbroken": {
+  "date": "October 20th, 1942",
+  "place": "Occupied Ukraine"
+ },
+ "Wacht Am Rhein": {
+  "date": "December 20th, 1944",
+  "place": "Samree, Ardennes, Belgium",
+  "faction": "116th Panzer Division"
+ },
+ "Winter Storm": {
+  "date": "December 19-22, 1942",
+  "place": "Gromoslavka"
+ },
+ "Arctic Fox": {
+  "date": "July, 1941",
+  "place": "Alakurtti, Murmansk region"
+ },
+ "Battle of Bloody Gulch": {
+  "date": "June 13th, 1944",
+  "place": "near Carentan, Normandy, France",
+  "faction": "101st Airborne Division \"Screaming Eagles\""
+ },
+ "Battle of Hurtgen Forest": {
+  "date": "November, 1944",
+  "place": "Hurtgen Forest",
+  "faction": "2nd Ranger Battalion"
+ },
+ "Battle of the Bulge": {
+  "date": "January, 1945",
+  "place": "Region between Hotton and Bastogne",
+  "faction": "American Forces"
+ },
+ "Christmas Trouble": {
+  "date": "December 21-25, 1944",
+  "place": "Marcouray, Ardennes, Belgium",
+  "faction": "3rd Armored Division 'Spearhead'"
+ },
+ "Contesting Hell's Highway": {
+  "date": "September 24th, 1944",
+  "place": "Veghel, Netherlands",
+  "faction": "101st Airborne Division \"Screaming Eagles\""
+ },
+ "Crimson Ridge": {
+  "date": "December 21st, 1944",
+  "place": "Elsenborn Ridge, Ardennes, Belgium",
+  "faction": "82nd Airborne Division \"All American\""
+ },
+ "Days of Days": {
+  "date": "June 6th, 1944",
+  "place": "Pointe du Hoc, Normandy",
+  "faction": "2nd Ranger Battalion"
+ },
+ "Dropped into the Fire": {
+  "date": "June 6th, 1944",
+  "place": "Ste-Mere-Eglise, Normandy, France",
+  "faction": "82nd Airborne Division"
+ },
+ "Falaise Pocket": {
+  "date": "17 August, 1944",
+  "place": "Falaise, Calvados",
+  "faction": "Combat Command B, 3rd Armored Division"
+ },
+ "Hedgerow Hell": {
+  "date": "July 11th, 1944",
+  "place": "Les Hauts-Vents, West of Pont-Hebert, Normandy",
+  "faction": "3rd Armored Division “Spearhead”"
+ },
+ "Hill 400": {
+  "date": "December 16th, 1944",
+  "place": "Hill 400, Hürtgen Forest, Germany",
+  "faction": "2nd Ranger Battalion"
+ },
+ "Hold Fast!": {
+  "date": "June 6th, 1944",
+  "place": "Brécourt Manor, Normandy, France",
+  "faction": "101st Airborne Division \"Screaming Eagles\""
+ },
+ "Honkaniemi": {
+  "date": "26 February, 1940",
+  "place": "Honkaniemi, Karelian Isthmus"
+ },
+ "Ilomantsi": {
+  "date": "July, 1944",
+  "place": "Ilomantsi, Karelian Front"
+ },
+ "Lair of the Beast": {
+  "date": "March 6th, 1945",
+  "place": "Köln, Germany",
+  "faction": "3rd Armored Division 'Spearhead'"
+ },
+ "Mortain Counterattack": {
+  "date": "August 7th, 1944",
+  "place": "Mortain, Normandy, France",
+  "faction": "3rd Armored Division “Spearhead”"
+ },
+ "Nuts!": {
+  "date": "December 25th, 1944",
+  "place": "Champs, Ardennes, Belgium",
+  "faction": "101st Airborne Division \"Screaming Eagles\""
+ },
+ "Operation Cobra": {
+  "date": "July, 1944",
+  "place": "Outskirts of Marigny",
+  "faction": "Combat Command B, 3rd Armored Division"
+ },
+ "Petrozavodsk": {
+  "date": "September, 1941",
+  "place": "Petrozavodsk"
+ },
+ "Stalin's Big Guns": {
+  "date": "31st August, 1941",
+  "place": "Ino, Finland",
+  "faction": "4th Army Corps"
+ },
+ "Stand at La Fiere": {
+  "date": "June 6th, 1944",
+  "place": "La Fière, Normandy, France",
+  "faction": "82nd Airborne Division \"All American\""
+ },
+ "Surrounded at Noville": {
+  "date": "December 20th, 1944",
+  "place": "Noville, Ardennes, Belgium",
+  "faction": "101st Airborne Division \"Screaming Eagles\""
+ },
+ "The Bridge Too Far": {
+  "date": "8th October, 1944",
+  "place": "Tornio, Finno-Swedish border",
+  "faction": "11th Jaeger Regiment"
+ },
+ "The Eagles and the Devils": {
+  "date": "June 12th, 1944",
+  "place": "Carentan, Normandy, France",
+  "faction": "101st Airborne Division \"Screaming Eagles\""
+ },
+ "The Northern Gambit": {
+  "date": "26th June, 1944",
+  "place": "Tali-Ihantala, Portinhoikka crossroads, Finland",
+  "faction": "48th Jaeger Regiment"
+ },
+ "The Pathfinders": {
+  "date": "June 6th, 1944",
+  "place": "Normandy, France",
+  "faction": "501st PIR, 101st"
+ },
+ "The Raate Road": {
+  "date": "4th of January, 1940",
+  "place": "Raate road, Kotiranta, Finland",
+  "faction": "9th JR"
+ },
+ "The Waal Bridge": {
+  "date": "September 20th, 1944",
+  "place": "Nijmegen, Netherlands",
+  "faction": "82nd Airborne Division \"All American\""
+ },
+ "Through Ice and Fire": {
+  "date": "December 18th, 1939",
+  "place": "Summa, Finland",
+  "faction": "2nd battalion of the 9th JR"
+ },
+ "Through the Fire": {
+  "date": "31st August, 1941",
+  "place": "Porlampi, Karelian isthmus",
+  "faction": "8th Infantry Division"
+ },
+ "When Will It End?": {
+  "date": "April 20th, 1945",
+  "place": "Drethem, Germany",
+  "faction": "82nd Airborne Division \"All American\""
+ },
+ "Red Tide": {
+  "date": "December 29th, 1941",
+  "place": "Feodosia, Crimea, Ukraine",
+  "faction": "Lt. Aydinov's landing party, Soviet Black Sea Fleet"
+ },
+ "The Trap": {
+  "date": "July 15th, 1944",
+  "place": "Belarus",
+  "faction": "Elements of the 4th Panzer Army"
+ },
+ "Tutorial 1: Infantry Control": {
+  "date": "June 22nd, 1941",
+  "place": "Border with the USSR",
+  "faction": "Army Group Centre"
+ },
+ "Tutorial 2: Vehicle Control": {
+  "date": "June 23rd, 1941",
+  "place": "Border with the USSR",
+  "faction": "Army Group Centre"
+ },
+ "Tutorial 3: AT Guns and Artillery": {
+  "date": "June 24th, 1941",
+  "place": "Border with the USSR",
+  "faction": "Army Group Centre"
+ },
+ "Tutorial 4: Reinforcements": {
+  "date": "June 25th, 1941",
+  "place": "Border with the USSR",
+  "faction": "Army Group Centre"
+ },
+ "Tutorial 5: Trial by Fire": {
+  "date": "June 26th, 1941",
+  "place": "Border with the USSR",
+  "faction": "Army Group Centre"
+ },
+ "Yugoslavian Heroes": {
+  "date": "March 13th, 1945",
+  "place": "Outskirts of Sarajevo, Yugoslavia",
+  "faction": "Elements of the Yugoslav People's Liberation Army"
+ }
+}
