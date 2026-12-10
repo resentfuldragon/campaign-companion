@@ -392,6 +392,9 @@ BROKENARROW = [
         ('The Ride of the VDV', 'Take Riga airport with airdropped VDV.'),
         ("Road to Fiddler's Green", 'The US Marine fleet has been found.'),
     ]),
+    dict(id='woa', n='War on Air', k='mission', dlc='War on Air', d='DLC story campaign running alongside the main story. Coming Q4 2026; add the mission names once they are known.', items=[
+        ('War on Air campaign', 'Six interconnected missions leading Russian Guard forces with Lt. Col. Ilya Kotov, on four new maps: Kronstadt, Vyborg, Leningrad Nuclear Power Plant and Tallinn Fortress. Your choices shape later missions and the ending.', {'c': 6}),
+    ]),
 ]
 TGWWF = [
     dict(id='campaign', n='Campaign', k='campaign', d='The 1914 – 1919 campaign: a turn-based theatre map with real-time battles.', sides=['Allies', 'Central Powers'], items=[
