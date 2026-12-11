@@ -453,6 +453,25 @@ GAMES = [
 
 
 # Unofficial challenges for games with no Steam achievements. Each entry is (name, description).
+# Endings, victory types and goals suggested in the playthrough editor ("Ending or goal").
+# Games not listed here get a sensible default for their series in the app.
+ENDINGS = {
+    'uoc2': ['Historical campaign', 'Alternative-history branch'],
+    'gtcw': ['Union victory', 'Confederate victory', 'European intervention ends the war', 'Lincoln loses the 1864 election'],
+    'tgwwf': ['Allied victory', 'Central Powers victory'],
+    'brokenarrow': ['Gold medal', 'Silver medal', 'Bronze medal'],
+    'rimworld': ['Ship to the stars', 'Royal ascent', 'The Archonexus', 'Void awakening', 'The Mechhive'],
+    'manorlords': ['Growth: reach Large Town', 'Conquest: claim every region', 'Domination: eliminate the other lords', 'Endless'],
+    'civ3': ['Conquest', 'Domination', 'Space Race', 'Diplomatic', 'Cultural', 'Histographic (score)'],
+    'civ4': ['Time (score)', 'Conquest', 'Domination', 'Cultural', 'Space Race', 'Diplomatic'],
+    'civ4col': ['Win the War of Independence'],
+    'civ5': ['Domination', 'Science', 'Cultural', 'Diplomatic', 'Time (score)'],
+    'civ6': ['Science', 'Culture', 'Domination', 'Religious', 'Diplomatic', 'Score'],
+    'civ7': ['Science', 'Culture', 'Military', 'Economic', 'Score'],
+    'civbe': ['Contact', 'Domination', 'Emancipation', 'Promised Land', 'Transcendence'],
+    'stellaris': ['Victory year (highest score)', 'Conquer the galaxy', 'Defeat the endgame crisis', 'Become the crisis'],
+}
+
 CHALLENGES = {
     'civ3': [
         ('Conquest Victory', 'Eliminate every rival civilization.'),

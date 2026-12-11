@@ -5,7 +5,7 @@ The finished app reads only the generated file; it never goes online.
 """
 import json, os, re, sys, datetime
 sys.path.insert(0, os.path.dirname(__file__))
-from meta import GAMES, CHALLENGES, DLC_EXTRA
+from meta import GAMES, CHALLENGES, DLC_EXTRA, ENDINGS
 from missions import MISSIONS
 
 steam_dir, store_path, eu5_path, out_path = sys.argv[1:5]
@@ -124,6 +124,7 @@ for g in GAMES:
     g['ach'] = ach
     g['wiki'] = wiki
     g['mgroups'], g['mis'] = build_missions(g['id'])
+    if ENDINGS.get(g['id']): g['endings'] = ENDINGS[g['id']]
     nmis = len(g['mis'])
     total += len(ach)
     out['games'].append(g)

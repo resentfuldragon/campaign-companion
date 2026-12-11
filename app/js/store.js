@@ -322,6 +322,14 @@ const hasAchTab = (g) => g.official || gameList(g).length > 0;
 const gameDefaultTab = (g) => (g.hasMis && !g.official ? 'missions' : g.hasMis && g.family === 'wargame' ? 'missions' : 'achievements');
 
 /* ------------------------------------------------------------- playthroughs */
+const ENDING_DEFAULTS = {
+  paradox: ['Historical outcome', 'Alternative history', 'World conquest'],
+  totalwar: ['Short campaign victory', 'Long campaign victory'],
+  wargame: ['Decisive victory', 'Historical result', 'Alternative history'],
+  strategy: ['Historical outcome', 'Alternative history'],
+  sandbox: ['Found my own realm', 'Story ending'],
+};
+const endingOptions = (g) => (g && (g.endings || ENDING_DEFAULTS[g.family])) || [];
 function runById(id) { return S().runs.find((r) => r.id === id); }
 function runProgress(r) {
   const g = GAME[r.game]; if (!g || !r.targets.length) return { done: 0, total: 0, pct: 0 };

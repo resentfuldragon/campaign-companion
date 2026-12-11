@@ -16,6 +16,7 @@ Or by hand: `sudo apt install ./Campaign-Companion-linux-amd64.deb`, or run the 
 
 - **Installed tab:** the games in your rotation have their own tab in the library.
 - **Campaigns become playthroughs:** tick a campaign as done and it appears under Finished on the Playthroughs board with its completion date. Campaigns you ticked before this update are added too. "I've started this campaign" (in a campaign's panel) adds it to your current playthroughs, and moving that playthrough to Finished ticks the campaign. Single battles and missions don't create playthroughs.
+- **Playthrough details:** every playthrough can record the side or nation you play, the achievements you're hunting, and an **ending or goal**, with suggestions per game (Unity of Command II's historical or alternative-history branch, RimWorld's endings, Civilization victory types, Manor Lords win conditions and more). A campaign's playthrough that you've edited is never removed automatically.
 
 ## What's new in 1.2.1
 

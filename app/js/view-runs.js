@@ -11,7 +11,7 @@ function runCard(r) {
     <div class="strip" style="background-image:url('${g.heroImg}')"><span class="chip">${esc(g.short)}</span></div>
     <div class="body">
       <div class="t ellipsis">${esc(r.title || 'Untitled run')}</div>
-      <div class="s ellipsis">${esc(r.nation || '—')}${r.series ? ` · ${esc(r.series)}` : ''}</div>
+      <div class="s ellipsis">${esc(r.nation || '—')}${r.ending ? ` · ${esc(r.ending)}` : ''}${r.series ? ` · ${esc(r.series)}` : ''}</div>
       ${p.total ? `<div class="row small" style="margin-top:10px"><span class="dim">Targets</span><span class="spacer"></span><b class="num">${p.done}/${p.total}</b></div><div style="margin-top:5px">${progressBar(p.pct, 'thin')}</div>` : ''}
       <div class="foot"><span>${icon('video')} ${r.episodes.length}${pub ? ` · ${pub} live` : ''}</span><span>${icon('scroll')} ${r.journal.length}</span><span class="spacer"></span><span>${r.status === 'done' ? `${icon('check', 'sm')} ${r.finished ? fmtDate(r.finished) : 'Finished'}` : ago(runLastActivity(r))}</span></div>
     </div></div>`;
@@ -96,7 +96,7 @@ function viewRun(id, tab = 'overview') {
         <div style="min-width:0;flex:1 1 300px">
           <div class="row wrap" style="gap:6px;margin-bottom:10px">${statusPill(RUN_S[r.status])}<a class="chip" href="#/game/${g.id}">${esc(g.title)}</a>${r.ironman ? '<span class="chip">Ironman</span>' : ''}${r.difficulty ? `<span class="chip">${esc(r.difficulty)}</span>` : ''}${r.tags.map((t) => `<span class="chip">#${esc(t)}</span>`).join('')}</div>
           <h1>${esc(r.title || 'Untitled run')}</h1>
-          <div class="meta"><span>${icon('flag', 'sm')} ${esc(r.nation || 'No nation set')}</span>${r.series ? `<span>${icon('video', 'sm')} ${esc(r.series)}${r.platform ? ' · ' + esc(r.platform) : ''}</span>` : ''}${r.ingameNow || r.ingameStart ? `<span>${icon('clock', 'sm')} ${esc(r.ingameStart || '?')} → ${esc(r.ingameNow || 'now')}</span>` : ''}</div>
+          <div class="meta"><span>${icon('flag', 'sm')} ${esc(r.nation || 'No nation set')}</span>${r.ending ? `<span>${icon('target', 'sm')} ${esc(r.ending)}</span>` : ''}${r.series ? `<span>${icon('video', 'sm')} ${esc(r.series)}${r.platform ? ' · ' + esc(r.platform) : ''}</span>` : ''}${r.ingameNow || r.ingameStart ? `<span>${icon('clock', 'sm')} ${esc(r.ingameStart || '?')} → ${esc(r.ingameNow || 'now')}</span>` : ''}</div>
           <div class="row" style="margin-top:14px;gap:8px">
             <select class="select pill" id="runStatus">${RUN_STATUS.map((s) => `<option value="${s.k}" ${r.status === s.k ? 'selected' : ''}>${s.l}</option>`).join('')}</select>
             <button class="btn sm" data-action="edit-run" data-run="${r.id}">${icon('edit', 'sm')} Edit</button>
@@ -150,10 +150,11 @@ function runOverviewTab(r, g) {
     </div>
     <div class="col" style="gap:16px">
       <div class="panel pad">
-        <div class="panel-h"><h3>Details</h3></div>
+        <div class="panel-h"><h3>Details</h3><span class="spacer"></span><button class="btn ghost sm" data-action="edit-run" data-run="${r.id}">${icon('edit', 'sm')} Edit</button></div>
         <div class="kv">
           <span class="k">Game</span><span><a href="#/game/${g.id}">${esc(g.title)}</a></span>
-          <span class="k">Nation / faction</span><span>${esc(r.nation || '—')}</span>
+          <span class="k">Side / nation</span><span>${esc(r.nation || '—')}</span>
+          <span class="k">Ending or goal</span><span>${esc(r.ending || '—')}</span>
           <span class="k">In-game start</span><span>${esc(r.ingameStart || '—')}</span>
           <span class="k">In-game now</span><span>${esc(r.ingameNow || '—')}</span>
           <span class="k">Difficulty</span><span>${esc(r.difficulty || '—')}</span>
@@ -216,7 +217,8 @@ function runModal(existing = null, preset = {}) {
       <label class="field">Game <select class="select" name="game">${rotFirst ? `<optgroup label="In your rotation">${GAMES.filter((g) => inRotation(g.id)).map(opt).join('')}</optgroup>` : ''}<optgroup label="Paradox Interactive">${famOpts('paradox')}</optgroup><optgroup label="Total War">${famOpts('totalwar')}</optgroup><optgroup label="Wargames">${famOpts('wargame')}</optgroup><optgroup label="Strategy">${famOpts('strategy')}</optgroup><optgroup label="Sandbox">${famOpts('sandbox')}</optgroup></select></label>
       <label class="field">Status <select class="select" name="status">${RUN_STATUS.map((s) => `<option value="${s.k}" ${r.status === s.k ? 'selected' : ''}>${s.l}</option>`).join('')}</select></label>
       <label class="field">Title <input class="input" name="title" maxlength="120" value="${esc(r.title)}" placeholder="e.g. Byzantium Restored"></label>
-      <label class="field">Nation / faction <input class="input" name="nation" maxlength="80" value="${esc(r.nation)}" placeholder="e.g. Byzantium, Julii, Oda"></label>
+      <label class="field">Side, nation or faction <input class="input" name="nation" maxlength="80" value="${esc(r.nation)}" placeholder="e.g. Axis, Byzantium, Oda"></label>
+      <label class="field">Ending or goal <input class="input" name="ending" list="runEndings" maxlength="120" value="${esc(r.ending || '')}" placeholder="Pick a suggestion or type your own"><datalist id="runEndings"></datalist></label>
       <label class="field">Series / playlist <input class="input" name="series" maxlength="120" value="${esc(r.series || '')}" placeholder="Optional"></label>
       <label class="field">Platform <select class="select" name="platform">${['', 'YouTube', 'Twitch', 'YouTube + Twitch', 'TikTok', 'Kick', 'Podcast', 'Blog / AAR', 'Other'].map((p) => `<option value="${esc(p)}" ${(r.platform || '') === p ? 'selected' : ''}>${p || 'None / personal'}</option>`).join('')}</select></label>
       <label class="field">In-game start <input class="input" name="ingameStart" maxlength="40" value="${esc(r.ingameStart || '')}" placeholder="e.g. 11 Nov 1444"></label>
@@ -235,6 +237,7 @@ function runModal(existing = null, preset = {}) {
   const gameSel = m.querySelector('[name=game]'), nation = m.querySelector('[name=nation]'), tQ = m.querySelector('#tQ');
   const draw = () => {
     const g = GAME[gameSel.value];
+    m.querySelector('#runEndings').innerHTML = endingOptions(g).map((x) => `<option value="${esc(x)}"></option>`).join('');
     // missions first for wargames, as 'm:<id>' so they never collide with achievement ids
     const mis = missionList(g).map((x) => ({ id: 'm:' + x.id, name: misLabel(x), desc: [(g.mGroup[x.group] || {}).n || 'Custom mission', x.desc].filter(Boolean).join(' · '), mis: x, done: isMDone(g.id, x.id) }));
     const ach = gameList(g).map((a) => ({ id: a.id, name: a.name, desc: a.desc, a, pct: a.pct, done: isUnlocked(g.id, a.id) }));
@@ -256,10 +259,10 @@ function runModal(existing = null, preset = {}) {
   m.querySelector('#runSave').onclick = () => {
     const f = formData(m);
     if (!f.title && !f.nation) { m.querySelector('[name=title]').focus(); toast(`${icon('info')} Give the run a title or a nation`); return; }
-    const fields = { game: f.game, status: f.status, title: f.title || f.nation, nation: f.nation, series: f.series, platform: f.platform, ingameStart: f.ingameStart, difficulty: f.difficulty, rules: f.rules, ironman: f.ironman,
+    const fields = { game: f.game, status: f.status, title: f.title || f.nation, nation: f.nation, ending: f.ending, series: f.series, platform: f.platform, ingameStart: f.ingameStart, difficulty: f.difficulty, rules: f.rules, ironman: f.ironman,
       tags: f.tags.split(',').map((t) => t.trim().replace(/^#/, '')).filter(Boolean), targets: [...targets] };
     let run;
-    if (existing) { Object.assign(existing, fields); run = existing; if (fields.status === 'active' && !run.started) run.started = today(); if (run.status === 'done' && !run.finished) run.finished = today(); syncRunToMission(run); Store.touch(); }
+    if (existing) { Object.assign(existing, fields); run = existing; run.auto = false; if (fields.status === 'active' && !run.started) run.started = today(); if (run.status === 'done' && !run.finished) run.finished = today(); syncRunToMission(run); Store.touch(); }
     else { run = newRun(Object.assign(fields, { started: fields.status === 'active' ? today() : null }, preset.notes ? { notes: preset.notes } : {}, preset.weekly ? { weekly: preset.weekly } : {})); }
     closeModal();
     if (!existing) location.hash = `#/run/${run.id}`; else App.render();
