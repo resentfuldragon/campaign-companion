@@ -91,7 +91,7 @@ const ACTIONS = {
     const wasOn = rotationOn(); const on = !inRotation(gid);
     setRotation(gid, on);
     toast(`${icon(on ? 'check' : 'x')} ${esc(g.short)} ${on ? 'added to' : 'removed from'} your rotation`);
-    const inPlace = App.route.name === 'library' && !libUI.rotOnly && wasOn === rotationOn();
+    const inPlace = App.route.name === 'library' && libUI.family !== 'installed' && wasOn === rotationOn();
     if (!inPlace) { App.render(); return; }
     for (const b of document.querySelectorAll(`[data-action="toggle-rot"][data-g="${gid}"]`)) {
       b.classList.toggle('on', on);
@@ -100,6 +100,11 @@ const ACTIONS = {
       const c = b.closest('.game-card'); if (c) c.classList.toggle('rot', on);
     }
     const n = document.getElementById('libRotN'); if (n) n.textContent = S().settings.rotation.filter((x) => GAME[x]).length;
+  },
+  'start-mis-run': () => {
+    const { gid, mid } = drawerCtx; const run = startMissionRun(gid, mid); if (!run) return;
+    App.afterChange({ gid, mid, fromDrawer: true }); openMis(gid, mid);
+    toast(`${icon('film')} <span><b>${esc(run.title)}</b> added to your current playthroughs</span>`, { action: () => { location.hash = `#/run/${run.id}`; }, actionLabel: 'Open' });
   },
   'mis-fold': (el) => {
     const g = GAME[App.route.args[0]]; const x = g.mgroups.find((y) => y.id === el.dataset.grp) || { id: el.dataset.grp };
@@ -218,6 +223,7 @@ function welcome() {
 
 (async function start() {
   await Store.init();
+  migrateCampaignRuns();
   applySettings();
   App.render(true);
   if (Store.loadError) toast(`${icon('info')} ${esc(Store.loadError)}`, { ms: 9000 });

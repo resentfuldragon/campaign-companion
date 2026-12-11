@@ -289,10 +289,10 @@ function misRow(g, m) {
       <div class="mis-name"><span>${esc(m.name)}</span>${m.side ? `<span class="chip side">${esc(m.side)}</span>` : ''}</div>
       ${m.desc ? `<div class="mis-desc clamp2">${esc(m.desc)}</div>` : ''}
       ${m.c ? `<div class="mis-count">${progressBar((n / m.c) * 100, 'thin blue')}<span class="num small">${n} / ${m.c}</span></div>` : ''}
-      ${done || s.r || s.n || s.pt || m.custom ? `<div class="ach-tags">
+      ${done || s.r || s.n || (s.pt && runById(s.pt)) || m.custom ? `<div class="ach-tags">
         ${done ? `<span class="chip good">${icon('check', 'sm')} ${s.d ? fmtDate(s.d) : 'Done'}</span>` : ''}
         ${s.r ? `<span class="chip">${esc(s.r)}</span>` : ''}
-        ${s.pt && runById(s.pt) ? `<span class="chip">${icon('film', 'sm')} ${esc(runById(s.pt).title || 'Playthrough')}</span>` : ''}
+        ${s.pt && runById(s.pt) ? `<span class="chip ${runById(s.pt).status === 'active' ? 'acc' : ''}">${icon('film', 'sm')} ${runById(s.pt).status === 'active' ? 'Playing now' : esc(runById(s.pt).title || 'Playthrough')}</span>` : ''}
         ${m.custom ? `<span class="chip">${icon('pen', 'sm')} Custom</span>` : ''}
         ${s.n ? `<span class="chip" title="Has a note">${icon('edit', 'sm')}</span>` : ''}
       </div>` : ''}
@@ -315,7 +315,7 @@ function toggleMis(gid, mid, runId = null) {
   setMDone(gid, mid, on, today(), runId);
   App.afterChange({ gid, mid });
   if (on) toast(`${icon('target', 'lg')}<div><b>Mission complete</b><div class="small muted">${esc(misLabel(m))}</div></div>`,
-    { action: () => { S().mis[gid] = S().mis[gid] || {}; if (Object.keys(before).length) S().mis[gid][mid] = before; else delete S().mis[gid][mid]; Store.touch(); App.afterChange({ gid, mid }); } });
+    { action: () => { setMDone(gid, mid, false); S().mis[gid] = S().mis[gid] || {}; if (Object.keys(before).length) S().mis[gid][mid] = before; else delete S().mis[gid][mid]; Store.touch(); App.afterChange({ gid, mid }); } });
   requestAnimationFrame(() => { for (const el of $$(`.mis[data-g="${gid}"] .tog:not(.star), .target[data-m] .tog`)) if (el.closest('[data-m]').dataset.m === mid) el.classList.add('pop'); });
 }
 function bumpMis(gid, mid, delta) {
@@ -373,6 +373,9 @@ function openMis(gid, mid) {
           <label class="field full">Your notes <textarea class="textarea" data-dfield="n" placeholder="Approach, losses, what to try next time…">${esc(s.n || '')}</textarea></label>
         </div>
       </div>
+      ${misMakesRun(g, m) ? (() => { const lr = linkedRun(gid, mid); return lr
+        ? `<div class="wiki-block"><h4>Playthrough</h4><a class="mini-ach" href="#/run/${lr.id}" data-action="close-drawer-nav"><span class="t">${esc(lr.title || 'Untitled')}${lr.finished ? ` · ${fmtDate(lr.finished)}` : ''}</span><span class="p">${statusPill(RUN_S[lr.status])}</span></a></div>`
+        : (done ? '' : `<div class="row" style="margin-top:12px"><button class="btn sm" data-action="start-mis-run">${icon('film', 'sm')} I've started this campaign</button><span class="small dim">Adds it to your current playthroughs</span></div>`); })() : ''}
       ${sideMates.length ? `<div class="wiki-block"><h4>Other side</h4>${sideMates.map((x) => `<div class="mini-ach" data-action="open-mis" data-g="${gid}" data-m="${esc(x.id)}"><span class="t">${esc(misLabel(x))}</span><span class="p">${isMDone(gid, x.id) ? `<span class="chip good">${icon('check', 'sm')} Done</span>` : '<span class="chip">Not yet</span>'}</span></div>`).join('')}</div>` : ''}
       ${targetedBy.length ? `<div class="wiki-block"><h4>Targeted by</h4>${targetedBy.map((x) => `<a class="mini-ach" href="#/run/${x.id}" data-action="close-drawer-nav"><span class="t">${esc(x.title || 'Untitled')}</span><span class="p">${statusPill(RUN_S[x.status])}</span></a>`).join('')}</div>` : ''}
       ${m.custom ? `<div class="sep"></div><div class="row"><button class="btn sm" data-action="edit-mis">${icon('edit', 'sm')} Edit mission</button><button class="btn sm danger" data-action="delete-mis">${icon('trash', 'sm')} Delete mission</button></div>` : ''}

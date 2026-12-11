@@ -13,7 +13,7 @@ function runCard(r) {
       <div class="t ellipsis">${esc(r.title || 'Untitled run')}</div>
       <div class="s ellipsis">${esc(r.nation || '—')}${r.series ? ` · ${esc(r.series)}` : ''}</div>
       ${p.total ? `<div class="row small" style="margin-top:10px"><span class="dim">Targets</span><span class="spacer"></span><b class="num">${p.done}/${p.total}</b></div><div style="margin-top:5px">${progressBar(p.pct, 'thin')}</div>` : ''}
-      <div class="foot"><span>${icon('video')} ${r.episodes.length}${pub ? ` · ${pub} live` : ''}</span><span>${icon('scroll')} ${r.journal.length}</span><span class="spacer"></span><span>${ago(runLastActivity(r))}</span></div>
+      <div class="foot"><span>${icon('video')} ${r.episodes.length}${pub ? ` · ${pub} live` : ''}</span><span>${icon('scroll')} ${r.journal.length}</span><span class="spacer"></span><span>${r.status === 'done' ? `${icon('check', 'sm')} ${r.finished ? fmtDate(r.finished) : 'Finished'}` : ago(runLastActivity(r))}</span></div>
     </div></div>`;
 }
 
@@ -74,6 +74,7 @@ function setRunStatus(r, status) {
   if (status === 'active' && !r.started) r.started = today();
   if ((status === 'done' || status === 'dropped') && !r.finished) r.finished = today();
   if (status !== 'done' && status !== 'dropped') r.finished = null;
+  syncRunToMission(r);
   Store.touch();
   toast(`${icon('flag')} <span><b>${esc(r.title || 'Run')}</b> moved to ${esc(RUN_S[status].l)}</span>`);
 }
@@ -258,7 +259,7 @@ function runModal(existing = null, preset = {}) {
     const fields = { game: f.game, status: f.status, title: f.title || f.nation, nation: f.nation, series: f.series, platform: f.platform, ingameStart: f.ingameStart, difficulty: f.difficulty, rules: f.rules, ironman: f.ironman,
       tags: f.tags.split(',').map((t) => t.trim().replace(/^#/, '')).filter(Boolean), targets: [...targets] };
     let run;
-    if (existing) { Object.assign(existing, fields); run = existing; if (fields.status === 'active' && !run.started) run.started = today(); Store.touch(); }
+    if (existing) { Object.assign(existing, fields); run = existing; if (fields.status === 'active' && !run.started) run.started = today(); if (run.status === 'done' && !run.finished) run.finished = today(); syncRunToMission(run); Store.touch(); }
     else { run = newRun(Object.assign(fields, { started: fields.status === 'active' ? today() : null }, preset.notes ? { notes: preset.notes } : {}, preset.weekly ? { weekly: preset.weekly } : {})); }
     closeModal();
     if (!existing) location.hash = `#/run/${run.id}`; else App.render();

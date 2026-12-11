@@ -446,7 +446,7 @@ GTCW = [
 RTW3 = [
     dict(id='nations', n='Campaigns by nation', k='campaign', d='Run a campaign with each of the ten playable navies.', items=[
         'Great Britain', 'Germany', 'United States', 'Japan', 'France', 'Italy', 'Austria-Hungary', 'Russia', 'Spain', 'China']),
-    dict(id='starts', n='Start years', k='campaign', d='Every campaign runs to 1970, whatever the start year.', items=[
+    dict(id='starts', n='Start years', k='campaign', run=False, d='Every campaign runs to 1970, whatever the start year.', items=[
         ('1890 start', 'The pre-dreadnought era.'), ('1900 start', ''), ('1920 start', 'New in Rule the Waves 3.'), ('1935 start', 'New in Rule the Waves 3.')]),
 ]
 RIMWORLD = [

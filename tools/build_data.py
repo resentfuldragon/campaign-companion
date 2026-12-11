@@ -58,7 +58,7 @@ def slug(s):
 def build_missions(gid):
     groups, rows, seen = [], [], set()
     for grp in MISSIONS.get(gid, []):
-        groups.append({'id': grp['id'], 'n': grp['n'], 'k': grp['k'], 'dlc': grp.get('dlc'), 'd': grp.get('d', '')})
+        groups.append(dict({'id': grp['id'], 'n': grp['n'], 'k': grp['k'], 'dlc': grp.get('dlc'), 'd': grp.get('d', '')}, **({'nr': 1} if grp.get('run') is False else {})))
         for it in grp['items']:
             if isinstance(it, str): it = (it, '', {})
             it = list(it); name, desc, extra = it[0], it[1] if len(it) > 1 else '', it[2] if len(it) > 2 else {}

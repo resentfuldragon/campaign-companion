@@ -216,7 +216,62 @@ function patchM(gid, mid, patch) {
   const cur = Object.assign({}, m[mid] || {}, patch);
   for (const k of Object.keys(cur)) if (cur[k] === null || cur[k] === undefined || cur[k] === '' || cur[k] === false || cur[k] === 0) delete cur[k];
   if (Object.keys(cur).length) m[mid] = cur; else delete m[mid];
+  syncMissionRun(gid, mid);
   Store.touch();
+}
+
+/* Campaigns and playthroughs stay in step. Finishing a campaign files it under Playthroughs as a finished
+   playthrough with its completion date; starting one creates a current playthrough; finishing that playthrough
+   ticks the campaign. Only whole campaigns do this, not single battles or missions. */
+const misMakesRun = (g, m) => { const grp = g && m && g.mGroup[m.group]; return !!grp && grp.k === 'campaign' && !grp.nr && !m.c && !m.custom; };
+function linkedRun(gid, mid) {
+  const s = mState(gid, mid) || {};
+  const r = s.pt ? runById(s.pt) : null;
+  return r && r.game === gid ? r : null;
+}
+function syncMissionRun(gid, mid) {
+  const g = GAME[gid]; const m = g && findMis(g, mid);
+  if (!misMakesRun(g, m)) return;
+  const s = mState(gid, mid) || {};
+  const r = linkedRun(gid, mid);
+  const own = r && r.mission === mid;
+  if (isMDone(gid, mid)) {
+    if (!r) {
+      const run = newRun({ game: gid, title: m.name, nation: m.side || '', status: 'done', finished: s.d || null, mission: mid, auto: true,
+        targets: ['m:' + mid], tags: ['campaign'], ironman: false });
+      S().mis[gid][mid].pt = run.id;
+    } else if (own && r.status !== 'done') { r.status = 'done'; r.finished = s.d || today(); }
+    else if (own && r.auto && (s.d || null) !== r.finished) r.finished = s.d || null;
+  } else if (own && r.status === 'done') {
+    if (r.auto && !r.episodes.length && !r.journal.length && !r.notes) {
+      S().runs = S().runs.filter((x) => x !== r);
+      if (S().mis[gid] && S().mis[gid][mid]) { delete S().mis[gid][mid].pt; if (!Object.keys(S().mis[gid][mid]).length) delete S().mis[gid][mid]; }
+    } else { r.status = r.started ? 'active' : 'planned'; r.finished = null; }
+  }
+}
+/* a playthrough of a campaign was moved to Finished (or back out of it) */
+function syncRunToMission(r) {
+  if (!r || !r.mission || !GAME[r.game] || !findMis(GAME[r.game], r.mission)) return;
+  const done = isMDone(r.game, r.mission);
+  if (r.status === 'done' && !done) setMDone(r.game, r.mission, true, r.finished || today(), r.id);
+  else if (r.status !== 'done' && done && (mState(r.game, r.mission) || {}).pt === r.id) setMDone(r.game, r.mission, false);
+}
+function startMissionRun(gid, mid) {
+  const g = GAME[gid]; const m = findMis(g, mid); if (!m) return null;
+  const cur = linkedRun(gid, mid);
+  if (cur && cur.mission === mid && cur.status !== 'done') return cur;
+  const run = newRun({ game: gid, title: m.name, nation: m.side || '', status: 'active', started: today(), mission: mid,
+    targets: ['m:' + mid], tags: ['campaign'], ironman: false });
+  patchM(gid, mid, { pt: run.id });
+  return run;
+}
+/* one-off: campaigns ticked before this feature existed get their finished playthroughs too */
+function migrateCampaignRuns() {
+  if (S().settings.campaignRunsV1) return;
+  const before = S().runs.length;
+  for (const g of GAMES) for (const mid of Object.keys(S().mis[g.id] || {})) if (isMDone(g.id, mid)) syncMissionRun(g.id, mid);
+  S().settings.campaignRunsV1 = true;
+  if (S().runs.length !== before) Store.touch();
 }
 function setMDone(gid, mid, on, date = today(), run = null) {
   const m = findMis(GAME[gid], mid); const s = mState(gid, mid) || {};

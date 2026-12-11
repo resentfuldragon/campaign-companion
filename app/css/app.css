@@ -533,6 +533,7 @@ input[type="range"] { accent-color: var(--accent); width: 100%; }
 .mis-group.folded { margin-bottom: 6px; }
 .mis-group.folded .mis-gh { margin-bottom: 0; }
 .mis-group.folded .fold-i { transform: none; }
+.run-card .foot > span:last-child { white-space: nowrap; }
 .dlc-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex: none; opacity: .8; }
 .mis-gh h3 { margin: 0; font: 650 15px var(--font-d); }
 .mis-gh .chip.dim { opacity: .55; }

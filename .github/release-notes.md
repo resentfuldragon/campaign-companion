@@ -12,6 +12,11 @@ Or by hand: `sudo apt install ./Campaign-Companion-linux-amd64.deb`, or run the 
 
 **Windows 10/11:** `Campaign-Companion-Portable.exe` (single file, no install) or `Campaign-Companion-windows-x64.zip`. The app isn't code-signed, so SmartScreen may warn you: click **More info**, then **Run anyway**.
 
+## What's new in 1.2.2
+
+- **Installed tab:** the games in your rotation have their own tab in the library.
+- **Campaigns become playthroughs:** tick a campaign as done and it appears under Finished on the Playthroughs board with its completion date. Campaigns you ticked before this update are added too. "I've started this campaign" (in a campaign's panel) adds it to your current playthroughs, and moving that playthrough to Finished ticks the campaign. Single battles and missions don't create playthroughs.
+
 ## What's new in 1.2.1
 
 - **Your rotation:** tick the games you have installed right now, using the + on each cover in the library, the button on a game's page, or Settings. The library gets an "In rotation" filter, the dashboard shows your rotation at a glance, and your rotation games come first in the new-playthrough list and progress strips. Weekly picks still come from every Paradox game.
