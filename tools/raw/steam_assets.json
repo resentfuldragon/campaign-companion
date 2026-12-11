@@ -774,5 +774,20 @@
   "page_background_path": "app/1604270?t=1795172888",
   "raw_page_background": "1a8dbf599cde8184165331f29a06dd642fc96d50/page_bg_raw.jpg",
   "last_modified": 1795172888
+ },
+ "809230": {
+  "asset_url_format": "steam/apps/809230/${FILENAME}?t=1793164720",
+  "main_capsule": "capsule_616x353.jpg",
+  "small_capsule": "capsule_231x87.jpg",
+  "header": "header.jpg",
+  "page_background": "page_bg_generated_v6b.jpg",
+  "hero_capsule": "hero_capsule.jpg",
+  "library_capsule": "library_600x900.jpg",
+  "library_capsule_2x": "library_600x900_2x.jpg",
+  "library_hero": "library_hero.jpg",
+  "community_icon": "bf1563244acda9a0e2949a99e7195ed0b6023380",
+  "page_background_path": "app/809230?t=1793164720",
+  "raw_page_background": "page_bg_raw.jpg",
+  "last_modified": 1793164720
  }
 }

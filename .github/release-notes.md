@@ -14,10 +14,10 @@ Or by hand: `sudo apt install ./Campaign-Companion-linux-amd64.deb`, or run the 
 
 ## What's new in 1.2.0
 
-- **New games:** Imperator: Rome, Stellaris, Graviteam Tactics (Operation Star, Mius-Front), Broken Arrow, The Great War: Western Front, Grand Tactician: The Civil War, Rule the Waves 3, Civilization III–VII and Beyond Earth, Colonization, Imperiums: Greek Wars, Aggressors: Ancient Rome, Mount & Blade (all four), RimWorld, Norland, Manor Lords and Going Medieval.
+- **New games:** Imperator: Rome, Stellaris, Graviteam Tactics (Operation Star, Mius-Front), Broken Arrow, The Great War: Western Front, Grand Tactician: The Civil War, Unity of Command II, Rule the Waves 3, Civilization III–VII and Beyond Earth, Colonization, Imperiums: Greek Wars, Aggressors: Ancient Rome, Mount & Blade (all four), RimWorld, Norland, Manor Lords and Going Medieval.
 - **New library sections:** Strategy and Sandbox.
-- **Missions** for Graviteam operations (each tagged with its DLC), Broken Arrow's campaigns (including the War on Air DLC), Great War campaigns and Historic Battles, Grand Tactician campaigns and battles per side, Rule the Waves 3 navies and start years, RimWorld scenarios and endings, Manor Lords scenarios and maps, and Civ IV's Beyond the Sword scenarios.
-- 68 games, 4,395 achievements and challenges, 548 missions.
+- **Missions** for Graviteam operations (each tagged with its DLC), Broken Arrow's campaigns (including the War on Air DLC), Great War campaigns and Historic Battles, Grand Tactician campaigns and battles per side, Unity of Command II campaigns (base game and all DLC), Rule the Waves 3 navies and start years, RimWorld scenarios and endings, Manor Lords scenarios and maps, and Civ IV's Beyond the Sword scenarios.
+- 69 games, 4,405 achievements and challenges, 561 missions.
 
 ## 1.1.0
 

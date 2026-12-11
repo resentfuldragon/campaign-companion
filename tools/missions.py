@@ -492,6 +492,24 @@ CIV4 = [
         ('Mesoamerica', 'Mesoamerican tribes fight each other and the Spanish. Added in patch 3.17.')]),
 ]
 
+UOC2 = [
+    dict(id='campaigns', n='Campaigns', k='campaign', d='One tick per campaign, in historical order. DLC campaigns carry a DLC tag.', items=[
+        ('Blitzkrieg', '1939 – 41: Poland, Norway, Western Europe and the Balkans, to Crete. 13 scenarios, plus alt-history tracks such as Operation Sea Lion.', {'side': 'Axis', 'dlc': 'Blitzkrieg'}),
+        ('Desert Rats', '1940 – 41: Commonwealth campaigns in East Africa, North Africa and the Mediterranean. 20+ scenarios.', {'side': 'Allies', 'dlc': 'Desert Rats'}),
+        ('Desert Fox', '1941 – 43: Rommel and the Afrika Korps. 25+ scenarios, including two alt-history tracks.', {'side': 'Axis', 'dlc': 'Desert Fox'}),
+        ('Barbarossa', '1941: from the summer victories to the gates of Moscow. 23 scenarios.', {'side': 'Axis', 'dlc': 'Barbarossa'}),
+        ('Moscow 41', 'Winter 1941 – 42: the Soviet counter-offensive. 11 scenarios with many variants.', {'side': 'Soviet Union', 'dlc': 'Moscow 41'}),
+        ('Stalingrad', '1942 – 43: Fall Blau, the Caucasus, Stalingrad and Third Kharkov. 15 scenarios, plus a 9-scenario alt-history branch.', {'side': 'Axis', 'dlc': 'Stalingrad'}),
+        ('Don 42', 'Winter 1942 – 43: the Soviet offensives from the Don to the Dnieper. 11 scenarios.', {'side': 'Soviet Union', 'dlc': 'Don 42'}),
+        ('Kursk', '1943: Prokhorovka to the Dnieper. 16 scenarios.', {'side': 'Soviet Union', 'dlc': 'Kursk'}),
+        ('Zitadelle 43', '1943 – 44: the German attack at Kursk to the Korsun Pocket. 15 scenarios with two alt-history tracks.', {'side': 'Axis', 'dlc': 'Kursk'}),
+        ('Western Allies', '1943 – 45: the base game\'s branching Allied campaign.', {'side': 'Allies'}),
+        ('Victory in the East', '1944 – 45: Korsun, Leningrad, Bagration and the fall of Berlin. 25 scenarios.', {'side': 'Soviet Union', 'dlc': 'Berlin'}),
+        ('Balaton 45', '1945: the last Axis offensive in Hungary and Romania. 7 scenarios with an alt-history branch.', {'side': 'Axis', 'dlc': 'Berlin'}),
+        ('Ardennes 44', 'Winter 1944 – 45: the Ardennes offensive and the last stands in the East. 7 scenarios, plus a 7-scenario alt-history branch.', {'side': 'Axis', 'dlc': 'Ardennes 44'}),
+    ]),
+]
+
 MISSIONS = {
     'warno': WARNO, 'sd2': SD2, 'wgee': WGEE, 'wgalb': WGALB, 'wgrd': WGRD,
     'cmbn': CMBN, 'cmrt': CMRT, 'cmfi': CMFI, 'cmfb': CMFB, 'cmsf2': CMSF2, 'cmbs': CMBS, 'cmcw': CMCW,
@@ -500,5 +518,5 @@ MISSIONS = {
     'scwie': SCWIE, 'scwaw': SCWAW, 'scww1': SCWW1, 'scacw': SCACW, 'scwitp': SCWITP,
     'sccwii': SCCWII, 'sccgc': SCCGC, 'sccww1': SCCWW1,
     'gtos': GTOS, 'gtmf': GTMF, 'brokenarrow': BROKENARROW, 'tgwwf': TGWWF, 'gtcw': GTCW, 'rtw3': RTW3,
-    'rimworld': RIMWORLD, 'manorlords': MANORLORDS, 'civ4': CIV4,
+    'rimworld': RIMWORLD, 'manorlords': MANORLORDS, 'civ4': CIV4, 'uoc2': UOC2,
 }
