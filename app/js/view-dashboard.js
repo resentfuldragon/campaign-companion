@@ -57,9 +57,10 @@ function viewDashboard() {
     .sort((a, b) => (order.indexOf(a.status) - order.indexOf(b.status)) || runLastActivity(b).localeCompare(runLastActivity(a)));
 
   const libGames = GAMES.filter((g) => !isHidden(g.id) && hasAchTab(g)).map((g) => ({ g, s: gameStats(g) }))
-    .sort((a, b) => (b.s.unlocked > 0) - (a.s.unlocked > 0) || b.s.pct - a.s.pct || a.g.title.localeCompare(b.g.title));
+    .sort((a, b) => inRotation(b.g.id) - inRotation(a.g.id) || (b.s.unlocked > 0) - (a.s.unlocked > 0) || b.s.pct - a.s.pct || a.g.title.localeCompare(b.g.title));
   const misGames = GAMES.filter((g) => !isHidden(g.id) && g.hasMis).map((g) => ({ g, s: missionStats(g) }))
-    .sort((a, b) => (b.s.done > 0) - (a.s.done > 0) || b.s.pct - a.s.pct || a.g.title.localeCompare(b.g.title));
+    .sort((a, b) => inRotation(b.g.id) - inRotation(a.g.id) || (b.s.done > 0) - (a.s.done > 0) || b.s.pct - a.s.pct || a.g.title.localeCompare(b.g.title));
+  const rotGames = GAMES.filter((g) => inRotation(g.id));
   const planned = [];
   for (const g of GAMES) { const m = st.ach[g.id] || {}; for (const [aid, s] of Object.entries(m)) if (s.p && !s.u) { const a = findAch(g, aid); if (a) planned.push({ g, a }); } }
   planned.sort((x, y) => (y.a.pct ?? -1) - (x.a.pct ?? -1));
@@ -105,6 +106,8 @@ function viewDashboard() {
     </div>
   </div>
 
+  ${rotGames.length ? `<div class="section-t">${icon('check', 'sm')} Your rotation <span style="letter-spacing:0;text-transform:none;font-weight:500">· ${plural(rotGames.length, 'game')} installed · <a href="#/settings" style="color:inherit;text-decoration:underline">edit</a></span></div>
+  <div class="rot-strip scroll-x">${rotGames.map(gameCard).join('')}</div>` : ''}
   ${weeklySection()}
 
   <div class="section-t">${icon('trophy', 'sm')} Achievement progress</div>

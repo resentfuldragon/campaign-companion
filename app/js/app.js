@@ -85,6 +85,22 @@ const ACTIONS = {
   'toggle-mis': (el) => { const h = el.closest('[data-m]'); toggleMis(h.dataset.g, h.dataset.m, h.dataset.run || null); },
   'toggle-mis-plan': (el) => { const h = el.closest('[data-m]'); toggleMisPlan(h.dataset.g, h.dataset.m); },
   'mis-inc': (el) => { const h = el.closest('[data-m]'); bumpMis(h.dataset.g, h.dataset.m, 1); },
+  'toggle-rot': (el, e) => {
+    if (e) e.preventDefault();
+    const gid = el.dataset.g; const g = GAME[gid]; if (!g) return;
+    const wasOn = rotationOn(); const on = !inRotation(gid);
+    setRotation(gid, on);
+    toast(`${icon(on ? 'check' : 'x')} ${esc(g.short)} ${on ? 'added to' : 'removed from'} your rotation`);
+    const inPlace = App.route.name === 'library' && !libUI.rotOnly && wasOn === rotationOn();
+    if (!inPlace) { App.render(); return; }
+    for (const b of document.querySelectorAll(`[data-action="toggle-rot"][data-g="${gid}"]`)) {
+      b.classList.toggle('on', on);
+      b.title = on ? 'In your rotation (click to remove)' : 'Add to your rotation';
+      b.innerHTML = icon(on ? 'check' : 'plus', 'sm');
+      const c = b.closest('.game-card'); if (c) c.classList.toggle('rot', on);
+    }
+    const n = document.getElementById('libRotN'); if (n) n.textContent = S().settings.rotation.filter((x) => GAME[x]).length;
+  },
   'mis-fold': (el) => {
     const g = GAME[App.route.args[0]]; const x = g.mgroups.find((y) => y.id === el.dataset.grp) || { id: el.dataset.grp };
     setMisFold(g, [x.id], !misFolded(g, x)); renderMisList(g);

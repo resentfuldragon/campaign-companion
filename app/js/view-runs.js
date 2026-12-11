@@ -206,11 +206,13 @@ function runModal(existing = null, preset = {}) {
   const r = existing || { game: preset.game || (location.hash.match(/#\/game\/([^/]+)/) || [])[1] || 'eu4', status: preset.status || 'planned', ironman: preset.ironman !== false, targets: preset.targets || [], tags: preset.tags || [], title: preset.title || '', nation: preset.nation || '',
     ingameStart: preset.ingameStart || '', rules: preset.rules || '', difficulty: preset.difficulty || '', series: preset.series || '' };
   let targets = new Set(r.targets);
-  const famOpts = (f) => GAMES.filter((g) => g.family === f).map((g) => `<option value="${g.id}" ${r.game === g.id ? 'selected' : ''}>${esc(g.title)}</option>`).join('');
+  const rotFirst = rotationOn();
+  const opt = (g) => `<option value="${g.id}" ${r.game === g.id ? 'selected' : ''}>${esc(g.title)}</option>`;
+  const famOpts = (f) => GAMES.filter((g) => g.family === f && !(rotFirst && inRotation(g.id))).map((g) => `<option value="${g.id}" ${r.game === g.id ? 'selected' : ''}>${esc(g.title)}</option>`).join('');
   const m = openModal({
     title: existing ? 'Edit playthrough' : 'New playthrough', wide: true,
     body: `<div class="form-grid">
-      <label class="field">Game <select class="select" name="game"><optgroup label="Paradox Interactive">${famOpts('paradox')}</optgroup><optgroup label="Total War">${famOpts('totalwar')}</optgroup><optgroup label="Wargames">${famOpts('wargame')}</optgroup><optgroup label="Strategy">${famOpts('strategy')}</optgroup><optgroup label="Sandbox">${famOpts('sandbox')}</optgroup></select></label>
+      <label class="field">Game <select class="select" name="game">${rotFirst ? `<optgroup label="In your rotation">${GAMES.filter((g) => inRotation(g.id)).map(opt).join('')}</optgroup>` : ''}<optgroup label="Paradox Interactive">${famOpts('paradox')}</optgroup><optgroup label="Total War">${famOpts('totalwar')}</optgroup><optgroup label="Wargames">${famOpts('wargame')}</optgroup><optgroup label="Strategy">${famOpts('strategy')}</optgroup><optgroup label="Sandbox">${famOpts('sandbox')}</optgroup></select></label>
       <label class="field">Status <select class="select" name="status">${RUN_STATUS.map((s) => `<option value="${s.k}" ${r.status === s.k ? 'selected' : ''}>${s.l}</option>`).join('')}</select></label>
       <label class="field">Title <input class="input" name="title" maxlength="120" value="${esc(r.title)}" placeholder="e.g. Byzantium Restored"></label>
       <label class="field">Nation / faction <input class="input" name="nation" maxlength="80" value="${esc(r.nation)}" placeholder="e.g. Byzantium, Julii, Oda"></label>

@@ -27,6 +27,7 @@ function weeklyPool(cat) {
   const vis = all.filter((p) => !isHidden(p.g));
   return vis.length ? vis : all;
 }
+const pickLabel = (p, cat) => (p.g === 'imperator' ? 'Imperator' : cat.l);
 const natKey = (p) => norm(p.n).replace(/^the /, '');
 /* shuffled pool order for one cycle; the same nation (e.g. France in EU4 and EU5)
    never comes up two weeks running, inside a cycle or across the boundary */
@@ -84,7 +85,7 @@ function weeklyCard(p, compact = false) {
   return `<div class="panel weekly-card" style="--h:${g.hue}">
     <div class="wk-art" style="background-image:url('${g.heroImg}')"></div>
     <div class="wk-in">
-      <div class="row" style="gap:8px"><span class="chip">${icon(cat.ic, 'sm')} ${esc(cat.l)}</span><a class="chip" href="#/game/${g.id}">${esc(g.short)}</a><span class="spacer"></span><span class="small dim">${icon('calendar', 'sm')} ${esc(p.start)}</span></div>
+      <div class="row" style="gap:8px"><span class="chip">${icon(cat.ic, 'sm')} ${esc(pickLabel(p, cat))}</span><a class="chip" href="#/game/${g.id}">${esc(g.short)}</a><span class="spacer"></span><span class="small dim">${icon('calendar', 'sm')} ${esc(p.start)}</span></div>
       <h3 class="wk-n">${esc(p.n)}</h3>
       <div class="wk-t">${esc(p.t)}</div>
       <p class="muted small" style="margin:8px 0 12px">${esc(p.p)}</p>
@@ -125,7 +126,7 @@ function weeklyStart(cat, week) {
 }
 function weeklyModal(cat, week) {
   const p = weeklyPick(cat, week); if (!p) return;
-  openModal({ title: `${esc(WEEKLY_CATS.find((c) => c.k === cat).l)} · ${weekLabel(week)}`, body: weeklyCard(p), cls: 'weekly-modal' });
+  openModal({ title: `${esc(pickLabel(weeklyPick(cat, week) || {}, WEEKLY_CATS.find((c) => c.k === cat)))} · ${weekLabel(week)}`, body: weeklyCard(p), cls: 'weekly-modal' });
 }
 Object.assign(ACTIONS_EXTRA, {
   'weekly-nav': (el) => { const d = +el.dataset.d; weeklyUI.off = d === 0 ? 0 : weeklyUI.off + d; App.render(); },

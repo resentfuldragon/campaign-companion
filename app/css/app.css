@@ -296,6 +296,16 @@ input[type="range"] { accent-color: var(--accent); width: 100%; }
 .game-card .gt { font: 650 13.5px var(--font-d); line-height: 1.2; }
 .game-card .gs { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-2); margin: 6px 0 7px; }
 .game-card .badge { position: absolute; z-index: 1; top: 10px; left: 10px; }
+.game-card .rot-btn { position: absolute; z-index: 2; top: 10px; right: 10px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.28); background: rgba(10,12,30,.55); color: #fff; cursor: pointer; opacity: 0; transition: opacity .18s, background .18s, transform .18s; backdrop-filter: blur(8px); }
+.game-card:hover .rot-btn, .game-card .rot-btn:focus-visible, .game-card .rot-btn.on { opacity: 1; }
+@media (hover: none) { .game-card .rot-btn { opacity: 1; } }
+.game-card .rot-btn:hover { transform: scale(1.08); background: rgba(10,12,30,.8); }
+.game-card .rot-btn.on { background: var(--accent); border-color: transparent; color: #0b0b18; box-shadow: 0 0 16px color-mix(in srgb, var(--accent) 60%, transparent); }
+.game-card.rot { border-color: color-mix(in srgb, var(--accent) 70%, transparent); }
+.game-card .rot-btn ~ .done { top: 48px; }
+.rot-chip { cursor: pointer; font: inherit; }
+.rot-chip.on { background: color-mix(in srgb, var(--accent) 26%, transparent); border-color: color-mix(in srgb, var(--accent) 55%, transparent); color: #fff; }
+.rot-strip { display: grid; grid-auto-flow: column; grid-auto-columns: 150px; gap: 14px; overflow-x: auto; padding: 4px 2px 10px; margin-bottom: 18px; }
 .game-card .done { position: absolute; z-index: 1; top: 10px; right: 10px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, #fde68a, #f59e0b); color: #4a2a00; box-shadow: 0 0 18px rgba(251,191,36,.6); }
 .game-card.dimmed { opacity: .45; filter: grayscale(.6); }
 

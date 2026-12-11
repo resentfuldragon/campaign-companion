@@ -1,5 +1,5 @@
 /* Weekly historical playthrough picks for the Paradox games.
-   Hand-written. Every week the app shows one pick from each pool (EU, Victoria, HOI).
+   Hand-written. Every week the app shows one pick from each pool (EU and Imperator, Victoria, HOI).
    Each pool is shuffled once per cycle, so a pick doesn't come back until the whole pool has been used.
    Fields: g = game id, n = nation, kw = extra words used to find matching achievements,
    start = in-game start date, t = title, p = pitch, goals = historical milestones, rules = house rules. */
@@ -145,6 +145,30 @@ window.PC_WEEKLY = {
       p: 'Austria, France and Russia have all lined up against Frederick the Great. Fight on interior lines, win the impossible battles and keep Silesia.',
       goals: ['Win two major battles in 1757 (Rossbach and Leuthen)', 'Still hold Silesia at the peace (1763)', 'End the war without losing a province', 'Take West Prussia from Poland by 1772'],
       rules: ['Stay a monarchy', 'No separate peace with France while Austria fights you'] },
+    { g: 'imperator', n: 'Rome', kw: 'Rome Roman', start: '450 AUC (304 BC)', t: 'Mare Nostrum',
+      p: 'The Republic has just finished the Second Samnite War. Unite Italy, beat Pyrrhus, then fight Carthage for the western Mediterranean.',
+      goals: ['Defeat the Samnites by 290 BC', 'Take Tarentum by 272 BC', 'Take Sicily from Carthage by 241 BC', 'Defeat Macedon by 168 BC (Pydna)', 'Destroy Carthage by 146 BC'],
+      rules: ['Stay a republic', 'No war on Carthage before 264 BC'] },
+    { g: 'imperator', n: 'Carthage', kw: 'Carthage Carthaginian Punic', start: '450 AUC (304 BC)', t: 'The Barcid Gamble',
+      p: 'The great trading republic of the west. Keep your hold on Sicily, build an empire in Iberia and take the war to Italy.',
+      goals: ['Hold western Sicily through the 260s BC', 'Rule southern Iberia by 220 BC', 'Invade Italy by 218 BC', 'Win a major battle in Italy (Cannae, 216 BC)'],
+      rules: ['Stay an oligarchic republic', 'Keep Carthage itself as your capital'] },
+    { g: 'imperator', n: 'Seleukid Empire', kw: 'Seleukid Seleucid', start: '450 AUC (304 BC)', t: 'From Babylon to Bactria',
+      p: 'Seleucus holds the eastern half of Alexander\'s empire. Survive the wars of the Diadochi and keep the far east loyal.',
+      goals: ['Make peace with the Mauryas by 303 BC', 'Defeat Antigonus by 301 BC (Ipsus)', 'Take northern Syria after Ipsus', 'Defeat Lysimachus by 281 BC (Corupedium)', 'Keep Bactria in the empire until 250 BC'],
+      rules: ['Stay a monarchy', 'Never lose Babylon'] },
+    { g: 'imperator', n: 'Egypt', kw: 'Egypt Ptolemaic Ptolemy', start: '450 AUC (304 BC)', t: 'Pharaohs from Macedon',
+      p: 'Ptolemy has made Egypt the richest of the successor kingdoms. Hold the Nile, fight the Seleukids for Syria and rule the eastern sea.',
+      goals: ['Hold Cyprus and Cyrenaica', 'Hold Coele-Syria against the Seleukids', 'Win a major battle against the Seleukids (Raphia, 217 BC)', 'Never let an enemy army into the Nile delta'],
+      rules: ['Stay a monarchy', 'Keep Alexandria as your capital'] },
+    { g: 'imperator', n: 'Maurya', kw: 'Maurya Mauryan India', start: '450 AUC (304 BC)', t: 'Chandragupta\'s Empire',
+      p: 'The young Maurya empire is about to meet Seleucus on the Indus. Unite the subcontinent, then follow Ashoka\'s path.',
+      goals: ['Take the Indus valley from the Seleukids by 303 BC', 'Conquer Kalinga by 261 BC', 'Rule most of the subcontinent by 250 BC', 'Convert to Buddhism after Kalinga'],
+      rules: ['No wars beyond the Hindu Kush'] },
+    { g: 'imperator', n: 'Epirus', kw: 'Epirus Pyrrhus', start: '450 AUC (304 BC)', t: 'Pyrrhic Victory',
+      p: 'Pyrrhus dreams of being the new Alexander. Take Macedon, answer Tarentum\'s call and see if Rome can be beaten in the field.',
+      goals: ['Rule Macedon (Pyrrhus held it 288 – 285 BC)', 'Land in Italy and beat Rome in battle by 280 BC (Heraclea)', 'Take Sicily from Carthage (278 – 275 BC)', 'Keep a foothold in Italy past 275 BC'],
+      rules: ['Stay a monarchy', 'No war on Rome before 280 BC'] },
   ],
 
   vic: [

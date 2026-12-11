@@ -50,6 +50,15 @@ function viewSettings() {
       </div>
     </div>
 
+    <div class="panel pad" style="grid-column:1/-1" id="rotationPanel">
+      <div class="panel-h"><h3>${icon('check', 'sm')} Your rotation</h3><span class="spacer"></span>
+        <span class="sub">${S().settings.rotation.filter((x) => GAME[x]).length} ticked</span>
+        ${S().settings.rotation.length ? '<button class="btn ghost sm" id="rotClear">Clear</button>' : ''}</div>
+      <p class="small dim" style="margin:0 0 12px">Tick the games you have installed right now. The library can filter to them, and the dashboard and the new-playthrough list show them first. Weekly picks still come from every Paradox game. You can also tick games with the + on each cover in the library.</p>
+      ${['paradox', 'totalwar', 'wargame', 'strategy', 'sandbox'].map((f) => `<div class="small muted" style="margin:10px 2px 6px">${esc(FAMILY_L[f])}</div>
+      <div class="game-toggle-list">${GAMES.filter((g) => g.family === f).map((g) => `<label class="game-toggle"><img src="${g.cover}" alt=""><span style="flex:1;min-width:0" class="ellipsis">${esc(g.title)}</span><span class="check"><input type="checkbox" data-game-rot="${g.id}" ${inRotation(g.id) ? 'checked' : ''}></span></label>`).join('')}</div>`).join('')}
+    </div>
+
     <div class="panel pad" style="grid-column:1/-1">
       <div class="panel-h"><h3>${icon('library', 'sm')} Games in your library</h3><span class="spacer"></span><span class="sub">Hidden games are left out of the dashboard totals</span></div>
       <div class="game-toggle-list">${GAMES.map((g) => `<label class="game-toggle"><img src="${g.cover}" alt=""><span style="flex:1;min-width:0" class="ellipsis">${esc(g.title)}</span><span class="switch"><input type="checkbox" data-game-vis="${g.id}" ${isHidden(g.id) ? '' : 'checked'}></span></label>`).join('')}</div>
@@ -101,12 +110,20 @@ document.addEventListener('input', (e) => {
 document.addEventListener('change', (e) => {
   const t = e.target;
   if (t.dataset.setBool) { setPath(t.dataset.setBool, t.checked); applySettings(); App.updateBg(); }
+  if (t.dataset.gameRot) {
+    setRotation(t.dataset.gameRot, t.checked);
+    const sub = document.querySelector('#rotationPanel .sub'); if (sub) sub.textContent = `${S().settings.rotation.filter((x) => GAME[x]).length} ticked`;
+  }
   if (t.dataset.gameVis) {
     const set = new Set(S().settings.hidden); t.checked ? set.delete(t.dataset.gameVis) : set.add(t.dataset.gameVis);
     S().settings.hidden = [...set]; Store.touch();
   }
 });
-document.addEventListener('click', (e) => {
+document.addEventListener('click', async (e) => {
+  if (e.target.closest && e.target.closest('#rotClear')) {
+    if (await confirmBox('Clear your rotation? Nothing else changes: your progress and playthroughs stay as they are.')) { S().settings.rotation = []; Store.touch(); App.render(); }
+    return;
+  }
   const th = e.target.closest && e.target.closest('[data-theme-pick]');
   if (th) { S().settings.theme = th.dataset.themePick; Store.touch(); applySettings(); App.render(); }
   const av = e.target.closest && e.target.closest('[data-avatar]');

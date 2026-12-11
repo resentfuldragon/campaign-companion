@@ -28,7 +28,7 @@ function viewGame(gid, tab) {
       <div class="hero-in">
         <img class="hero-cover" src="${g.cover}" alt="">
         <div style="min-width:0;flex:1 1 280px">
-          <div class="row wrap" style="gap:6px;margin-bottom:10px"><span class="chip">${icon(FAMILY_IC[g.family] || 'shield', 'sm')} ${g.family_l}</span>${g.official ? '<span class="chip">Steam achievements</span>' : g.hasMis && !gameList(g).length ? '<span class="chip">No Steam achievements</span>' : '<span class="chip acc">Unofficial challenges</span>'}${g.hasMis ? `<span class="chip acc">${icon('target', 'sm')} ${plural(g.mlist.length, 'mission')}</span>` : ''}</div>
+          <div class="row wrap" style="gap:6px;margin-bottom:10px"><span class="chip">${icon(FAMILY_IC[g.family] || 'shield', 'sm')} ${g.family_l}</span>${g.official ? '<span class="chip">Steam achievements</span>' : g.hasMis && !gameList(g).length ? '<span class="chip">No Steam achievements</span>' : '<span class="chip acc">Unofficial challenges</span>'}${g.hasMis ? `<span class="chip acc">${icon('target', 'sm')} ${plural(g.mlist.length, 'mission')}</span>` : ''}<button class="chip rot-chip ${inRotation(g.id) ? 'on' : ''}" data-action="toggle-rot" data-g="${g.id}" title="Games you have installed right now: the library can filter to them and the dashboard shows them first">${icon(inRotation(g.id) ? 'check' : 'plus', 'sm')} ${inRotation(g.id) ? 'In rotation' : 'Add to rotation'}</button></div>
           <h1>${esc(g.title)}</h1>
           <div class="meta"><span>${icon('calendar', 'sm')} ${g.year}</span><span>${icon('clock', 'sm')} ${esc(g.era)}</span><span>${icon('user', 'sm')} ${esc(g.dev)}</span></div>
         </div>

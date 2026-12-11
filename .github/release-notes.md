@@ -12,6 +12,11 @@ Or by hand: `sudo apt install ./Campaign-Companion-linux-amd64.deb`, or run the 
 
 **Windows 10/11:** `Campaign-Companion-Portable.exe` (single file, no install) or `Campaign-Companion-windows-x64.zip`. The app isn't code-signed, so SmartScreen may warn you: click **More info**, then **Run anyway**.
 
+## What's new in 1.2.1
+
+- **Your rotation:** tick the games you have installed right now, using the + on each cover in the library, the button on a game's page, or Settings. The library gets an "In rotation" filter, the dashboard shows your rotation at a glance, and your rotation games come first in the new-playthrough list and progress strips. Weekly picks still come from every Paradox game.
+- **Imperator: Rome joins the weekly picks**, sharing the Europa Universalis slot: Rome, Carthage, the Seleukids, Egypt, the Mauryas and Epirus.
+
 ## What's new in 1.2.0
 
 - **New games:** Europa Universalis III, Darkest Hour (with its 1914 Great War campaign), Imperator: Rome, Stellaris, Graviteam Tactics (Operation Star, Mius-Front), Broken Arrow, The Great War: Western Front, Grand Tactician: The Civil War, Unity of Command II, Rule the Waves 3, Civilization III–VII and Beyond Earth, Colonization, Imperiums: Greek Wars, Aggressors: Ancient Rome, Mount & Blade (all four), RimWorld, Norland, Manor Lords and Going Medieval.

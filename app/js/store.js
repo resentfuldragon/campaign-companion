@@ -65,7 +65,7 @@ function defaultState() {
   return {
     v: 1, created: today(),
     profile: { name: 'Commander', handle: '@yourchannel', avatar: '🎖️' },
-    settings: { theme: 'nebula', blur: 26, motion: true, flat: false, hidden: [], showExtraDlc: false, gameArt: true, runView: 'board' },
+    settings: { theme: 'nebula', blur: 26, motion: true, flat: false, hidden: [], rotation: [], showExtraDlc: false, gameArt: true, runView: 'board' },
     ach: {}, custom: {}, dlcOwned: {}, notes: {}, runs: [], misFold: {},
     mis: {}, customMis: {},
   };
@@ -77,6 +77,7 @@ function migrate(s) {
   out.profile = Object.assign(defaultState().profile, s.profile || {});
   out.settings = Object.assign(defaultState().settings, s.settings || {});
   for (const k of ['ach', 'custom', 'dlcOwned', 'notes', 'mis', 'customMis', 'misFold']) if (!out[k] || typeof out[k] !== 'object') out[k] = {};
+  if (!Array.isArray(out.settings.rotation)) out.settings.rotation = [];
   if (!Array.isArray(out.runs)) out.runs = [];
   for (const r of out.runs) { r.targets = r.targets || []; r.episodes = r.episodes || []; r.journal = r.journal || []; r.tags = r.tags || []; }
   return out;
@@ -183,6 +184,14 @@ function unlockEvents() {
   return out.sort((x, y) => (y.d || '').localeCompare(x.d || ''));
 }
 const isHidden = (gid) => S().settings.hidden.includes(gid);
+/* rotation: the games the user currently has installed. Empty means "no rotation set", so everything counts. */
+const rotationOn = () => (S().settings.rotation || []).some((gid) => GAME[gid]);
+const inRotation = (gid) => (S().settings.rotation || []).includes(gid);
+function setRotation(gid, on) {
+  const set = new Set(S().settings.rotation || []);
+  if (on) set.add(gid); else set.delete(gid);
+  S().settings.rotation = [...set]; Store.touch();
+}
 
 /* --------------------------------------------------------------- missions
    Kept apart from achievements: S().mis[gid][mid] = { u done, d date, p planned,
