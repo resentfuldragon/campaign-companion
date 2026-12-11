@@ -14,10 +14,13 @@ Or by hand: `sudo apt install ./Campaign-Companion-linux-amd64.deb`, or run the 
 
 ## What's new in 1.2.0
 
-- **New games:** Imperator: Rome, Stellaris, Graviteam Tactics (Operation Star, Mius-Front), Broken Arrow, The Great War: Western Front, Grand Tactician: The Civil War, Unity of Command II, Rule the Waves 3, Civilization III–VII and Beyond Earth, Colonization, Imperiums: Greek Wars, Aggressors: Ancient Rome, Mount & Blade (all four), RimWorld, Norland, Manor Lords and Going Medieval.
+- **New games:** Europa Universalis III, Darkest Hour (with its 1914 Great War campaign), Imperator: Rome, Stellaris, Graviteam Tactics (Operation Star, Mius-Front), Broken Arrow, The Great War: Western Front, Grand Tactician: The Civil War, Unity of Command II, Rule the Waves 3, Civilization III–VII and Beyond Earth, Colonization, Imperiums: Greek Wars, Aggressors: Ancient Rome, Mount & Blade (all four), RimWorld, Norland, Manor Lords and Going Medieval.
 - **New library sections:** Strategy and Sandbox.
+- **Two new colour schemes:** Imperial (crimson and gold) and Graphite (neutral grey with amber). Panels now take on each theme's tint.
+- **DLC:** all DLC are assumed owned. Games whose DLC add campaigns get one collapsible section per DLC; long lists such as Mius-Front start folded.
+- **Weekly picks:** EU3 bookmark starts join the Europa Universalis pool, and Darkest Hour (mostly 1914 Great War starts) joins Hearts of Iron.
 - **Missions** for Graviteam operations (each tagged with its DLC), Broken Arrow's campaigns (including the War on Air DLC), Great War campaigns and Historic Battles, Grand Tactician campaigns and battles per side, Unity of Command II campaigns (base game and all DLC), Rule the Waves 3 navies and start years, RimWorld scenarios and endings, Manor Lords scenarios and maps, and Civ IV's Beyond the Sword scenarios.
-- 69 games, 4,405 achievements and challenges, 561 missions.
+- 71 games, 4,405 achievements and challenges, 581 missions.
 
 ## 1.1.0
 

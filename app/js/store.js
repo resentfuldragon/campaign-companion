@@ -66,7 +66,7 @@ function defaultState() {
     v: 1, created: today(),
     profile: { name: 'Commander', handle: '@yourchannel', avatar: '🎖️' },
     settings: { theme: 'nebula', blur: 26, motion: true, flat: false, hidden: [], showExtraDlc: false, gameArt: true, runView: 'board' },
-    ach: {}, custom: {}, dlcOwned: {}, notes: {}, runs: [],
+    ach: {}, custom: {}, dlcOwned: {}, notes: {}, runs: [], misFold: {},
     mis: {}, customMis: {},
   };
 }
@@ -76,7 +76,7 @@ function migrate(s) {
   const out = Object.assign(d, s);
   out.profile = Object.assign(defaultState().profile, s.profile || {});
   out.settings = Object.assign(defaultState().settings, s.settings || {});
-  for (const k of ['ach', 'custom', 'dlcOwned', 'notes', 'mis', 'customMis']) if (!out[k] || typeof out[k] !== 'object') out[k] = {};
+  for (const k of ['ach', 'custom', 'dlcOwned', 'notes', 'mis', 'customMis', 'misFold']) if (!out[k] || typeof out[k] !== 'object') out[k] = {};
   if (!Array.isArray(out.runs)) out.runs = [];
   for (const r of out.runs) { r.targets = r.targets || []; r.episodes = r.episodes || []; r.journal = r.journal || []; r.tags = r.tags || []; }
   return out;

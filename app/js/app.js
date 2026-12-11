@@ -85,12 +85,18 @@ const ACTIONS = {
   'toggle-mis': (el) => { const h = el.closest('[data-m]'); toggleMis(h.dataset.g, h.dataset.m, h.dataset.run || null); },
   'toggle-mis-plan': (el) => { const h = el.closest('[data-m]'); toggleMisPlan(h.dataset.g, h.dataset.m); },
   'mis-inc': (el) => { const h = el.closest('[data-m]'); bumpMis(h.dataset.g, h.dataset.m, 1); },
+  'mis-fold': (el) => {
+    const g = GAME[App.route.args[0]]; const x = g.mgroups.find((y) => y.id === el.dataset.grp) || { id: el.dataset.grp };
+    setMisFold(g, [x.id], !misFolded(g, x)); renderMisList(g);
+  },
   'mis-dec': (el) => { const h = el.closest('[data-m]'); bumpMis(h.dataset.g, h.dataset.m, -1); },
   'mis-bulk': (el) => {
     const g = GAME[App.route.args[0]];
     openMenu(el, [
       { label: 'Mark all shown as done', icon: 'check', run: () => bulkMarkMis(g, true) },
       { label: 'Mark all shown as not done', icon: 'undo', run: () => bulkMarkMis(g, false) },
+      { label: 'Expand all sections', icon: 'down', run: () => { setMisFold(g, g.mgroups.map((x) => x.id).concat('custom'), false); renderMisList(g); } },
+      { label: 'Collapse all sections', icon: 'right', run: () => { setMisFold(g, g.mgroups.map((x) => x.id).concat('custom'), true); renderMisList(g); } },
       { label: 'Add a mission', icon: 'plus', run: () => customMissionModal(g.id) },
       { label: 'Paste a list of missions', icon: 'list', run: () => pasteMissionsModal(g.id) },
     ]);

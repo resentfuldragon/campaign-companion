@@ -1,3 +1,4 @@
+import re
 """Missions, campaigns and scenarios for the wargames.
 
 Most of these games have few or no Steam achievements, so the app tracks their
@@ -312,62 +313,63 @@ SCCWW1 = [dict(id='base', n='Campaigns', k='campaign', d='', items=[
     ('Breakthrough! scenarios', 'The extra scenarios from the included Breakthrough! expansion.')])]
 
 # ------------------------------------------------------------------ batch 3
-def _ops(rows):
-    return [(n, d, {'dlc': n}) for n, d in rows]
+def _dlc_sections(rows, d=''):
+    """One section per DLC: rows are (dlc name, mission description, extra)."""
+    out = []
+    for name, desc, *extra in rows:
+        sid = re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-')
+        out.append(dict(id=sid, n=name, k='campaign', dlc=name, d=desc, items=[(name, desc, extra[0] if extra else {})]))
+    return out
 
 GTOS = [
     dict(id='base', n='Operation Star', k='campaign', d='The base game: eight operations for the Red Army and Wehrmacht around Kharkov in early 1943.', items=[
         ('Base-game operations', 'Kharkov, February – March 1943. Tick one off for each operation you finish.', {'c': 8})]),
-    dict(id='ef', n='Eastern Front add-ons', k='campaign', d='Each add-on is a separate DLC on Steam.', items=_ops([
-        ('Volokonovka 1942', 'Summer 1942, Operation Blau: new operations for the Red Army and Wehrmacht around Volokonovka.'),
-        ('Shilovo 1942', 'July 1942 on the Voronezh front: two operations for the Red Army and Wehrmacht.'),
-        ('Sokolovo 1943', 'March 1943: the 1st Czechoslovak Battalion fighting with the Red Army near Sokolovo.'),
-        ('Krasnaya Polyana 1943', 'Hold Krasnaya Polyana and break out of the encirclement near Zmiyev, en route to Kharkov.'),
-    ])),
-    dict(id='cw', n='Cold War add-ons', k='campaign', d='Post-war conflicts and one alternative history.', items=_ops([
-        ('Zhalanashkol 1969', 'August 1969: Soviet border guards against the People\'s Liberation Army at Lake Zhalanashkol.'),
-        ('Operation Hooper', 'Angola, around Cuito Cuanavale.'),
-        ('Shield of the Prophet', 'Alternative history of the Soviet invasion of Afghanistan in 1979.'),
-    ])),
-]
+] + _dlc_sections([
+    ('Volokonovka 1942', 'Summer 1942, Operation Blau: new operations for the Red Army and Wehrmacht around Volokonovka.'),
+    ('Shilovo 1942', 'July 1942 on the Voronezh front: two operations for the Red Army and Wehrmacht.', {'c': 2}),
+    ('Sokolovo 1943', 'March 1943: the 1st Czechoslovak Battalion fighting with the Red Army near Sokolovo.'),
+    ('Krasnaya Polyana 1943', 'Hold Krasnaya Polyana and break out of the encirclement near Zmiyev, en route to Kharkov.'),
+], 'Eastern Front add-on') + _dlc_sections([
+    ('Zhalanashkol 1969', 'August 1969: Soviet border guards against the People\'s Liberation Army at Lake Zhalanashkol.'),
+    ('Operation Hooper', 'Angola, around Cuito Cuanavale.'),
+    ('Shield of the Prophet', 'Alternative history of the Soviet invasion of Afghanistan in 1979.'),
+], 'Cold War add-on')
 GTMF = [
     dict(id='base', n='Mius-Front', k='campaign', d='The base game: four large-scale operations for the Red Army and Wehrmacht.', items=[
         ('Base-game operations', 'Tick one off for each of the four base-game operations you finish.', {'c': 4})]),
-    dict(id='ef', n='Eastern Front add-ons', k='campaign', d='Each add-on is a separate DLC on Steam, listed here in release order.', items=_ops([
-        ('Dawn of Blau', 'Summer 1942, the first days of Operation Blau on the Oskol river. Two operations.'),
-        ('Croatian Legion', 'Summer 1942 on the Oskol: Soviet 13th Tank Corps against the Croatian 369th Infantry Regiment.'),
-        ('Drive on Voronezh', '4 July 1942: German 24th Panzer Division crosses the Don towards Voronezh.'),
-        ('Final Offensive', '4th Guards Mechanized Corps breaks through near Kalinovka.'),
-        ('Black Snow', 'Soviet 8th Army attacks German 223rd Infantry Division positions near Karbusel.'),
-        ('Raid', 'German 320th Infantry Division tries to break out to Kharkov, with LSAH coming to the rescue.'),
-        ('Under the Cruel Star', 'February 1943, south of Kharkov: 6th Guards Cavalry Corps behind enemy lines.'),
-        ('Against the Tide', 'August 1943, south-west of Kharkov: 5th Guards Tank Army against Panther-reinforced defences.'),
-        ('Fateful Strike', 'May 1942: the finale of the Soviet offensive on Kharkov.'),
-        ('Furtive Spring', 'Soviet 38th Army crosses the Northern Donets around Chuguev and Andreevka.'),
-        ('Grim of Death', 'Soviet 8th Army attacks German 96th Infantry Division on the Mga river near Vinyagolovo.'),
-        ('Strong Point', 'Soviet 232nd Rifle Division forces the Don near the Veduga against German 387th Infantry Division.'),
-        ('Dark Forest', 'Soviet 53rd Army fights German 11th Army Corps in the forests west of Kharkov.'),
-        ('Edge of Storm', 'Soviet 38th Army makes a fighting retreat south of Kharkov.'),
-        ('Typhoon Rising', '30 September 1941: the start of Operation Typhoon near Glukhov.'),
-        ('Cold Spring', 'May 1942: Soviet 38th Army attacks towards Kharkov.'),
-        ('Raging Bridgehead', '8 August 1941: German 1st Panzer Division attacks the bridgehead near Bolshoi Sabsk.'),
-        ('Pivot Point', 'Mid-December 1942: Soviet 44th Army pushes German 3rd Panzer Division back from Ischerskaya.'),
-        ('Predators in the Mist', 'September 1943: Army Detachment Kempf withdraws from Kharkov, pursued by 1st Mechanized Corps.'),
-        ('Bird Grove', 'September 1942: Soviet 38th Army attacks towards Olkhovatka near Voronezh.'),
-        ('Counter Blow', 'November 1941: Soviet 4th Army counter-attacks at Tikhvin.'),
-        ('Don Bend', 'Summer 1942: German troops push for the Don crossings near Kalach.'),
-        ('Stalemate on Donets', '17 – 27 July 1943: the Izyum-Barvenkovo offensive.'),
-        ('The Far Escape', '1941: Belov\'s cavalry-mechanized group tries to reach the forces encircled near Kiev.'),
-        ('Treacherous Lakes', 'Late 1942: Soviet troops break through at the Sarpinskie Lakes south of Stalingrad.'),
-    ])),
-    dict(id='cw', n='Cold War add-ons', k='campaign', d='Sino-Soviet border clashes, the Angolan Bush War and the Iran–Iraq War.', items=_ops([
-        ('Tielieketi Incident', 'August 1969: border clash between China and the Soviet Union.'),
-        ('Operation Moduler', '1987, Angolan Bush War: SADF and UNITA attack the Angolan 47th Brigade.'),
-        ('The Day of the Olifant', '1987, Angolan Bush War: two SADF battlegroups attack near Cuito Cuanavale.'),
-        ("Leopard's Leap", '1987, Angolan Bush War: SADF/SWATF ambush the Angolan 21st Brigade.'),
-        ('Operation Victory', 'January 1981: Operation Nasr, the first major Iranian counter-offensive of the Iran–Iraq War.'),
-    ])),
-]
+] + _dlc_sections([
+    ('Dawn of Blau', 'Summer 1942, the first days of Operation Blau on the Oskol river. Two operations.', {'c': 2}),
+    ('Croatian Legion', 'Summer 1942 on the Oskol: Soviet 13th Tank Corps against the Croatian 369th Infantry Regiment.'),
+    ('Drive on Voronezh', '4 July 1942: German 24th Panzer Division crosses the Don towards Voronezh.'),
+    ('Final Offensive', '4th Guards Mechanized Corps breaks through near Kalinovka.'),
+    ('Black Snow', 'Soviet 8th Army attacks German 223rd Infantry Division positions near Karbusel.'),
+    ('Raid', 'German 320th Infantry Division tries to break out to Kharkov, with LSAH coming to the rescue.'),
+    ('Under the Cruel Star', 'February 1943, south of Kharkov: 6th Guards Cavalry Corps behind enemy lines.'),
+    ('Against the Tide', 'August 1943, south-west of Kharkov: 5th Guards Tank Army against Panther-reinforced defences.'),
+    ('Fateful Strike', 'May 1942: the finale of the Soviet offensive on Kharkov.'),
+    ('Furtive Spring', 'Soviet 38th Army crosses the Northern Donets around Chuguev and Andreevka.'),
+    ('Grim of Death', 'Soviet 8th Army attacks German 96th Infantry Division on the Mga river near Vinyagolovo.'),
+    ('Strong Point', 'Soviet 232nd Rifle Division forces the Don near the Veduga against German 387th Infantry Division.'),
+    ('Dark Forest', 'Soviet 53rd Army fights German 11th Army Corps in the forests west of Kharkov.'),
+    ('Edge of Storm', 'Soviet 38th Army makes a fighting retreat south of Kharkov.'),
+    ('Typhoon Rising', '30 September 1941: the start of Operation Typhoon near Glukhov.'),
+    ('Cold Spring', 'May 1942: Soviet 38th Army attacks towards Kharkov.'),
+    ('Raging Bridgehead', '8 August 1941: German 1st Panzer Division attacks the bridgehead near Bolshoi Sabsk.'),
+    ('Pivot Point', 'Mid-December 1942: Soviet 44th Army pushes German 3rd Panzer Division back from Ischerskaya.'),
+    ('Predators in the Mist', 'September 1943: Army Detachment Kempf withdraws from Kharkov, pursued by 1st Mechanized Corps.'),
+    ('Bird Grove', 'September 1942: Soviet 38th Army attacks towards Olkhovatka near Voronezh.'),
+    ('Counter Blow', 'November 1941: Soviet 4th Army counter-attacks at Tikhvin.'),
+    ('Don Bend', 'Summer 1942: German troops push for the Don crossings near Kalach.'),
+    ('Stalemate on Donets', '17 – 27 July 1943: the Izyum-Barvenkovo offensive.'),
+    ('The Far Escape', '1941: Belov\'s cavalry-mechanized group tries to reach the forces encircled near Kiev.'),
+    ('Treacherous Lakes', 'Late 1942: Soviet troops break through at the Sarpinskie Lakes south of Stalingrad.'),
+], 'Eastern Front add-on, in release order') + _dlc_sections([
+    ('Tielieketi Incident', 'August 1969: border clash between China and the Soviet Union.'),
+    ('Operation Moduler', '1987, Angolan Bush War: SADF and UNITA attack the Angolan 47th Brigade.'),
+    ('The Day of the Olifant', '1987, Angolan Bush War: two SADF battlegroups attack near Cuito Cuanavale.'),
+    ("Leopard's Leap", '1987, Angolan Bush War: SADF/SWATF ambush the Angolan 21st Brigade.'),
+    ('Operation Victory', 'January 1981: Operation Nasr, the first major Iranian counter-offensive of the Iran–Iraq War.'),
+], 'Cold War add-on')
 BROKENARROW = [
     dict(id='us', n='US campaign', k='mission', d='Eleven missions, from a Baltic exercise to open war over Kaliningrad.', items=[
         ('Show Time', 'The largest-ever military exercise in the Baltic States is about to begin.'),
@@ -448,24 +450,25 @@ RTW3 = [
         ('1890 start', 'The pre-dreadnought era.'), ('1900 start', ''), ('1920 start', 'New in Rule the Waves 3.'), ('1935 start', 'New in Rule the Waves 3.')]),
 ]
 RIMWORLD = [
-    dict(id='scen', n='Scenarios', k='campaign', d='The four scenarios in the base game.', items=[
-        ('Crashlanded', 'Three crashlanded survivors: the classic RimWorld experience.'),
-        ('Lost Tribe', 'Five lost tribespeople attempt to rebuild. Difficult.'),
-        ('The Rich Explorer', 'One rich explorer out to experience the universe. Extra difficult.'),
-        ('Naked Brutality', 'Naked, alone and utterly unprepared. Extremely difficult and unfair.')]),
-    dict(id='scen-bio', n='Biotech scenarios', k='campaign', dlc='Biotech', items=[
-        ('The Mechanitor', 'One mechanitor and a few servant mechanoids.'),
-        ('The Sanguophage', 'One crashlanded sanguophage needing blood to survive, and one human colonist.')]),
-    dict(id='scen-ano', n='Anomaly scenario', k='campaign', dlc='Anomaly', items=[
-        ('The Anomaly', 'Three researchers and a ghoul investigate an ancient monolith.')]),
-    dict(id='scen-ody', n='Odyssey scenario', k='campaign', dlc='Odyssey', items=[
-        ('The Gravship', 'A crew of three hunted by mechanoids.')]),
-    dict(id='end', n='Endings', k='conquest', d='The ways a colony can win. Several can be done in one colony, but the Archonexus must come last.', items=[
-        ('Ship to the stars', 'Find or build a ship and take your colonists to the stars.'),
-        ('Royal ascent', 'Join the court of the High Stellarch of the Empire.', {'dlc': 'Royalty'}),
-        ('The Archonexus', 'Ascend through the archonexus.', {'dlc': 'Ideology'}),
-        ('Void awakening', 'Awaken the void.', {'dlc': 'Anomaly'}),
-        ('The Mechhive', 'Defeat the mechhive.', {'dlc': 'Odyssey'})]),
+    dict(id='base', n='Base game', k='campaign', d='The four built-in scenarios and the original ending.', items=[
+        ('Crashlanded', 'Scenario: three crashlanded survivors, the classic RimWorld experience.'),
+        ('Lost Tribe', 'Scenario: five lost tribespeople attempt to rebuild. Difficult.'),
+        ('The Rich Explorer', 'Scenario: one rich explorer out to experience the universe. Extra difficult.'),
+        ('Naked Brutality', 'Scenario: naked, alone and utterly unprepared. Extremely difficult and unfair.'),
+        ('Ship to the stars', 'Ending: find or build a ship and take your colonists to the stars.')]),
+    dict(id='royalty', n='Royalty', k='campaign', dlc='Royalty', items=[
+        ('Royal ascent', 'Ending: join the court of the High Stellarch of the Empire.')]),
+    dict(id='ideology', n='Ideology', k='campaign', dlc='Ideology', items=[
+        ('The Archonexus', 'Ending: ascend through the archonexus. It must be the last ending you do in a colony.')]),
+    dict(id='biotech', n='Biotech', k='campaign', dlc='Biotech', items=[
+        ('The Mechanitor', 'Scenario: one mechanitor and a few servant mechanoids.'),
+        ('The Sanguophage', 'Scenario: one crashlanded sanguophage needing blood to survive, and one human colonist.')]),
+    dict(id='anomaly', n='Anomaly', k='campaign', dlc='Anomaly', items=[
+        ('The Anomaly', 'Scenario: three researchers and a ghoul investigate an ancient monolith.'),
+        ('Void awakening', 'Ending: awaken the void.')]),
+    dict(id='odyssey', n='Odyssey', k='campaign', dlc='Odyssey', items=[
+        ('The Gravship', 'Scenario: a crew of three hunted by mechanoids.'),
+        ('The Mechhive', 'Ending: defeat the mechhive.')]),
 ]
 MANORLORDS = [
     dict(id='scen', n='Scenarios', k='campaign', d='Each scenario can be played on the Relaxing, Default or Challenging template.', items=[
@@ -493,21 +496,59 @@ CIV4 = [
 ]
 
 UOC2 = [
-    dict(id='campaigns', n='Campaigns', k='campaign', d='One tick per campaign, in historical order. DLC campaigns carry a DLC tag.', items=[
-        ('Blitzkrieg', '1939 – 41: Poland, Norway, Western Europe and the Balkans, to Crete. 13 scenarios, plus alt-history tracks such as Operation Sea Lion.', {'side': 'Axis', 'dlc': 'Blitzkrieg'}),
-        ('Desert Rats', '1940 – 41: Commonwealth campaigns in East Africa, North Africa and the Mediterranean. 20+ scenarios.', {'side': 'Allies', 'dlc': 'Desert Rats'}),
-        ('Desert Fox', '1941 – 43: Rommel and the Afrika Korps. 25+ scenarios, including two alt-history tracks.', {'side': 'Axis', 'dlc': 'Desert Fox'}),
-        ('Barbarossa', '1941: from the summer victories to the gates of Moscow. 23 scenarios.', {'side': 'Axis', 'dlc': 'Barbarossa'}),
-        ('Moscow 41', 'Winter 1941 – 42: the Soviet counter-offensive. 11 scenarios with many variants.', {'side': 'Soviet Union', 'dlc': 'Moscow 41'}),
-        ('Stalingrad', '1942 – 43: Fall Blau, the Caucasus, Stalingrad and Third Kharkov. 15 scenarios, plus a 9-scenario alt-history branch.', {'side': 'Axis', 'dlc': 'Stalingrad'}),
-        ('Don 42', 'Winter 1942 – 43: the Soviet offensives from the Don to the Dnieper. 11 scenarios.', {'side': 'Soviet Union', 'dlc': 'Don 42'}),
-        ('Kursk', '1943: Prokhorovka to the Dnieper. 16 scenarios.', {'side': 'Soviet Union', 'dlc': 'Kursk'}),
-        ('Zitadelle 43', '1943 – 44: the German attack at Kursk to the Korsun Pocket. 15 scenarios with two alt-history tracks.', {'side': 'Axis', 'dlc': 'Kursk'}),
-        ('Western Allies', '1943 – 45: the base game\'s branching Allied campaign.', {'side': 'Allies'}),
-        ('Victory in the East', '1944 – 45: Korsun, Leningrad, Bagration and the fall of Berlin. 25 scenarios.', {'side': 'Soviet Union', 'dlc': 'Berlin'}),
-        ('Balaton 45', '1945: the last Axis offensive in Hungary and Romania. 7 scenarios with an alt-history branch.', {'side': 'Axis', 'dlc': 'Berlin'}),
-        ('Ardennes 44', 'Winter 1944 – 45: the Ardennes offensive and the last stands in the East. 7 scenarios, plus a 7-scenario alt-history branch.', {'side': 'Axis', 'dlc': 'Ardennes 44'}),
-    ]),
+    dict(id='base', n='Western Allies campaign', k='campaign', d='The base game.', items=[
+        ('Western Allies', '1943 – 45: the branching Allied campaign.', {'side': 'Allies'})]),
+    dict(id='blitzkrieg', n='Blitzkrieg', k='campaign', dlc='Blitzkrieg', d='1939 – 41', items=[
+        ('Blitzkrieg', 'Poland, Norway, Western Europe and the Balkans, to Crete. 13 scenarios, plus alt-history tracks such as Operation Sea Lion.', {'side': 'Axis'})]),
+    dict(id='desertrats', n='Desert Rats', k='campaign', dlc='Desert Rats', d='1940 – 41', items=[
+        ('Desert Rats', 'Commonwealth campaigns in East Africa, North Africa and the Mediterranean. 20+ scenarios.', {'side': 'Allies'})]),
+    dict(id='desertfox', n='Desert Fox', k='campaign', dlc='Desert Fox', d='1941 – 43', items=[
+        ('Desert Fox', 'Rommel and the Afrika Korps. 25+ scenarios, including two alt-history tracks.', {'side': 'Axis'})]),
+    dict(id='barbarossa', n='Barbarossa', k='campaign', dlc='Barbarossa', d='1941', items=[
+        ('Barbarossa', 'From the summer victories to the gates of Moscow. 23 scenarios.', {'side': 'Axis'})]),
+    dict(id='moscow41', n='Moscow 41', k='campaign', dlc='Moscow 41', d='Winter 1941 – 42', items=[
+        ('Moscow 41', 'The Soviet counter-offensive. 11 scenarios with many variants.', {'side': 'Soviet Union'})]),
+    dict(id='stalingrad', n='Stalingrad', k='campaign', dlc='Stalingrad', d='1942 – 43', items=[
+        ('Stalingrad', 'Fall Blau, the Caucasus, Stalingrad and Third Kharkov. 15 scenarios, plus a 9-scenario alt-history branch.', {'side': 'Axis'})]),
+    dict(id='don42', n='Don 42', k='campaign', dlc='Don 42', d='Winter 1942 – 43', items=[
+        ('Don 42', 'The Soviet offensives from the Don to the Dnieper. 11 scenarios.', {'side': 'Soviet Union'})]),
+    dict(id='kursk', n='Kursk', k='campaign', dlc='Kursk', d='1943 – 44: two campaigns, one per side.', items=[
+        ('Kursk', 'Prokhorovka to the Dnieper. 16 scenarios.', {'side': 'Soviet Union'}),
+        ('Zitadelle 43', 'The German attack at Kursk to the Korsun Pocket. 15 scenarios with two alt-history tracks.', {'side': 'Axis'})]),
+    dict(id='berlin', n='Berlin', k='campaign', dlc='Berlin', d='1944 – 45: two campaigns, one per side.', items=[
+        ('Victory in the East', 'Korsun, Leningrad, Bagration and the fall of Berlin. 25 scenarios.', {'side': 'Soviet Union'}),
+        ('Balaton 45', 'The last Axis offensive in Hungary and Romania. 7 scenarios with an alt-history branch.', {'side': 'Axis'})]),
+    dict(id='ardennes44', n='Ardennes 44', k='campaign', dlc='Ardennes 44', d='Winter 1944 – 45', items=[
+        ('Ardennes 44', 'The Ardennes offensive and the last stands in the East. 7 scenarios, plus a 7-scenario alt-history branch.', {'side': 'Axis'})]),
+]
+
+DH = [
+    dict(id='grand', n='Grand campaigns', k='campaign', d='Play any nation involved. One tick per campaign.', items=[
+        ('1914 The Great War', 'Starts 27 June 1914, the eve of the First World War.'),
+        ('1933 Day of Decision', 'Starts 4 March 1933.'),
+        ('1936 The Road to Another War', 'Starts 1 January 1936.'),
+        ('1939 Invasion of Poland', 'Starts 1 September 1939.'),
+        ('1940 Burning Europe', 'Starts 10 May 1940.'),
+        ('1941 Awakening the Giant', 'Starts 22 June 1941.'),
+        ('1942 Enemy at the Gate', 'Starts 22 November 1942.'),
+        ('1943 Allied Invasion of Sicily', 'Starts 26 July 1943.'),
+        ('1944 Allied Landing in Normandy', 'Starts 20 June 1944.'),
+        ('1945 Battle of the Bulge', 'Starts 16 December 1944.')]),
+    dict(id='battle', n='Battle scenarios', k='battle', d='Shorter scenarios about a single war, with a small choice of nations.', items=[
+        ('1904 Russo-Japanese War', 'Japan and Russia fight over Manchuria and Korea.'),
+        ('1939 Invasion of Poland', 'The September campaign on its own.')]),
+]
+EU3 = [
+    dict(id='grand', n='Grand campaign', k='campaign', d='Start at the earliest date and play as long as you like.', items=[
+        ('Grand campaign from 1399', 'Starts 14 October 1399; the game runs to 1821.')]),
+    dict(id='bookmarks', n='Bookmarks', k='campaign', d='Famous wars with rulers and alliances already set. One tick per bookmark.', items=[
+        ('War of the League of Cambrai', '1508: the Pope, France, the Emperor and Spain against Venice.'),
+        ("Eighty Years' War", '23 January 1579: the Dutch revolt against Spain.'),
+        ("Thirty Years' War", '22 May 1618: the Defenestration of Prague sets the Empire alight.'),
+        ('War of the Spanish Succession', '1 September 1701: Bourbon against Habsburg for the Spanish crown.'),
+        ('War of the Quadruple Alliance', '1718: Spain tries to win back its Italian lands.'),
+        ("Seven Years' War", '15 May 1756: the first world war of the colonial age.'),
+        ('American War of Independence', 'The Thirteen Colonies break with Britain.')]),
 ]
 
 MISSIONS = {
@@ -518,5 +559,5 @@ MISSIONS = {
     'scwie': SCWIE, 'scwaw': SCWAW, 'scww1': SCWW1, 'scacw': SCACW, 'scwitp': SCWITP,
     'sccwii': SCCWII, 'sccgc': SCCGC, 'sccww1': SCCWW1,
     'gtos': GTOS, 'gtmf': GTMF, 'brokenarrow': BROKENARROW, 'tgwwf': TGWWF, 'gtcw': GTCW, 'rtw3': RTW3,
-    'rimworld': RIMWORLD, 'manorlords': MANORLORDS, 'civ4': CIV4, 'uoc2': UOC2,
+    'rimworld': RIMWORLD, 'manorlords': MANORLORDS, 'civ4': CIV4, 'uoc2': UOC2, 'dh': DH, 'eu3': EU3,
 }

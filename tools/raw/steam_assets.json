@@ -789,5 +789,35 @@
   "page_background_path": "app/809230?t=1793164720",
   "raw_page_background": "page_bg_raw.jpg",
   "last_modified": 1793164720
+ },
+ "73170": {
+  "asset_url_format": "steam/apps/73170/${FILENAME}?t=1669648939",
+  "main_capsule": "capsule_616x353.jpg",
+  "small_capsule": "capsule_231x87.jpg",
+  "header": "header.jpg",
+  "header_2x": "header.jpg",
+  "hero_capsule": "hero_capsule.jpg",
+  "library_capsule": "library_600x900.jpg",
+  "library_capsule_2x": "library_600x900_2x.jpg",
+  "library_hero": "library_hero.jpg",
+  "library_hero_2x": "library_hero_2x.jpg",
+  "community_icon": "47e0691fcde0d25ac82fdfc72d6cb5670157806e",
+  "page_background_path": "app/73170?t=1669648939",
+  "last_modified": 1669648939
+ },
+ "25800": {
+  "asset_url_format": "steam/apps/25800/${FILENAME}?t=1669909664",
+  "main_capsule": "capsule_616x353.jpg",
+  "small_capsule": "capsule_231x87.jpg",
+  "header": "header.jpg",
+  "header_2x": "header.jpg",
+  "hero_capsule": "hero_capsule.jpg",
+  "library_capsule": "library_600x900.jpg",
+  "library_capsule_2x": "library_600x900_2x.jpg",
+  "library_hero": "library_hero.jpg",
+  "library_hero_2x": "library_hero_2x.jpg",
+  "community_icon": "c0b8b4c7ffea1eac584af4cff08838c417b1ff1b",
+  "page_background_path": "app/25800?t=1669909664",
+  "last_modified": 1669909664
  }
 }

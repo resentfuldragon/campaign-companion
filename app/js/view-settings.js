@@ -7,6 +7,8 @@ const THEMES = [
   { k: 'ember', l: 'Ember', g: 'linear-gradient(135deg,#ea580c,#e11d48 55%,#9333ea)' },
   { k: 'ocean', l: 'Ocean', g: 'linear-gradient(135deg,#0ea5e9,#2563eb 55%,#14b8a6)' },
   { k: 'dusk', l: 'Dusk', g: 'linear-gradient(135deg,#475569,#6366f1 55%,#a855f7)' },
+  { k: 'imperial', l: 'Imperial', g: 'linear-gradient(135deg,#7f1d1d,#b91c1c 55%,#d97706)' },
+  { k: 'graphite', l: 'Graphite', g: 'linear-gradient(135deg,#27272a,#52525b 55%,#ca8a04)' },
 ];
 const AVATARS = ['🎖️', '👑', '⚔️', '🛡️', '🏛️', '🗺️', '🦅', '🐉', '🏯', '🌍', '📜', '🎬', '🎮', '⚓', '🐺', '🦁', '🏹', '🔥'];
 

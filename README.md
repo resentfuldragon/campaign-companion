@@ -49,7 +49,7 @@ Download the source (**Code → Download ZIP**) and open `app/index.html` in Edg
 
 ## What's inside
 
-**69 games, 4,405 achievements and challenges, 561 missions**
+**71 games, 4,405 achievements and challenges, 581 missions**
 
 ### Paradox and Total War
 
@@ -57,6 +57,8 @@ Download the source (**Code → Download ZIP**) and open `app/index.html` in Edg
 |---|---|
 | Hearts of Iron IV | 298 Steam achievements |
 | Hearts of Iron III | 20 unofficial challenges (no Steam achievements exist) |
+| Darkest Hour: A Hearts of Iron Game | 10 grand campaigns (1914 The Great War to 1945) and 2 battle scenarios as missions |
+| Europa Universalis III Complete | the 1399 grand campaign and 7 bookmarks (Cambrai 1508 to the American War of Independence) as missions |
 | Europa Universalis IV | 373 Steam achievements |
 | Europa Universalis V | 87 Steam achievements, plus wiki requirements, notes and difficulty |
 | Victoria 3 | 152 Steam achievements, grouped by DLC |
@@ -122,15 +124,15 @@ Wargames (and RimWorld, Manor Lords and Civ IV) get a **Missions** tab: campaign
 - **Achievement tracker:** search, filter by locked/unlocked/planned, rarity (from Steam global unlock rates), DLC group or wiki difficulty, and sort by rarity. Star the ones you're planning. Each achievement opens a detail panel with an unlock date, the playthrough it was earned in, and your notes.
 - **Bulk setup:** filter a list and mark everything shown as unlocked in one go, which is handy for entering achievements you already have.
 - **Custom goals:** add your own challenges to any game ("One Tag", "No allies", viewer dares).
-- **Missions (wargames):** tick off campaigns and battles, filter by side (NATO/PACT, Allies/Axis, Germany/USSR…), content pack, DLC you own or status, and star the ones you're planning. Each mission opens a panel with the date, result (decisive victory to decisive defeat), difficulty, the playthrough it was part of and notes. Scenario packs without fixed names use counters. Add your own missions, or paste a whole list in one go (one per line).
-- **Weekly historical playthroughs:** every Monday the dashboard suggests one historically minded run each for Europa Universalis (IV or V), Victoria (II or 3) and Hearts of Iron (III or IV), picked from a curated list of interesting nations (no backwaters). Each pick has a start date, historical goals and house rules. **Start this playthrough** creates it on your board with the goals in its notes. You can browse past and upcoming weeks, and the same nation won't come back within three weeks.
+- **Missions (wargames):** tick off campaigns and battles, filter by side (NATO/PACT, Allies/Axis, Germany/USSR…), content pack or status, and star the ones you're planning. Games whose DLC add campaigns get one collapsible section per DLC (all DLC are assumed owned). Each mission opens a panel with the date, result (decisive victory to decisive defeat), difficulty, the playthrough it was part of and notes. Scenario packs without fixed names use counters. Add your own missions, or paste a whole list in one go (one per line).
+- **Weekly historical playthroughs:** every Monday the dashboard suggests one historically minded run each for Europa Universalis (III, IV or V), Victoria (II or 3) and Hearts of Iron (Darkest Hour, III or IV, including First World War starts), picked from a curated list of interesting nations (no backwaters). Each pick has a start date, historical goals and house rules. **Start this playthrough** creates it on your board with the goals in its notes. You can browse past and upcoming weeks, and the same nation won't come back within three weeks.
 - **Playthroughs (content tracking):** a drag-and-drop board (Idea, Planned, In progress, On hold, Finished, Abandoned) with:
   - target achievements and missions, plus suggestions: type a nation such as "Byzantium" and it finds every achievement that mentions it
   - an episode log (planned, recorded, edited, scheduled, published, with dates, length and link)
   - a session journal with real and in-game dates (war, milestone, setback, content idea)
-- **Codex per game:** about, timeframe and start dates, how to keep achievements enabled, planning tips, rarity breakdown, quick wins, hardest remaining, and a DLC list you can tick as owned.
+- **Codex per game:** about, timeframe and start dates, how to keep achievements enabled, planning tips, rarity breakdown, quick wins, hardest remaining, and the game's DLC list with release dates.
 - **Search everything** (achievements, missions, games) with <kbd>Ctrl</kbd>+<kbd>K</kbd>.
-- **Themes:** Nebula, Aurora, Ember, Ocean and Dusk, with adjustable blur, a reduce-transparency mode and game-art backgrounds.
+- **Themes:** Nebula, Aurora, Ember, Ocean, Dusk, Imperial and Graphite, with adjustable blur, a reduce-transparency mode and game-art backgrounds.
 - **Backups:** export or import a JSON file. The desktop app also keeps one automatic backup per day for the last 14 days.
 
 | | |

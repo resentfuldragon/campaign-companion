@@ -4,7 +4,7 @@
 const gameUI = {}; // per-game filter state, kept for the session
 function gUI(gid) { return (gameUI[gid] = gameUI[gid] || { q: '', status: 'all', rarity: 'all', group: 'all', di: 'all', sort: 'default' }); }
 const misUI = {}; // per-game mission filters
-function mUI(gid) { return (misUI[gid] = misUI[gid] || { q: '', status: 'all', group: 'all', side: 'all', owned: false }); }
+function mUI(gid) { return (misUI[gid] = misUI[gid] || { q: '', status: 'all', group: 'all', side: 'all' }); }
 
 function viewGame(gid, tab) {
   const g = GAME[gid];
@@ -116,11 +116,17 @@ function renderAchList(g) {
 }
 
 /* ------------------------------------------------------------- missions */
-function dlcOwnedName(g, name) {
-  if (!name || name === 'free') return true;
-  const d = (g.dlc || []).find((x) => x.n === name || x.n.startsWith(name));
-  if (!d) return true;
-  return (S().dlcOwned[g.id] || []).includes(String(d.id || d.n));
+/* sections: games with many sections start with their DLC sections folded; the user's choice is remembered */
+function misFolded(g, x) {
+  const st = (S().misFold || {})[g.id] || {};
+  if (x.id in st) return !!st[x.id];
+  return g.mgroups.length > 8 && !!x.dlc;
+}
+function setMisFold(g, ids, folded) {
+  const all = (S().misFold = S().misFold || {});
+  const st = (all[g.id] = all[g.id] || {});
+  for (const id of ids) st[id] = folded ? 1 : 0;
+  Store.touch();
 }
 function filteredMis(g) {
   const f = mUI(g.id);
@@ -132,7 +138,6 @@ function filteredMis(g) {
     if (f.status === 'planned' && !s.p) return false;
     if (f.group !== 'all' && m.group !== f.group) return false;
     if (f.side !== 'all' && (m.side || '') !== f.side) return false;
-    if (f.owned && m.group !== 'custom' && !dlcOwnedName(g, m.dlc || (g.mGroup[m.group] || {}).dlc)) return false;
     if (f.q && !matches(`${m.name} ${m.side || ''} ${m.desc} ${(g.mGroup[m.group] || {}).n || ''} ${s.n || ''}`, f.q)) return false;
     return true;
   });
@@ -147,13 +152,11 @@ function gameMisTab(g) {
   const c = misCounts(g);
   const sides = [...new Set(missionList(g).map((m) => m.side).filter(Boolean))];
   const groups = g.mgroups.concat((S().customMis[g.id] || []).length ? [{ id: 'custom', n: 'Your missions' }] : []);
-  const hasDlc = g.mgroups.some((x) => x.dlc && x.dlc !== 'free') || g.mlist.some((m) => m.dlc);
   return `<div class="toolbar-sentinel" id="achSentinel"></div><div class="toolbar" id="achToolbar">
       <div class="search-in">${icon('search', 'sm')}<input class="input pill" id="misQ" placeholder="Search missions, battles, places…" value="${esc(f.q)}" autocomplete="off"></div>
       <div class="seg" id="misStatus">${[['all', 'All'], ['todo', 'To do'], ['done', 'Done'], ['planned', 'Planned']].map(([k, l]) => `<button data-st="${k}" class="${f.status === k ? 'on' : ''}">${l} <span class="n">${c[k]}</span></button>`).join('')}</div>
       ${groups.length > 1 ? `<select class="select pill" data-mf="group"><option value="all">All content</option>${groups.map((x) => `<option value="${esc(x.id)}" ${f.group === x.id ? 'selected' : ''}>${esc(x.n)}</option>`).join('')}</select>` : ''}
       ${sides.length > 1 ? `<select class="select pill" data-mf="side"><option value="all">Any side</option>${sides.map((x) => `<option value="${esc(x)}" ${f.side === x ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select>` : ''}
-      ${hasDlc ? `<label class="check small" title="Uses the DLC you ticked in the Codex tab"><input type="checkbox" id="misOwned" ${f.owned ? 'checked' : ''}> Only DLC I own</label>` : ''}
       <span class="count" id="misCount"></span>
       <button class="icon-btn sm" data-action="mis-bulk" title="More actions">${icon('more')}</button>
     </div>
@@ -165,15 +168,20 @@ function renderMisList(g) {
   const by = {};
   for (const m of list) (by[m.group] = by[m.group] || []).push(m);
   const groups = g.mgroups.concat([{ id: 'custom', n: 'Your missions', k: 'custom', d: 'Missions you added yourself.' }]);
+  const f = mUI(g.id);
+  const filtering = !!(f.q || f.status !== 'all' || f.group !== 'all' || f.side !== 'all');
   el.innerHTML = list.length ? groups.filter((x) => by[x.id]).map((x) => {
     const all = missionList(g).filter((m) => m.group === x.id);
     const done = all.filter((m) => isMDone(g.id, m.id)).length;
-    const owned = dlcOwnedName(g, x.dlc);
-    return `<section class="mis-group">
-      <div class="mis-gh"><div style="min-width:0"><h3>${esc(x.n)}</h3>${x.d ? `<div class="small dim">${esc(x.d)}</div>` : ''}</div><span class="spacer"></span>
-        ${x.dlc ? `<span class="chip ${owned ? '' : 'dim'}" title="${owned ? '' : 'Not ticked as owned in the Codex tab'}">${x.dlc === 'free' ? 'Free update' : 'DLC: ' + esc(x.dlc)}</span>` : ''}
-        <span class="chip ${done === all.length ? 'good' : ''}">${done} / ${all.length}</span></div>
-      <div class="mis-grid">${by[x.id].map((m) => misRow(g, m)).join('')}</div></section>`;
+    const folded = !filtering && misFolded(g, x);
+    const dlcChip = !x.dlc ? '' : x.dlc === 'free' ? 'Free update' : x.dlc === x.n ? 'DLC' : 'DLC: ' + esc(x.dlc);
+    return `<section class="mis-group ${folded ? 'folded' : ''}">
+      <button class="mis-gh" data-action="mis-fold" data-grp="${esc(x.id)}" aria-expanded="${folded ? 'false' : 'true'}" ${filtering ? 'disabled' : ''}>
+        <span class="fold-i">${icon('right', 'sm')}</span>
+        <div style="min-width:0"><h3>${esc(x.n)}</h3>${x.d && (folded || !(all.length === 1 && all[0].desc === x.d)) ? `<div class="small dim">${esc(x.d)}</div>` : ''}</div><span class="spacer"></span>
+        ${dlcChip ? `<span class="chip">${dlcChip}</span>` : ''}
+        <span class="chip ${done === all.length ? 'good' : ''}">${done} / ${all.length}</span></button>
+      ${folded ? '' : `<div class="mis-grid">${by[x.id].map((m) => misRow(g, m)).join('')}</div>`}</section>`;
   }).join('') : `<div class="empty">${icon('search')}<h4>No missions match</h4><p>Clear the search or filters to see everything.</p></div>`;
   const c = $('#misCount'); if (c) c.textContent = `${list.length} shown`;
 }
@@ -210,7 +218,6 @@ function gameCodexTab(g) {
   const locked = g.list.filter((a) => !(m[a.id] && m[a.id].u) && a.pct != null);
   const quick = locked.slice().sort((a, b) => b.pct - a.pct).slice(0, 6);
   const hard = locked.slice().sort((a, b) => a.pct - b.pct).slice(0, 6);
-  const owned = new Set(S().dlcOwned[g.id] || []);
   const showX = S().settings.showExtraDlc;
   const dlcs = (g.dlc || []).filter((d) => showX || !d.x);
   const diCounts = {};
@@ -253,7 +260,7 @@ function gameCodexTab(g) {
     </div>` : ''}
     <div class="panel pad">
       <div class="panel-h"><h3>DLC &amp; expansions</h3><span class="spacer"></span><label class="check small"><input type="checkbox" id="dlcExtra" ${showX ? 'checked' : ''}> Show cosmetic &amp; music</label></div>
-      ${dlcs.length ? `<p class="small dim" style="margin:0 0 6px">Tick what you own. It's only a note for planning runs.</p><div class="dlc-list">${dlcs.map((d) => { const key = d.id || d.n; return `<label class="dlc check"><input type="checkbox" data-dlc="${esc(String(key))}" ${owned.has(String(key)) ? 'checked' : ''}><span>${esc(d.n)}${d.soon ? ' <span class="chip" style="height:18px">Upcoming</span>' : ''}</span><span class="d">${/^\d{4}-/.test(d.d) ? fmtDate(d.d) : esc(d.d || '')}</span></label>`; }).join('')}</div>`
+      ${dlcs.length ? `<div class="dlc-list">${dlcs.map((d) => `<div class="dlc"><span class="dlc-dot"></span><span>${esc(d.n)}${d.soon ? ' <span class="chip" style="height:18px">Upcoming</span>' : ''}</span><span class="d">${/^\d{4}-/.test(d.d) ? fmtDate(d.d) : esc(d.d || '')}</span></div>`).join('')}</div>`
         : `<p class="small dim" style="margin:0">${g.family === 'totalwar' && ['empire', 'napoleon', 'med2'].includes(g.id) ? 'The Definitive Edition includes all of this game\'s DLC.' : g.family !== 'paradox' ? 'This game has no DLC on Steam, or its expansions are already included.' : 'No DLC list available for this game.'}</p>`}
       ${g.dlc && g.dlc.length ? `<p class="tiny dim" style="margin:10px 0 0">From the Steam store, ${fmtDate(DATA.generated)}.</p>` : ''}
     </div>
@@ -286,7 +293,6 @@ function mountGame(g, tab) {
     q.addEventListener('input', debounce(() => { mUI(g.id).q = q.value; renderMisList(g); }, 120));
     $('#misStatus').addEventListener('click', (e) => { const b = e.target.closest('[data-st]'); if (!b) return; mUI(g.id).status = b.dataset.st; $$('#misStatus button').forEach((x) => x.classList.toggle('on', x === b)); renderMisList(g); });
     $$('[data-mf]').forEach((s) => s.addEventListener('change', () => { mUI(g.id)[s.dataset.mf] = s.value; renderMisList(g); }));
-    const own = $('#misOwned'); if (own) own.addEventListener('change', () => { mUI(g.id).owned = own.checked; renderMisList(g); });
     const tb = $('#achToolbar');
     new IntersectionObserver(([e]) => tb.classList.toggle('stuck', !e.isIntersecting && e.boundingClientRect.top < e.rootBounds.top + 40), { root: $('#view'), rootMargin: '-12px 0px 0px 0px' }).observe($('#achSentinel'));
   }
@@ -305,10 +311,6 @@ function mountGame(g, tab) {
   }
   if (tab === 'codex') {
     $('#dlcExtra').addEventListener('change', (e) => { S().settings.showExtraDlc = e.target.checked; Store.touch(); App.render(); });
-    $$('[data-dlc]').forEach((c) => c.addEventListener('change', () => {
-      const set = new Set(S().dlcOwned[g.id] || []); c.checked ? set.add(c.dataset.dlc) : set.delete(c.dataset.dlc);
-      S().dlcOwned[g.id] = [...set]; Store.touch();
-    }));
   }
 }
 function liveGame(g, tab) {
