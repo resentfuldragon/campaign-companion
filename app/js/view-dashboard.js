@@ -108,7 +108,7 @@ function viewDashboard() {
 
   ${rotGames.length ? `<div class="section-t">${icon('check', 'sm')} Your rotation <span style="letter-spacing:0;text-transform:none;font-weight:500">· ${plural(rotGames.length, 'game')} installed · <a href="#/settings" style="color:inherit;text-decoration:underline">edit</a></span></div>
   <div class="rot-strip scroll-x">${rotGames.map(gameCard).join('')}</div>` : ''}
-  ${weeklySection()}
+  ${picksSection()}
 
   <div class="section-t">${icon('trophy', 'sm')} Achievement progress</div>
   <div class="lib-strip scroll-x">

@@ -54,7 +54,7 @@ function viewSettings() {
       <div class="panel-h"><h3>${icon('check', 'sm')} Your rotation</h3><span class="spacer"></span>
         <span class="sub">${S().settings.rotation.filter((x) => GAME[x]).length} ticked</span>
         ${S().settings.rotation.length ? '<button class="btn ghost sm" id="rotClear">Clear</button>' : ''}</div>
-      <p class="small dim" style="margin:0 0 12px">Tick the games you have installed right now. The library can filter to them, and the dashboard and the new-playthrough list show them first. Weekly picks still come from every Paradox game. You can also tick games with the + on each cover in the library.</p>
+      <p class="small dim" style="margin:0 0 12px">Tick the games you have installed right now. The library can filter to them, and the dashboard and the new-playthrough list show them first. Playthrough ideas still come from your whole library. You can also tick games with the + on each cover in the library.</p>
       ${['paradox', 'totalwar', 'wargame', 'strategy', 'sandbox'].map((f) => `<div class="small muted" style="margin:10px 2px 6px">${esc(FAMILY_L[f])}</div>
       <div class="game-toggle-list">${GAMES.filter((g) => g.family === f).map((g) => `<label class="game-toggle"><img src="${g.cover}" alt=""><span style="flex:1;min-width:0" class="ellipsis">${esc(g.title)}</span><span class="check"><input type="checkbox" data-game-rot="${g.id}" ${inRotation(g.id) ? 'checked' : ''}></span></label>`).join('')}</div>`).join('')}
     </div>

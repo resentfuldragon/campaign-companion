@@ -12,6 +12,13 @@ Or by hand: `sudo apt install ./Campaign-Companion-linux-amd64.deb`, or run the 
 
 **Windows 10/11:** `Campaign-Companion-Portable.exe` (single file, no install) or `Campaign-Companion-windows-x64.zip`. The app isn't code-signed, so SmartScreen may warn you: click **More info**, then **Run anyway**.
 
+## What's new in 1.3.0
+
+- **Playthrough ideas** replace the weekly picks: three random ideas from your whole library, with a Shuffle button and a shuffle on each card. The right-hand card is always a Paradox game. Over 700 ideas: hand-written nations, factions and campaigns for every game, plus one for every campaign and historical battle the app tracks. Starting a campaign idea links the playthrough to that campaign.
+- **New games:** March of the Eagles, X4: Foundations, Strategos, Master of Command, Theatre of War: Rearmed, Rule of Iron: Dark Age, Battlefield Commander WWII, Ultimate General (Gettysburg, Civil War, American Revolution), Ultimate Admiral (Age of Sail, Dreadnoughts) and War on the Sea.
+- New library sections: Ultimate General & Admiral, Naval (with Sea Power and Rule the Waves 3) and Space.
+- 84 games, 4,960 achievements and challenges, 660 missions.
+
 ## What's new in 1.2.2
 
 - **Installed tab:** the games in your rotation have their own tab in the library.

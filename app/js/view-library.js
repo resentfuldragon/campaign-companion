@@ -74,11 +74,14 @@ function viewLibrary() {
     ${fam('wargame', 'Wargames · Gates of Hell', 'target', 'goh')}
     ${fam('wargame', 'Wargames · Combat Mission', 'target', 'cm')}
     ${fam('wargame', 'Wargames · Strategic Command', 'target', 'sc')}
+    ${fam('wargame', 'Wargames · Ultimate General & Admiral', 'target', 'ultimate')}
+    ${fam('wargame', 'Wargames · Naval', 'target', 'naval')}
     ${fam('wargame', 'Wargames · More', 'target', 'more')}
     ${fam('strategy', 'Strategy · Civilization', 'globe', 'civ')}
-    ${fam('strategy', 'Strategy · Historical 4X', 'globe', 'hist')}
+    ${fam('strategy', 'Strategy · Historical strategy', 'globe', 'hist')}
     ${fam('sandbox', 'Sandbox · Mount & Blade', 'castle', 'mb')}
     ${fam('sandbox', 'Sandbox · Colony & city builders', 'castle', 'colony')}
+    ${fam('sandbox', 'Sandbox · Space', 'castle', 'space')}
     ${!list.length ? `<div class="empty">${icon('library')}<h4>Nothing to show</h4><p>${inst ? 'Nothing ticked as installed yet. Hover a cover and click its +, or tick games in Settings.' : 'All games in this filter are hidden. Show them again from Settings.'}</p></div>` : ''}
   </div>`;
 }

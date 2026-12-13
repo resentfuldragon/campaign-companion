@@ -47,7 +47,7 @@ function viewRuns() {
         <button class="btn primary" data-action="new-run">${icon('plus', 'sm')} New playthrough</button>
       </div>
     </div>
-    ${S().runs.length ? weeklyStrip() : ''}
+    ${S().runs.length ? picksStrip() : ''}
     ${body}
   </div>`;
 }
@@ -263,7 +263,10 @@ function runModal(existing = null, preset = {}) {
       tags: f.tags.split(',').map((t) => t.trim().replace(/^#/, '')).filter(Boolean), targets: [...targets] };
     let run;
     if (existing) { Object.assign(existing, fields); run = existing; run.auto = false; if (fields.status === 'active' && !run.started) run.started = today(); if (run.status === 'done' && !run.finished) run.finished = today(); syncRunToMission(run); Store.touch(); }
-    else { run = newRun(Object.assign(fields, { started: fields.status === 'active' ? today() : null }, preset.notes ? { notes: preset.notes } : {}, preset.weekly ? { weekly: preset.weekly } : {})); }
+    else {
+      run = newRun(Object.assign(fields, { started: fields.status === 'active' ? today() : null }, preset.notes ? { notes: preset.notes } : {}, preset.weekly ? { weekly: preset.weekly } : {}, preset.pick ? { pick: preset.pick } : {}, preset.mission && fields.game === preset.game ? { mission: preset.mission } : {}));
+      if (run.mission && findMis(GAME[run.game], run.mission) && !linkedRun(run.game, run.mission)) patchM(run.game, run.mission, { pt: run.id });
+    }
     closeModal();
     if (!existing) location.hash = `#/run/${run.id}`; else App.render();
     toast(`${icon('check')} ${existing ? 'Saved' : 'Playthrough created'}`);

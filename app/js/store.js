@@ -7,7 +7,7 @@ const GAMES = DATA.games;
 const GAME = {};
 const FAMILY_L = { paradox: 'Paradox Interactive', totalwar: 'Total War', wargame: 'Wargames', strategy: 'Strategy', sandbox: 'Sandbox' };
 const FAMILY_IC = { paradox: 'crown', totalwar: 'shield', wargame: 'target', strategy: 'globe', sandbox: 'castle' };
-const SERIES_L = { eugen: 'Eugen Systems', cm: 'Combat Mission', goh: 'Gates of Hell', graviteam: 'Graviteam Tactics', sc: 'Strategic Command', civ: 'Civilization', hist: 'Historical 4X', mb: 'Mount & Blade', colony: 'Colony & city builders' };
+const SERIES_L = { eugen: 'Eugen Systems', cm: 'Combat Mission', goh: 'Gates of Hell', graviteam: 'Graviteam Tactics', sc: 'Strategic Command', ultimate: 'Ultimate General & Admiral', naval: 'Naval wargames', civ: 'Civilization', hist: 'Historical strategy', mb: 'Mount & Blade', colony: 'Colony & city builders', space: 'Space sandbox' };
 const MKIND_L = { campaign: 'Campaign', mission: 'Mission', battle: 'Battle', skirmish: 'Skirmish', conquest: 'Conquest', tutorial: 'Tutorial', custom: 'Custom' };
 for (const g of GAMES) {
   g.official = g.official !== false;

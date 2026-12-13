@@ -551,6 +551,59 @@ EU3 = [
         ('American War of Independence', 'The Thirteen Colonies break with Britain.')]),
 ]
 
+# ------------------------------------------------------------------ batch 4
+UGG = [dict(id='battle', n='Battle of Gettysburg', k='battle', sides=['Union', 'Confederacy'], d='1 – 3 July 1863, against nine AI personalities.', items=[
+    ('Battle of Gettysburg', 'The whole three-day battle.')])]
+UGCW = [
+    dict(id='campaign', n='Campaign', k='campaign', sides=['Union', 'Confederacy'], d='50+ battles; the campaign follows your results.', items=[
+        ('Civil War campaign', '1861 – 1865, from small engagements to multi-day battles.')]),
+    dict(id='battles', n='Historical battles', k='battle', d='The major campaign battles, also playable on their own.', items=[
+        'Battle of Aquia Creek', 'Battle of Philippi', '1st Battle of Bull Run', 'Battle of Shiloh', "Battle of Gaines' Mill", 'Battle of Malvern Hill',
+        '2nd Battle of Bull Run', 'Battle of Antietam', 'Battle of Fredericksburg', 'Battle of Stones River', 'Battle of Chancellorsville',
+        'Battle of Gettysburg', 'Battle of Chickamauga', 'Battle of Cold Harbor', 'Battle of Richmond', 'Battle of Washington']),
+]
+UGAR = [dict(id='campaign', n='Campaign', k='campaign', d='Real-time campaign on the map, with battles you can zoom into.', items=[
+    ('American campaign', 'Take the American colonists from rebellion to independence.', {'side': 'Americans'})])]
+UAAS = [
+    dict(id='campaigns', n='Campaigns', k='campaign', d='Story campaigns following famous commanders.', items=[
+        ('British campaign', 'Horatio Nelson, from midshipman in Central America to Trafalgar.', {'side': 'Britain'}),
+        ('American campaign', 'John Paul Jones in the War of Independence and the birth of the US Navy.', {'side': 'United States'})]),
+    dict(id='barbary', n='Barbary War', k='campaign', dlc='Barbary War', d='DLC campaign.', items=[
+        ('Barbary War', 'The war against the Barbary states.', {'side': 'United States'})]),
+]
+UAD = [
+    dict(id='campaign', n='Campaigns by nation', k='campaign', d='1890 to 1940+: design your fleet, win the war at sea and strangle the enemy economy.', items=[
+        'British Empire', 'French Empire', 'German Empire', 'Italian Empire', 'Austro-Hungarian Empire', 'United States', 'Russian Empire', 'Empire of Japan', 'Spanish Empire', 'Chinese Empire']),
+    dict(id='academy', n='Naval Academy', k='tutorial', d='Design a ship or squadron for a set tactical task.', items=[
+        ('Naval Academy scenarios', 'Tick one off for each scenario you pass.', {'c': 63})]),
+]
+WOTS = [dict(id='campaign', n='Campaign', k='campaign', sides=['Allies', 'Japan'], d='The dynamic campaign for the Solomon Islands, 1942.', items=[
+    ('Solomon Islands campaign', 'Protect your transports and win control of the islands.')])]
+STRATEGOS = [
+    dict(id='map', n='Map campaigns', k='campaign', d='Campaigns played on a strategic map.', items=[
+        'First Punic War', 'Greco-Punic War', 'Pyrrhic War', 'Second Macedonian War', 'Greco-Persian War']),
+    dict(id='text', n='Text campaigns', k='campaign', d='Linked battles told through text.', items=[
+        'Battles of Alexander', 'Battles of Hannibal', 'Wars of the Diadochi', 'Roman Civil Wars', 'Battles of Early Rome', 'Peloponnesian War']),
+    dict(id='battles', n='Historical battles', k='battle', d='Set-piece reenactments.', items=[
+        ('Marathon', '490 BC'), ('Issos', '333 BC'), ('Raphia', '217 BC'), ('Trebia', '218 BC'), ('Ilipa', '206 BC'), ('Zama', '202 BC'),
+        ('Magnesia', '190 BC'), ('Bibracte', '58 BC'), ('Carrhae', '53 BC'), ('Adamclisi', '102 AD')]),
+]
+MOC = [
+    dict(id='base', n='Campaigns', k='campaign', d='A real-time campaign across the regions of Europe, one per nation.', items=[
+        'Prussia', 'Austria', 'Russia', 'Great Britain', 'France']),
+    dict(id='hre', n='The Imperial Banner', k='campaign', dlc='The Imperial Banner', items=[('Holy Roman Empire', 'With its own mustering mechanic.')]),
+    dict(id='lion', n='The Lion & Eagle', k='campaign', dlc='The Lion & Eagle', items=[
+        ('Sweden', 'Shape the army through rival military-school reforms.'), ('Polish-Lithuanian Commonwealth', 'Ratify reforms through the Sejm.')]),
+]
+TOWR = [dict(id='games', n='Campaigns by game', k='campaign', d='Every Theatre of War game and expansion, now on one engine.', items=[
+    ('Theatre of War', 'The original game: 1939 – 1945.'), ('LEHR', 'Expansion for Theatre of War.'), ('Liberation Belarus', 'Expansion for Theatre of War.'),
+    ('Africa 1943', 'Theatre of War 2.'), ('Centauro', 'Expansion for Africa 1943.'), ('Kursk 1943', 'Theatre of War 2.'),
+    ('Battle for Caen', 'Expansion for Kursk 1943.'), ('Korea', 'Theatre of War 3.')])]
+BCW2 = [dict(id='campaigns', n='Campaigns', k='campaign', d='Dynamic campaigns: capture regions for reinforcements and keep your armies supplied.', items=[
+    ('Eastern Front', '', {'side': 'Germany'}), ('Eastern Front', '', {'side': 'Soviet Union'}),
+    ('Western Front', 'Includes Normandy Beach and Mortain Hill 314.', {'side': 'United States'}), ('Western Front', 'Includes Normandy Beach and Mortain Hill 314.', {'side': 'Germany'}),
+    ('European campaign', 'All four factions; six maps are inspired by Operation Market Garden.')])]
+
 MISSIONS = {
     'warno': WARNO, 'sd2': SD2, 'wgee': WGEE, 'wgalb': WGALB, 'wgrd': WGRD,
     'cmbn': CMBN, 'cmrt': CMRT, 'cmfi': CMFI, 'cmfb': CMFB, 'cmsf2': CMSF2, 'cmbs': CMBS, 'cmcw': CMCW,
@@ -560,4 +613,5 @@ MISSIONS = {
     'sccwii': SCCWII, 'sccgc': SCCGC, 'sccww1': SCCWW1,
     'gtos': GTOS, 'gtmf': GTMF, 'brokenarrow': BROKENARROW, 'tgwwf': TGWWF, 'gtcw': GTCW, 'rtw3': RTW3,
     'rimworld': RIMWORLD, 'manorlords': MANORLORDS, 'civ4': CIV4, 'uoc2': UOC2, 'dh': DH, 'eu3': EU3,
+    'ugg': UGG, 'ugcw': UGCW, 'ugar': UGAR, 'uaas': UAAS, 'uad': UAD, 'wots': WOTS, 'strategos': STRATEGOS, 'moc': MOC, 'towr': TOWR, 'bcw2': BCW2,
 }

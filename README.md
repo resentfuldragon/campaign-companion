@@ -49,7 +49,7 @@ Download the source (**Code → Download ZIP**) and open `app/index.html` in Edg
 
 ## What's inside
 
-**71 games, 4,405 achievements and challenges, 581 missions**
+**84 games, 4,960 achievements and challenges, 660 missions**
 
 ### Paradox and Total War
 
@@ -77,6 +77,7 @@ Download the source (**Code → Download ZIP**) and open `app/index.html` in Edg
 | Total War: Pharaoh (incl. Dynasties) | 76 Steam achievements |
 | Imperator: Rome | 72 Steam achievements |
 | Stellaris | 226 Steam achievements |
+| March of the Eagles | 10 unofficial challenges (no Steam achievements exist) |
 
 ### Wargames
 
@@ -98,6 +99,13 @@ Wargames (and RimWorld, Manor Lords and Civ IV) get a **Missions** tab: campaign
 | Broken Arrow | 19 campaign missions (11 US, 8 Russian) + the War on Air DLC campaign (6 missions, counter) | 84 |
 | The Great War: Western Front | Campaign for each side, Siege of Paris, 7 Historic Battles | 12 |
 | Grand Tactician: The Civil War | 5 campaign starts and 16 historical battles, each for Union and Confederacy, plus Whiskey & Lemons | — |
+| Ultimate General: Gettysburg / Civil War / American Revolution | 3 / 39 / – Steam achievements; the battle for each side, the Civil War campaign for each side plus 16 historical battles, the American campaign |
+| Ultimate Admiral: Age of Sail / Dreadnoughts | 21 / – Steam achievements; the British (Nelson), American (John Paul Jones) and Barbary War campaigns; a campaign for each of 10 nations plus 63 Naval Academy scenarios |
+| War on the Sea | the Solomon Islands campaign for each side |
+| Strategos | 37 Steam achievements; 5 map campaigns, 6 text campaigns, 10 historical battles |
+| Master of Command | 120 Steam achievements; a campaign for each of its 8 nations |
+| Theatre of War: Rearmed | 146 Steam achievements; the campaigns of all 8 bundled games and expansions |
+| Battlefield Commander WWII | Eastern and Western Front campaigns for each side, plus the European campaign |
 | Unity of Command II (incl. DLC) | 13 campaigns, one tick each, with side and DLC tags | 10 |
 | Rule the Waves 3 | a campaign for each of the 10 navies and each of the 4 start years | — |
 
@@ -117,6 +125,8 @@ Wargames (and RimWorld, Manor Lords and Civ IV) get a **Missions** tab: campaign
 | Manor Lords | 11 Steam achievements + 5 scenarios and 6 maps as missions |
 | Norland | 25 Steam achievements |
 | Going Medieval | 94 Steam achievements |
+| X4: Foundations | 172 Steam achievements |
+| Rule of Iron: Dark Age | 7 Steam achievements |
 
 **Features**
 
@@ -127,7 +137,7 @@ Wargames (and RimWorld, Manor Lords and Civ IV) get a **Missions** tab: campaign
 - **Missions (wargames):** tick off campaigns and battles, filter by side (NATO/PACT, Allies/Axis, Germany/USSR…), content pack or status, and star the ones you're planning. Games whose DLC add campaigns get one collapsible section per DLC (all DLC are assumed owned). Each mission opens a panel with the date, result (decisive victory to decisive defeat), difficulty, the playthrough it was part of and notes. Scenario packs without fixed names use counters. Add your own missions, or paste a whole list in one go (one per line).
 - **Your rotation:** tick the games you have installed right now (the + on each cover, the button on a game page, or Settings). They get their own **Installed** tab in the library, and the dashboard and new-playthrough list show them first.
 - **Campaigns become playthroughs:** tick a campaign as done (a Unity of Command II campaign, a WARNO Army General campaign, an EU3 bookmark…) and it appears under **Finished** on the Playthroughs board with its completion date. Use **I've started this campaign** in a campaign's panel to add it to your current playthroughs; moving that playthrough to Finished ticks the campaign. Single battles and missions don't create playthroughs. Open any playthrough and click **Edit** to set your side or nation, the achievements you're hunting and the ending you're going for (with suggestions per game, such as Unity of Command II's alternative-history branches).
-- **Weekly historical playthroughs:** every Monday the dashboard suggests one historically minded run each for Europa Universalis (III, IV or V) or Imperator: Rome, Victoria (II or 3) and Hearts of Iron (Darkest Hour, III or IV, including First World War starts), picked from a curated list of interesting nations (no backwaters). Each pick has a start date, historical goals and house rules. **Start this playthrough** creates it on your board with the goals in its notes. You can browse past and upcoming weeks, and the same nation won't come back within three weeks.
+- **Playthrough ideas:** three random ideas from your whole library on the dashboard, with a **Shuffle** button (or shuffle a single card). The right-hand card is always a Paradox game. The bank holds over 700 ideas: hand-written nations, factions and campaigns for every game, each with goals and house rules, plus one for every campaign and historical battle the app tracks. **Start this playthrough** creates it on your board with the goals in its notes.
 - **Playthroughs (content tracking):** a drag-and-drop board (Idea, Planned, In progress, On hold, Finished, Abandoned) with:
   - target achievements and missions, plus suggestions: type a nation such as "Byzantium" and it finds every achievement that mentions it
   - an episode log (planned, recorded, edited, scheduled, published, with dates, length and link)
@@ -140,7 +150,7 @@ Wargames (and RimWorld, Manor Lords and Civ IV) get a **Missions** tab: campaign
 | | |
 |---|---|
 | ![Game page](screenshots/game.jpg) | ![Playthrough](screenshots/playthrough.jpg) |
-| ![Wargame missions](screenshots/missions.jpg) | ![Weekly playthroughs](screenshots/weekly.jpg) |
+| ![Wargame missions](screenshots/missions.jpg) | ![Playthrough ideas](screenshots/weekly.jpg) |
 | ![Wargames library](screenshots/wargames.jpg) | ![Library](screenshots/library.jpg) |
 
 ## Your data
@@ -179,14 +189,14 @@ npm run data:refresh   # re-downloads Steam lists, icons, store info and EU5 wik
 npm run data:build     # rebuilds app/data/data.js from tools/raw without going online
 ```
 
-Game metadata, achievement rules, tips and the unofficial challenge lists are in `tools/meta.py`. Wargame mission lists are in `tools/missions.py`. The weekly playthrough pool is in `app/data/weekly.js` (plain JS, no build step). Edit them and run `npm run data:build`.
+Game metadata, achievement rules, tips and the unofficial challenge lists are in `tools/meta.py`. Wargame mission lists are in `tools/missions.py`. Playthrough ideas are in `app/data/weekly.js` (Paradox) and `app/data/picks.js` (everything else), plain JS with no build step. Edit them and run `npm run data:build`.
 
 ## Project layout
 
 ```
 app/            the whole UI: plain HTML, CSS and JS with no framework, runs from file://
   data/data.js  generated catalogue (achievements, missions, rarity, DLC, wiki notes)
-  data/weekly.js curated nations for the weekly historical playthroughs
+  data/weekly.js, data/picks.js  hand-written playthrough ideas
   assets/       achievement icons, cover art, fonts (OFL), app icon
 electron/       desktop shell: file storage, backups, network blocked
 build/          app icons and the Windows icon-embedding hook
