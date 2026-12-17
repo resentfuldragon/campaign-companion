@@ -12,6 +12,12 @@ Or by hand: `sudo apt install ./Campaign-Companion-linux-amd64.deb`, or run the 
 
 **Windows 10/11:** `Campaign-Companion-Portable.exe` (single file, no install) or `Campaign-Companion-windows-x64.zip`. The app isn't code-signed, so SmartScreen may warn you: click **More info**, then **Run anyway**.
 
+## What's new in 1.3.1
+
+- **New games:** Regiments (its nine campaign operations and War Paths) and Victory at Sea: Atlantic (both campaigns for each side, plus every scenario from Arctic Steel, Mare Nostrum and Fire in the Fjords).
+- **Broken Arrow: War on Air** is out: its campaign section and DLC list are updated, and it has its own playthrough idea.
+- 86 games, 4,982 achievements and challenges, 689 missions, 759 playthrough ideas.
+
 ## What's new in 1.3.0
 
 - **Playthrough ideas** replace the weekly picks: three random ideas from your whole library, with a Shuffle button and a shuffle on each card. The right-hand card is always a Paradox game. Over 700 ideas: hand-written nations, factions and campaigns for every game, plus one for every campaign and historical battle the app tracks. Starting a campaign idea links the playthrough to that campaign.

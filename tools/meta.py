@@ -388,6 +388,18 @@ GAMES = [
          starts=['Eastern Front campaign', 'Western Front campaign', 'European campaign'],
          rules=['Battlefield Commander WWII has no Steam achievements, so its campaigns are tracked under Missions, once per side.'],
          tips=['Battles can be played in real time or simulated, which keeps long campaigns moving.']),
+    dict(id='regiments', appid=1109680, family='wargame', series='more', title='Regiments', short='REG', year=2022,
+         dev="Bird's Eye Games", era='1989 (Cold War gone hot)', hue=100,
+         starts=['Campaign operations', 'War Paths (Winds of Change)', 'Skirmish'],
+         rules=['Achievements and operations are tracked separately: Steam achievements in their own tab, the nine campaign operations and War Paths under Missions.',
+                'Every operation has a second achievement for finishing it on Master difficulty.'],
+         tips=['The campaign tells one story from several sides of the Inner German border, so play the operations in order.']),
+    dict(id='vasa', appid=1674830, family='wargame', series='naval', title='Victory at Sea: Atlantic', short='VaS:A', year=2025,
+         dev='Evil Twin Artworks', era='1939 – 1945 (Atlantic, Arctic and Mediterranean)', hue=210, official=False,
+         starts=['Atlantic campaign (Allies or Axis)', 'Single fleet campaign', 'Historical scenarios'],
+         rules=['Victory at Sea: Atlantic has no Steam achievements, so its campaigns and historical scenarios are tracked under Missions.',
+                'The three scenario packs each have their own section.'],
+         tips=['Convoys decide the Atlantic campaign: guard the route from North America to Britain before you go hunting.']),
     dict(id='gtcw', appid=654890, family='wargame', series='more', title='Grand Tactician: The Civil War (1861–1865)', short='GT:CW', year=2021,
          dev='Grand Engineer Corps', era='1861 – 1865', hue=215, official=False,
          starts=['Spring 1861 (pre-war)', 'Summer 1861', 'Spring 1862', 'Spring 1863', 'Spring 1864'],
@@ -523,6 +535,7 @@ GAMES = [
 # Endings, victory types and goals suggested in the playthrough editor ("Ending or goal").
 # Games not listed here get a sensible default for their series in the app.
 ENDINGS = {
+    'vasa': ['Allied victory', 'Axis victory'],
     'ugcw': ['Union victory', 'Confederate victory'],
     'ugg': ['Union victory', 'Confederate victory'],
     'uad': ['Win the naval war', 'Strangle the enemy economy'],

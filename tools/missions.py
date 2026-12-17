@@ -394,7 +394,7 @@ BROKENARROW = [
         ('The Ride of the VDV', 'Take Riga airport with airdropped VDV.'),
         ("Road to Fiddler's Green", 'The US Marine fleet has been found.'),
     ]),
-    dict(id='woa', n='War on Air', k='mission', dlc='War on Air', d='DLC story campaign running alongside the main story. Coming Q4 2026; add the mission names once they are known.', items=[
+    dict(id='woa', n='War on Air', k='mission', dlc='War on Air', d='DLC story campaign, out since 16 December 2026. It runs alongside the main story; your choices shape later missions and the ending.', items=[
         ('War on Air campaign', 'Six interconnected missions leading Russian Guard forces with Lt. Col. Ilya Kotov, on four new maps: Kronstadt, Vyborg, Leningrad Nuclear Power Plant and Tallinn Fortress. Your choices shape later missions and the ending.', {'c': 6}),
     ]),
 ]
@@ -604,6 +604,38 @@ BCW2 = [dict(id='campaigns', n='Campaigns', k='campaign', d='Dynamic campaigns: 
     ('Western Front', 'Includes Normandy Beach and Mortain Hill 314.', {'side': 'United States'}), ('Western Front', 'Includes Normandy Beach and Mortain Hill 314.', {'side': 'Germany'}),
     ('European campaign', 'All four factions; six maps are inspired by Operation Market Garden.')])]
 
+# ------------------------------------------------------------------ batch 5
+REGIMENTS = [
+    dict(id='ops', n='Campaign operations', k='campaign', d='The nine operations of the campaign, each up to several days of fighting.', items=[
+        'Dissonance', 'Reaction', 'Blind Guard', 'Iron Tide', 'Saber Cut', 'Firebird', 'Black Horse Mad Dash', 'Task Force McMains', 'Doctrinal Approach']),
+    dict(id='warpaths', n='Winds of Change', k='campaign', dlc='Winds of Change', d='War Paths: procedurally generated campaigns for one regiment.', items=[
+        ('War Path', 'Lead a regiment through a War Path to the end.'),
+        ('Maximum-length War Path', 'Finish a War Path at its longest length.')]),
+]
+VASA = [
+    dict(id='campaign', n='Campaigns', k='campaign', sides=['Allies', 'Axis'], d='The Atlantic theatre, either as the whole navy or as a single fleet.', items=[
+        ('Atlantic campaign', 'Run the whole war at sea: convoys, territories, espionage and fleet battles.'),
+        ('Single fleet campaign', 'Command one fleet, as in the original Victory at Sea.')]),
+    dict(id='historic', n='Historical scenarios', k='battle', d='The scenarios included with the base game.', items=[
+        ('Base-game historical scenarios', 'Tick one off for each you win.', {'c': 4})]),
+    dict(id='arctic', n='Arctic Steel', k='battle', dlc='Arctic Steel', d='Scenario Pack 1: the Arctic convoy routes.', items=[
+        ('Northern Patrol', 'November 1939: HMS Rawalpindi stumbles on the Scharnhorst and Gneisenau.'),
+        ('Battle of the Barents Sea', 'December 1942: convoy JW 51B against the Admiral Hipper.'),
+        ('Arctic Skirmish', 'December 1943: Belfast, Sheffield and Norfolk intercept the Scharnhorst.'),
+        ('Death of a Giant', 'December 1943: bring down the Scharnhorst off North Cape.')]),
+    dict(id='nostrum', n='Mare Nostrum', k='battle', dlc='Mare Nostrum', d='Scenario Pack 2: the Mediterranean and the Regia Marina.', items=[
+        ('Bombardment of Genoa', 'February 1941: Force H strikes the Italian mainland.'),
+        ('Matapan Prelude 1', '28 March 1941, dawn: British cruisers meet Italian heavy cruisers.'),
+        ('Matapan Prelude 2', '28 March 1941, midday: the Vittorio Veneto joins the battle.'),
+        ('Battle of Cape Matapan', '28 March 1941, night: Cunningham\'s battleships catch the Italian fleet in the dark.'),
+        ('Eagle\'s Strike', 'September 1943: the Italian fleet\'s final sortie. Play either side.')]),
+    dict(id='fjords', n='Fire in the Fjords', k='battle', dlc='Fire in the Fjords', d='Scenario Pack 3: Norway, the Mediterranean and the Bay of Biscay.', items=[
+        ('First Battle of Narvik', '10 April 1940: five British destroyers strike the German flotilla in the fjord.'),
+        ('Second Battle of Narvik', '13 April 1940: HMS Warspite returns to finish the job.'),
+        ('Battle of Cape Passero', '12 October 1940: a night action against an Italian torpedo-boat convoy off Sicily.'),
+        ('Bay of Biscay', '28 December 1943: British cruisers hunt German destroyers under a Focke-Wulf Condor.')]),
+]
+
 MISSIONS = {
     'warno': WARNO, 'sd2': SD2, 'wgee': WGEE, 'wgalb': WGALB, 'wgrd': WGRD,
     'cmbn': CMBN, 'cmrt': CMRT, 'cmfi': CMFI, 'cmfb': CMFB, 'cmsf2': CMSF2, 'cmbs': CMBS, 'cmcw': CMCW,
@@ -614,4 +646,5 @@ MISSIONS = {
     'gtos': GTOS, 'gtmf': GTMF, 'brokenarrow': BROKENARROW, 'tgwwf': TGWWF, 'gtcw': GTCW, 'rtw3': RTW3,
     'rimworld': RIMWORLD, 'manorlords': MANORLORDS, 'civ4': CIV4, 'uoc2': UOC2, 'dh': DH, 'eu3': EU3,
     'ugg': UGG, 'ugcw': UGCW, 'ugar': UGAR, 'uaas': UAAS, 'uad': UAD, 'wots': WOTS, 'strategos': STRATEGOS, 'moc': MOC, 'towr': TOWR, 'bcw2': BCW2,
+    'regiments': REGIMENTS, 'vasa': VASA,
 }

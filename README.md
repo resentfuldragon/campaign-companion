@@ -49,7 +49,7 @@ Download the source (**Code → Download ZIP**) and open `app/index.html` in Edg
 
 ## What's inside
 
-**84 games, 4,960 achievements and challenges, 660 missions**
+**86 games, 4,982 achievements and challenges, 689 missions**
 
 ### Paradox and Total War
 
@@ -97,6 +97,8 @@ Wargames (and RimWorld, Manor Lords and Civ IV) get a **Missions** tab: campaign
 | Graviteam Tactics: Operation Star | 8 base operations (counter) + 7 add-on operations, each tagged with its DLC | 31 |
 | Graviteam Tactics: Mius-Front | 4 base operations (counter) + 30 add-on operations, each tagged with its DLC | 39 |
 | Broken Arrow | 19 campaign missions (11 US, 8 Russian) + the War on Air DLC campaign (6 missions, counter) | 84 |
+| Regiments | the 9 campaign operations, plus War Paths from Winds of Change | 22 |
+| Victory at Sea: Atlantic | the Atlantic and single fleet campaigns for each side, the base historical scenarios, and the 13 scenarios of Arctic Steel, Mare Nostrum and Fire in the Fjords | — |
 | The Great War: Western Front | Campaign for each side, Siege of Paris, 7 Historic Battles | 12 |
 | Grand Tactician: The Civil War | 5 campaign starts and 16 historical battles, each for Union and Confederacy, plus Whiskey & Lemons | — |
 | Ultimate General: Gettysburg / Civil War / American Revolution | 3 / 39 / – Steam achievements; the battle for each side, the Civil War campaign for each side plus 16 historical battles, the American campaign |

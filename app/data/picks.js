@@ -338,6 +338,9 @@ window.PC_PICKS = [
     p: 'Become the Teladi\'s favourite business partner.', goals: ['Reach top rank with the Teladi', 'Build a shipyard', 'Make a billion credits'], rules: ['Never attack a Teladi ship'] },
   { g: 'x4', n: 'Free agent', kw: 'Xenon', start: 'Game start', t: 'The Xenon War', gl: 'Goals',
     p: 'Build a fleet and push the Xenon back.', goals: ['Destroy a Xenon station', 'Retake a Xenon-held sector', 'Command a fleet of 20 warships'], rules: ['Only warships you built yourself'] },
+  { g: 'brokenarrow', n: 'Russian Guard', kw: 'War on Air Russian Guard', start: 'War on Air', t: 'War on Air',
+    p: 'The DLC story campaign: six missions with Lt. Col. Ilya Kotov from Kronstadt and Vyborg to Tallinn Fortress, while a journalist reports from Saint Petersburg.',
+    goals: ['Finish all six missions', 'Earn gold in at least three', 'Note in the journal which choices you made and where they led'], rules: ['No reloading after a defeat'] },
   // ---------------------------------------------------------------- Wargames without named campaigns in the app
   { g: 'cmbo', n: 'US Army', kw: '', start: '1944 – 45', t: 'Across France', p: 'Pick a run of scenarios from Normandy to the Rhine and play them in order.', goals: ['Play five scenarios in historical order', 'Win each with a major victory or better', 'Keep a casualty log in the journal'], rules: ['Iron mode'] },
   { g: 'cmbo', n: 'Wehrmacht', kw: '', start: '1944 – 45', t: 'Fighting Withdrawal', p: 'Play the German side and make the Allies pay for every hedgerow.', goals: ['Play five defensive scenarios', 'Inflict more losses than you take in each', 'Never lose a scenario outright'], rules: ['Iron mode'] },
