@@ -49,7 +49,7 @@ Download the source (**Code → Download ZIP**) and open `app/index.html` in Edg
 
 ## What's inside
 
-**86 games, 4,982 achievements and challenges, 689 missions**
+**93 games, 5,123 achievements and challenges, 792 missions**
 
 ### Paradox and Total War
 
@@ -63,6 +63,8 @@ Download the source (**Code → Download ZIP**) and open `app/index.html` in Edg
 | Europa Universalis V | 87 Steam achievements, plus wiki requirements, notes and difficulty |
 | Victoria 3 | 152 Steam achievements, grouped by DLC |
 | Victoria II | 20 unofficial challenges (no Steam achievements exist) |
+| Shogun: Total War (incl. The Mongol Invasion) | 8 unofficial challenges + the 1530, 1550 and 1580 campaigns and the 1274 Mongol Invasion (each side) as missions |
+| Medieval: Total War (incl. Viking Invasion) | 9 unofficial challenges + the Early, High and Late campaigns and the 793 Viking Invasion as missions |
 | Rome: Total War (2004) | 18 unofficial challenges (no Steam achievements exist) |
 | Total War: Rome Remastered | 192 Steam achievements |
 | Medieval II: Total War | 20 unofficial challenges (no Steam achievements exist) |
@@ -93,9 +95,10 @@ Wargames (and RimWorld, Manor Lords and Civ IV) get a **Missions** tab: campaign
 | Call to Arms – Gates of Hell: Ostfront (incl. DLC) | 95: story missions with date, place and side; skirmish missions; Dynamic Conquest per faction | 414 |
 | Combat Mission (10 titles, from Beyond Overlord to Cold War) | named campaigns plus scenario counters you tick up (e.g. "Scenarios 12 / 40") | — |
 | Sea Power (early access) | 5 campaigns and 27 single missions | — |
-| Strategic Command (8 titles, incl. Classic editions) | campaigns and DLC campaigns (e.g. Empires in Turmoil, Battles for Ypres) | — |
+| Strategic Command (9 titles, incl. Classic editions and the upcoming Korea) | campaigns, free campaigns and DLC campaigns (e.g. Empires in Turmoil, Battles for Ypres, Imperial Twilight) | — |
 | Graviteam Tactics: Operation Star | 8 base operations (counter) + 7 add-on operations, each tagged with its DLC | 31 |
-| Graviteam Tactics: Mius-Front | 4 base operations (counter) + 30 add-on operations, each tagged with its DLC | 39 |
+| Graviteam Tactics: Mius-Front | 4 base operations and the free Stepanovka operations (counters) + 30 add-on operations, each tagged with its DLC | 39 |
+| Graviteam Tactics: Tunisia 1943 | the Sidi Bou Zid operations + Chewy Gooey Pass, Operation Pugilist, El Guettar and Longstop Hill, one tick per side | 43 |
 | Broken Arrow | 19 campaign missions (11 US, 8 Russian) + the War on Air DLC campaign (6 missions, counter) | 84 |
 | Regiments | the 9 campaign operations, plus War Paths from Winds of Change | 22 |
 | Victory at Sea: Atlantic | the Atlantic and single fleet campaigns for each side, the base historical scenarios, and the 13 scenarios of Arctic Steel, Mare Nostrum and Fire in the Fjords | — |
@@ -106,9 +109,11 @@ Wargames (and RimWorld, Manor Lords and Civ IV) get a **Missions** tab: campaign
 | War on the Sea | the Solomon Islands campaign for each side |
 | Strategos | 37 Steam achievements; 5 map campaigns, 6 text campaigns, 10 historical battles |
 | Master of Command | 120 Steam achievements; a campaign for each of its 8 nations |
-| Theatre of War: Rearmed | 146 Steam achievements; the campaigns of all 8 bundled games and expansions |
+| Theatre of War: Rearmed | 146 Steam achievements; all 19 campaigns, grouped by front, with sides and their missions |
 | Battlefield Commander WWII | Eastern and Western Front campaigns for each side, plus the European campaign |
 | Unity of Command II (incl. DLC) | 13 campaigns, one tick each, with side and DLC tags | 10 |
+| Supreme Ruler 2030 (incl. all DLC) | 4 campaigns, sandboxes from 1914 to 2030, the Great War, 1936, Project 2025 and Global Outbreak campaigns and the 1936 historical scenarios | 81 |
+| WarPlan / WarPlan Pacific | the Europe 1939 – 1944 grand campaigns and 12 operational scenarios; the 7 Pacific scenarios from China 1937 to Okinawa | — |
 | Rule the Waves 3 | a campaign for each of the 10 navies and each of the 4 start years | — |
 
 ### Strategy and sandbox

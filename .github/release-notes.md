@@ -12,6 +12,13 @@ Or by hand: `sudo apt install ./Campaign-Companion-linux-amd64.deb`, or run the 
 
 **Windows 10/11:** `Campaign-Companion-Portable.exe` (single file, no install) or `Campaign-Companion-windows-x64.zip`. The app isn't code-signed, so SmartScreen may warn you: click **More info**, then **Run anyway**.
 
+## What's new in 1.3.2
+
+- **New games:** Graviteam Tactics: Tunisia 1943, Supreme Ruler 2030 (with every DLC), WarPlan, WarPlan Pacific, Strategic Command: Korea (announced for early 2027), Shogun: Total War and Medieval: Total War.
+- **Theatre of War: Rearmed** now lists all 19 campaigns, grouped by front, with each campaign's side and missions.
+- **More campaigns** for existing games: the three free Strategic Command: American Civil War campaigns (1870, 1894 Imperial Twilight, 1904 Imperial Sunrise), 1913 The Great Game for Strategic Command: World War I, and the free Stepanovka operations for Mius-Front.
+- 93 games, 5,123 achievements and challenges, 792 missions, over 850 playthrough ideas.
+
 ## What's new in 1.3.1
 
 - **New games:** Regiments (its nine campaign operations and War Paths) and Victory at Sea: Atlantic (both campaigns for each side, plus every scenario from Arctic Steel, Mare Nostrum and Fire in the Fjords).

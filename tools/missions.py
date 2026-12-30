@@ -279,10 +279,15 @@ SCWW1 = [
         ('Messines Ridge: Prelude to Third Ypres', '7 – 14 June 1917'), ('Third Ypres', 'Passchendaele, 31 July – 10 November 1917'),
         ('Fourth Ypres', 'The Battle of the Lys, 7 – 29 April 1918'), ('Fifth Ypres', 'The Advance in Flanders, 23 September – October 1918'),
     ]),
+    dict(id='community', n='Community Pack', k='campaign', d='A community-made campaign that ships with the game.', items=[
+        ('1913 The Great Game', 'A worldwide campaign.')]),
 ]
 SCACW = [
-    dict(id='base', n='Campaigns', k='campaign', d='', items=[
-        '1861 Blue and Gray', '1861 Manassas to Appomattox', '1862 Scott\'s Great Snake', '1862 Trent War', '1863 Lee Rides North', '1864 Make Georgia Howl']),
+    dict(id='base', n='Campaigns', k='campaign', d='The release campaigns, plus three free campaigns added in updates.', items=[
+        '1861 Blue and Gray', '1861 Manassas to Appomattox', '1862 Scott\'s Great Snake', '1862 Trent War', '1863 Lee Rides North', '1864 Make Georgia Howl',
+        ('1870 Franco-Prussian War', 'Free campaign, remastered from Strategic Command 2.'),
+        ('1894 Imperial Twilight', 'Free campaign: the First Sino-Japanese War.'),
+        ('1904 Imperial Sunrise', 'Free campaign: the Russo-Japanese War.')]),
     dict(id='wita', n='Wars in the Americas', k='campaign', dlc='Wars in the Americas', d='', items=[
         '1846 The Conquest of Mexico', '1863 The Eagle and the Empire', '1866 Paraguay Under Siege', '1879 Ghosts of the Pacific', '1898 Remember the Maine']),
     dict(id='coe', n='Concert of Europe', k='campaign', dlc='Concert of Europe', d='', items=[
@@ -335,8 +340,9 @@ GTOS = [
     ('Shield of the Prophet', 'Alternative history of the Soviet invasion of Afghanistan in 1979.'),
 ], 'Cold War add-on')
 GTMF = [
-    dict(id='base', n='Mius-Front', k='campaign', d='The base game: four large-scale operations for the Red Army and Wehrmacht.', items=[
-        ('Base-game operations', 'Tick one off for each of the four base-game operations you finish.', {'c': 4})]),
+    dict(id='base', n='Mius-Front', k='campaign', d='The base game: four large-scale operations for the Red Army and Wehrmacht, plus free Stepanovka operations.', items=[
+        ('Base-game operations', 'Summer 1943 on the Mius river and around the Saur-Mogila tumulus. Tick one off for each of the four operations you finish.', {'c': 4}),
+        ('Stepanovka operations', 'Added in free updates: Stepanovka on 30 July 1943, and two operations at Stepanovka in October 1941.', {'c': 3})]),
 ] + _dlc_sections([
     ('Dawn of Blau', 'Summer 1942, the first days of Operation Blau on the Oskol river. Two operations.', {'c': 2}),
     ('Croatian Legion', 'Summer 1942 on the Oskol: Soviet 13th Tank Corps against the Croatian 369th Infantry Regiment.'),
@@ -595,10 +601,41 @@ MOC = [
     dict(id='lion', n='The Lion & Eagle', k='campaign', dlc='The Lion & Eagle', items=[
         ('Sweden', 'Shape the army through rival military-school reforms.'), ('Polish-Lithuanian Commonwealth', 'Ratify reforms through the Sejm.')]),
 ]
-TOWR = [dict(id='games', n='Campaigns by game', k='campaign', d='Every Theatre of War game and expansion, now on one engine.', items=[
-    ('Theatre of War', 'The original game: 1939 – 1945.'), ('LEHR', 'Expansion for Theatre of War.'), ('Liberation Belarus', 'Expansion for Theatre of War.'),
-    ('Africa 1943', 'Theatre of War 2.'), ('Centauro', 'Expansion for Africa 1943.'), ('Kursk 1943', 'Theatre of War 2.'),
-    ('Battle for Caen', 'Expansion for Kursk 1943.'), ('Korea', 'Theatre of War 3.')])]
+TOWR = [
+    dict(id='whole', n='Whole-war campaigns', k='campaign', d='Long campaigns that follow one army through the war.', items=[
+        ('The Third Reich 1939-1945', 'Missions include Battle of Mokra, Dunkirk, Road to Moscow, Battle of Dubosekovo, Battle of Seliger, Operation Citadel, Battle of Kovel, The Hunter - Villers Bocage, The Mongoose, Escaping the Pocket, Wacht am Rhein, The Last Frontier.', {'side': 'Germany'}),
+        ('The Great Patriotic War', 'Missions include Barbarossa Begins, Surrounded, Moscow is behind us, Heroic Deeds, Lake Seliger, Winter Offense, Strong at Heart, Steel Avalanche, Zhukov’s Advance, Liberation, The Seelow Heights.', {'side': 'Soviet Union'}),
+        ('The Liberation of Europe', 'Missions include Overlord, Death’s Road, Avalanche, Saint Lo, Caen, Luttich, Closing the Pocket, Pursuit, Bulge.', {'side': 'Allies'}),
+    ]),
+    dict(id='early', n='1939 – 1941', k='campaign', d='From the invasion of Poland to the gates of Moscow.', items=[
+        ('Poland 1939', 'Missions include Assault into Poland, Rising Tide, A Desperate Defense.', {}),
+        ('France 1940', 'Missions include Lines of Defense, Confrontation, Covering Fire, The Heart of Resistance, Under Siege.', {}),
+        ('Battle for Moscow', 'Missions include Deed of the Panfilovtsy, Critical Line, Steel Shield, Frontline, Approaches to Moscow, For Motherland, Counter-Offensive, Flank Attack, Chasing Enemy, Standoff.', {'side': 'Soviet Union'}),
+    ]),
+    dict(id='africa', n='North Africa, 1943', k='campaign', d='Tunisia from four sides: Faïd, Sidi Bou Zid, Kasserine and beyond.', items=[
+        ('Flaming Torch', 'Missions include Beyond the Faid Pass, The Battle of Sidi Bou Zid, The Battle of Sbeitla, The Kasserine Pass, On the way to Tebessa.', {'side': 'United States'}),
+        ('The Last Offensive', 'Missions include Beyond the Faid Pass, The Battle of Sidi Bou Zid, The Battle of Sbeitla, The Kasserine Pass, On the Way to Thala, Tebessa.', {'side': 'Germany'}),
+        ('Last Step to Victory', 'Missions include The Kasserine Pass, On the Way to Thala, The Defence of Sidi N’Sir, The Medenine Defensive.', {'side': 'Britain'}),
+        ('Centauro', 'Missions include The road to El Agheila, At Es Sened station, The outskirts of Maknassy, Sirocco above the Kasserine, The Rocks Of El Hamra, Djebel Berda, Diversionary attack, Hill 141.', {'side': 'Italy'}),
+    ]),
+    dict(id='east', n='Eastern Front, 1943 – 44', k='campaign', d='Both sides of the Kursk salient, and the liberation of Belarus.', items=[
+        ('Operation Citadel', 'Missions include Cherkasskoe, southern outskirts, Cherkasskoe, Syrtsev-Dubrova line, A place where Iron Crosses grow, Assault on Syrtsev, To the south of Verkhopenye, Verkhopenye, Novoselovka, Kalinovka.', {'side': 'Germany'}),
+        ('Fiery Salient', 'Missions include Southern outskirts of Cherkasskoe, Cherkasskoe, Syrtsev-Dubrova line, Defense of Syrtsev, Southern outskirts of Verkhopenye, Verkhopenye, Novoselovka, Kalinovka.', {'side': 'Soviet Union'}),
+        ('Liberation of Belarus', 'Missions include Ordezh, Liberation of Vysochany, Rudaki, Simashkovo, Osinovka, Ilyichevka.', {'side': 'Soviet Union'}),
+    ]),
+    dict(id='normandy', n='Normandy, 1944', k='campaign', d='Panzer Lehr in the bocage, and the British battles for Caen.', items=[
+        ('Battle for Normandy', 'Missions include Mousetrap, No way back, Pre-emptive strike, In defense, Firing line, Counter-attack, Steel frenzy, Last battle.', {'side': 'Germany'}),
+        ('Battle for Caen', 'Missions include Operation Epsom, Pressing South, River Crossing, Hill 112, Operation Goodwood, Cagny, Four, Bras.', {'side': 'Britain'}),
+    ]),
+    dict(id='korea', n='Korea, 1950', k='campaign', d='Province-by-province campaigns from Theatre of War 3: Korea.', items=[
+        ('The Leap of the Tiger', 'Take every province of North Korea, Pyongyang included.', {}),
+        ('Counteroffensive', 'Take every province of South Korea, Pusan included.', {}),
+    ]),
+    dict(id='other', n='Other campaigns', k='campaign', d='Short campaigns of three missions each.', items=[
+        ('Strategic Breakthrough', 'Missions include Trapped, Breakthrough, The final battle.', {}),
+        ('Commander of a Stuart', 'Missions include Clean-up operation, Stop the Gap, For The Last Soldier.', {}),
+    ]),
+]
 BCW2 = [dict(id='campaigns', n='Campaigns', k='campaign', d='Dynamic campaigns: capture regions for reinforcements and keep your armies supplied.', items=[
     ('Eastern Front', '', {'side': 'Germany'}), ('Eastern Front', '', {'side': 'Soviet Union'}),
     ('Western Front', 'Includes Normandy Beach and Mortain Hill 314.', {'side': 'United States'}), ('Western Front', 'Includes Normandy Beach and Mortain Hill 314.', {'side': 'Germany'}),
@@ -636,6 +673,90 @@ VASA = [
         ('Bay of Biscay', '28 December 1943: British cruisers hunt German destroyers under a Focke-Wulf Condor.')]),
 ]
 
+# ------------------------------------------------------------------ batch 6
+GTT43 = [
+    dict(id='base', n='Tunisia 1943', k='campaign', d='The base game: the US Army and the Wehrmacht west of the Faïd Pass, February 1943.', items=[
+        ('Sidi Bou Zid', '10th and 21st Panzer Divisions strike Combat Command A of the US 1st Armored Division. Tick off once for each side.', {'c': 2})]),
+] + _dlc_sections([
+    ('Chewy Gooey Pass', '25 November 1942, Chouigui Pass: the US 1st Tank Battalion holds the pass against Major Witzig\'s battle group. Two operations of 4 turns, one for each side.', {'c': 2}),
+    ('Operation Pugilist', '22 – 24 March 1943, Mareth Line: the British 50th Division crosses the flooded Wadi Zigzaou. Two operations of 12 turns, one for each side.', {'c': 2}),
+    ('El Guettar', '23 March 1943: the US 1st Infantry Division and its tank destroyers against the 10th Panzer Division. Two operations of 7 turns, one for each side.', {'c': 2}),
+    ('Longstop Hill', '23 – 28 April 1943, Djebel el Ahmera: the British 78th Division and the Churchills of the North Irish Horse. Two operations of 29 turns, one for each side.', {'c': 2}),
+], 'Add-on operations, in historical order')
+SR2030 = [
+    dict(id='campaigns', n='Campaigns', k='campaign', d='Near-future campaigns with set objectives, each for one nation.', items=[
+        ('Russian Aggression', 'Campaign 1.', {'side': 'Germany'}),
+        ('Restore USSR', 'Campaign 2.', {'side': 'Russia'}),
+        ('Chinese Aggression', 'Campaign 3.', {'side': 'United States'}),
+        ('Chinese Expansion', 'Campaign 4.', {'side': 'China'})]),
+    dict(id='sandbox', n='Sandboxes', k='campaign', d='Play any nation and pick your own victory condition.', items=[
+        ('Modern World', 'Today\'s world, leaders and economies.'), ('World 2030', 'The near future.'),
+        ('Shattered World', '2030 with many countries split apart. Conquer the pieces to reform them.'), ('Global Crisis', '2030.')]),
+    dict(id='gw', n='The Great War Remastered', k='campaign', dlc='The Great War Remastered', d='The First World War on the 2030 engine.', items=[
+        ('Great War campaign', 'Campaign 1.', {'side': 'Germany'}), ('Great War campaign', 'Campaign 2.', {'side': 'Great Britain'}),
+        ('Great War campaign', 'Campaign 3.', {'side': 'Russian Empire'}), ('Great War campaign', 'Campaign 4.', {'side': 'France'}),
+        ('Great War campaign', 'Campaign 5.', {'side': 'Austria-Hungary'}),
+        ('Brinkmanship', 'Alternative-history 1914: Franz Ferdinand becomes emperor, so the war is no longer certain.'),
+        ('Sandbox 1914', 'Any nation, on the eve of the war.'), ('Sandbox 1917', 'Any nation, late in the war.')]),
+    dict(id='ww2', n='1936 Remastered', k='campaign', dlc='1936 Remastered', d='The Second World War era on the 2030 engine.', items=[
+        ('1936 WWII campaign', '', {'side': 'Germany'}), ('1936 WWII campaign', '', {'side': 'Italy'}), ('1936 WWII campaign', '', {'side': 'Japan'}),
+        ('1940 WWII campaign', '', {'side': 'United Kingdom'}),
+        ('Sandbox 1936', 'Any nation.'), ('Sandbox 1940', 'Any nation.'), ('Sandbox 1941', 'Any nation.'), ('Sandbox 1942', 'Any nation.')]),
+    dict(id='ww2-scen', n='1936 Remastered · Historical scenarios', k='campaign', dlc='1936 Remastered', d='Set-piece scenarios for a faster game.', items=[
+        ('Invasion of Poland', '1939.'), ('Winter War', '1939 – 40.'), ('Battle of France', '1940.'), ('Operation Sea Lion', '1940, alternative history.'),
+        ('Greco-Italian War', '1940.'), ('Operation Compass', '1940.'), ('Barbarossa', '1941.'), ('Battle of Gazala', '1942.'), ('Case Blue', '1942.')]),
+    dict(id='p2025', n='Project 2025', k='campaign', dlc='Project 2025', d='Donald Trump\'s second term.', items=[
+        ('Project 2025', 'Starts March 2025: enact the Make America Great Again agenda.', {'side': 'United States'}),
+        ('Sandbox 2025', 'Any nation, from Inauguration Day, 20 January 2025.')]),
+    dict(id='go', n='Global Outbreak', k='campaign', dlc='Global Outbreak', d='Pandemics and a zombie apocalypse: three campaigns, two sandboxes and a scenario.', items=[
+        ('Pandemic', 'A renewed COVID outbreak in 2030.', {'side': 'New Zealand'}),
+        ('Zombie Outbreak', 'The zombie invasion begins in 2020.', {'side': 'Japan'}),
+        ('American Wasteland', '', {'side': 'Canada'}),
+        ('Defense of Ireland', 'Scenario.'),
+        ('Global Pandemic sandbox', 'Any nation.'), ('Zombie Outbreak sandbox', 'Any nation.')]),
+]
+WARPLAN = [
+    dict(id='europe', n='Grand campaigns', k='campaign', d='The war in Europe from the chosen year to the end.', items=[
+        ('Europe 1939', 'The full war.'), ('Europe 1939 Italian Option', ''), ('Europe 1939 Small Fleet', ''),
+        ('Europe 1939 Small Fleet 41 Winter', 'With the historical Russian winter of 1941.'),
+        ('Europe 1940', ''), ('Europe 1941', ''), ('Europe 1942', ''), ('Europe 1943', ''), ('Europe 1944', '')]),
+    dict(id='ops', n='Operational scenarios', k='campaign', d='Shorter scenarios about one theatre or offensive.', items=[
+        ('North Africa', 'The Axis push for Egypt, as the British or the Axis.'),
+        ('Barbarossa', '1941.'), ('Citadel', 'Kursk, 1943.'), ('Husky', 'Sicily, 1943.'), ('Avalanche', 'Salerno, 1943.'),
+        ('Shingle', 'Anzio, 1944.'), ('Operation Bagration 1944', 'The Russian front only, from Europe 1944.'), ('Breakout 1944', 'Normandy.'),
+        ('Olive', 'The Gothic Line, 1944.'), ('Market Garden', '1944.'), ('Ardennes Offensive 1944', ''), ('Final Battles', '1945.')]),
+]
+WARPLANPAC = [
+    dict(id='scen', n='Scenarios', k='campaign', d='From the invasion of China to Okinawa.', items=[
+        ('China 1937', 'The invasion of China, up to the start of the war in Europe. A good introduction to the land war.'),
+        ('Pacific 1941', 'Starts 7 December 1941 with Pearl Harbor and runs the full war.'),
+        ('Pacific 1941 Small Fleet', ''),
+        ('Pacific 1942', 'Starts May 1942, just before the Battle of the Coral Sea, and goes straight to the carrier war.'),
+        ('Solomons 1942', 'Equal sides with different strengths, weaknesses and goals.'),
+        ('Central Pacific 1943', ''),
+        ('Okinawa 1945', 'A short introduction to the land and naval systems.')])]
+SCKOREA = [
+    dict(id='grand', n='Grand campaigns', k='campaign', d='Announced for early 2027.', items=[
+        ('1950 Let Slip the Storm', '95 turns, from the North Korean offensive to the start of the peace talks in July 1951.'),
+        ('1950 Extended Campaign', '282 turns, on to the summer of 1953.'),
+        ('1951 April 1951', 'Starts as the war enters its stalemate phase.')]),
+    dict(id='mini', n='Mini-campaigns', k='campaign', d='Four short campaigns about key offensives. Their names are not out yet.', items=[
+        ('Mini-campaigns', 'Tick one off for each one you finish.', {'c': 4})]),
+]
+SHOGUN1 = [
+    dict(id='sengoku', n='Sengoku campaigns', k='campaign', d='Unite Japan as one of the daimyo clans and become shogun.', items=[
+        ('1530 Early period', ''), ('1550 Middle period', ''), ('1580 Late period', '')]),
+    dict(id='mongol', n='The Mongol Invasion', k='campaign', dlc='The Mongol Invasion', d='Kublai Khan\'s horde lands on Kyushu in 1274.', items=[
+        ('1274 Mongol Invasion', 'Conquer Japan from the Kyushu landings.', {'side': 'Mongols'}),
+        ('1274 Mongol Invasion', 'Drive the invaders back into the sea.', {'side': 'Japanese clans'})]),
+]
+MED1 = [
+    dict(id='grand', n='Grand campaigns', k='campaign', d='Europe, North Africa and the Middle East. Pick the era to start in.', items=[
+        ('1087 Early period', ''), ('1205 High period', ''), ('1321 Late period', '')]),
+    dict(id='vi', n='Viking Invasion', k='campaign', dlc='Viking Invasion', d='A separate map of the British Isles and western Scandinavia.', items=[
+        ('793 Viking Invasion', 'Vikings, Anglo-Saxons and the Celtic kingdoms fight for Britain.')]),
+]
+
 MISSIONS = {
     'warno': WARNO, 'sd2': SD2, 'wgee': WGEE, 'wgalb': WGALB, 'wgrd': WGRD,
     'cmbn': CMBN, 'cmrt': CMRT, 'cmfi': CMFI, 'cmfb': CMFB, 'cmsf2': CMSF2, 'cmbs': CMBS, 'cmcw': CMCW,
@@ -645,6 +766,6 @@ MISSIONS = {
     'sccwii': SCCWII, 'sccgc': SCCGC, 'sccww1': SCCWW1,
     'gtos': GTOS, 'gtmf': GTMF, 'brokenarrow': BROKENARROW, 'tgwwf': TGWWF, 'gtcw': GTCW, 'rtw3': RTW3,
     'rimworld': RIMWORLD, 'manorlords': MANORLORDS, 'civ4': CIV4, 'uoc2': UOC2, 'dh': DH, 'eu3': EU3,
-    'ugg': UGG, 'ugcw': UGCW, 'ugar': UGAR, 'uaas': UAAS, 'uad': UAD, 'wots': WOTS, 'strategos': STRATEGOS, 'moc': MOC, 'towr': TOWR, 'bcw2': BCW2,
+    'ugg': UGG, 'ugcw': UGCW, 'ugar': UGAR, 'uaas': UAAS, 'uad': UAD, 'wots': WOTS, 'strategos': STRATEGOS, 'moc': MOC, 'towr': TOWR, 'gtt43': GTT43, 'sr2030': SR2030, 'warplan': WARPLAN, 'warplanpac': WARPLANPAC, 'sckorea': SCKOREA, 'shogun1': SHOGUN1, 'med1': MED1, 'bcw2': BCW2,
     'regiments': REGIMENTS, 'vasa': VASA,
 }
