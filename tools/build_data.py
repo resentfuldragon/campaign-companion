@@ -67,7 +67,7 @@ def build_missions(gid):
                 desc = ' · '.join(v for v in (x.get('date'), x.get('place'), x.get('faction')) if v)
             sides = [extra['side']] if extra.get('side') else (grp.get('sides') or [None])
             for side in sides:
-                mid = grp['id'] + ':' + slug(name) + ('@' + slug(side) if side else '')
+                mid = grp['id'] + ':' + slug(extra.get('key') or name) + ('@' + slug(side) if side else '')
                 assert mid not in seen, mid
                 seen.add(mid)
                 row = [mid, name, desc, grp['id'], side, extra.get('c')]

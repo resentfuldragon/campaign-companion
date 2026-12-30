@@ -12,6 +12,11 @@ Or by hand: `sudo apt install ./Campaign-Companion-linux-amd64.deb`, or run the 
 
 **Windows 10/11:** `Campaign-Companion-Portable.exe` (single file, no install) or `Campaign-Companion-windows-x64.zip`. The app isn't code-signed, so SmartScreen may warn you: click **More info**, then **Run anyway**.
 
+## What's new in 1.3.3
+
+- **Strategos:** the new Gallic Wars map campaign.
+- **Supreme Ruler 2030:** campaigns and sandboxes now use the game's own names (The Great War, World War II 1936, Pre-WWII World 1936 – all nations and so on), with fuller descriptions. Anything you already ticked stays ticked.
+
 ## What's new in 1.3.2
 
 - **New games:** Graviteam Tactics: Tunisia 1943, Supreme Ruler 2030 (with every DLC), WarPlan, WarPlan Pacific, Strategic Command: Korea (announced for early 2027), Shogun: Total War and Medieval: Total War.

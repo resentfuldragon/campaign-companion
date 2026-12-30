@@ -49,7 +49,7 @@ Download the source (**Code → Download ZIP**) and open `app/index.html` in Edg
 
 ## What's inside
 
-**93 games, 5,123 achievements and challenges, 792 missions**
+**93 games, 5,123 achievements and challenges, 793 missions**
 
 ### Paradox and Total War
 
@@ -107,7 +107,7 @@ Wargames (and RimWorld, Manor Lords and Civ IV) get a **Missions** tab: campaign
 | Ultimate General: Gettysburg / Civil War / American Revolution | 3 / 39 / – Steam achievements; the battle for each side, the Civil War campaign for each side plus 16 historical battles, the American campaign |
 | Ultimate Admiral: Age of Sail / Dreadnoughts | 21 / – Steam achievements; the British (Nelson), American (John Paul Jones) and Barbary War campaigns; a campaign for each of 10 nations plus 63 Naval Academy scenarios |
 | War on the Sea | the Solomon Islands campaign for each side |
-| Strategos | 37 Steam achievements; 5 map campaigns, 6 text campaigns, 10 historical battles |
+| Strategos | 37 Steam achievements; 6 map campaigns (incl. the new Gallic Wars), 6 text campaigns, 10 historical battles |
 | Master of Command | 120 Steam achievements; a campaign for each of its 8 nations |
 | Theatre of War: Rearmed | 146 Steam achievements; all 19 campaigns, grouped by front, with sides and their missions |
 | Battlefield Commander WWII | Eastern and Western Front campaigns for each side, plus the European campaign |

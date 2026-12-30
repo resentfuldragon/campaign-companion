@@ -587,7 +587,8 @@ WOTS = [dict(id='campaign', n='Campaign', k='campaign', sides=['Allies', 'Japan'
     ('Solomon Islands campaign', 'Protect your transports and win control of the islands.')])]
 STRATEGOS = [
     dict(id='map', n='Map campaigns', k='campaign', d='Campaigns played on a strategic map.', items=[
-        'First Punic War', 'Greco-Punic War', 'Pyrrhic War', 'Second Macedonian War', 'Greco-Persian War']),
+        'First Punic War', 'Greco-Punic War', 'Pyrrhic War', 'Second Macedonian War', 'Greco-Persian War',
+        ('Gallic Wars', 'Caesar\'s conquest of Gaul, from 58 BC.')]),
     dict(id='text', n='Text campaigns', k='campaign', d='Linked battles told through text.', items=[
         'Battles of Alexander', 'Battles of Hannibal', 'Wars of the Diadochi', 'Roman Civil Wars', 'Battles of Early Rome', 'Peloponnesian War']),
     dict(id='battles', n='Historical battles', k='battle', d='Set-piece reenactments.', items=[
@@ -690,30 +691,43 @@ SR2030 = [
         ('Chinese Aggression', 'Campaign 3.', {'side': 'United States'}),
         ('Chinese Expansion', 'Campaign 4.', {'side': 'China'})]),
     dict(id='sandbox', n='Sandboxes', k='campaign', d='Play any nation and pick your own victory condition.', items=[
-        ('Modern World', 'Today\'s world, leaders and economies.'), ('World 2030', 'The near future.'),
-        ('Shattered World', '2030 with many countries split apart. Conquer the pieces to reform them.'), ('Global Crisis', '2030.')]),
+        ('Modern World 2023 – all nations', 'Today\'s world, leaders and economies.', {'key': 'Modern World'}),
+        ('World 2030 – all nations', 'The near future.', {'key': 'World 2030'}),
+        ('Shattered World', '2030 with many countries split apart. Conquer the pieces to reform them.'),
+        ('Global Crisis', '2030.')]),
     dict(id='gw', n='The Great War Remastered', k='campaign', dlc='The Great War Remastered', d='The First World War on the 2030 engine.', items=[
-        ('Great War campaign', 'Campaign 1.', {'side': 'Germany'}), ('Great War campaign', 'Campaign 2.', {'side': 'Great Britain'}),
-        ('Great War campaign', 'Campaign 3.', {'side': 'Russian Empire'}), ('Great War campaign', 'Campaign 4.', {'side': 'France'}),
-        ('Great War campaign', 'Campaign 5.', {'side': 'Austria-Hungary'}),
-        ('Brinkmanship', 'Alternative-history 1914: Franz Ferdinand becomes emperor, so the war is no longer certain.'),
-        ('Sandbox 1914', 'Any nation, on the eve of the war.'), ('Sandbox 1917', 'Any nation, late in the war.')]),
+        ('Brinkmanship', 'What if Archduke Franz Ferdinand survived? Alternative-history 1914: he becomes emperor, and the war is no longer certain.'),
+        ('The Great War', 'Campaign 1.', {'side': 'Germany', 'key': 'Great War campaign'}),
+        ('The Great War', 'Campaign 2.', {'side': 'Great Britain', 'key': 'Great War campaign'}),
+        ('The Great War', 'Campaign 3.', {'side': 'Russian Empire', 'key': 'Great War campaign'}),
+        ('The Great War', 'Campaign 4.', {'side': 'France', 'key': 'Great War campaign'}),
+        ('The Great War', 'Campaign 5.', {'side': 'Austria-Hungary', 'key': 'Great War campaign'}),
+        ('The Great War 1914 – all nations', 'Sandbox: any nation, on the eve of the war.', {'key': 'Sandbox 1914'}),
+        ('The Great War 1917 – all nations', 'Sandbox: any nation, late in the war.', {'key': 'Sandbox 1917'})]),
     dict(id='ww2', n='1936 Remastered', k='campaign', dlc='1936 Remastered', d='The Second World War era on the 2030 engine.', items=[
-        ('1936 WWII campaign', '', {'side': 'Germany'}), ('1936 WWII campaign', '', {'side': 'Italy'}), ('1936 WWII campaign', '', {'side': 'Japan'}),
-        ('1940 WWII campaign', '', {'side': 'United Kingdom'}),
-        ('Sandbox 1936', 'Any nation.'), ('Sandbox 1940', 'Any nation.'), ('Sandbox 1941', 'Any nation.'), ('Sandbox 1942', 'Any nation.')]),
+        ('World War II 1936', '', {'side': 'Germany', 'key': '1936 WWII campaign'}),
+        ('World War II 1936', '', {'side': 'Italy', 'key': '1936 WWII campaign'}),
+        ('World War II 1936', '', {'side': 'Japan', 'key': '1936 WWII campaign'}),
+        ('World War II 1940', '', {'side': 'United Kingdom', 'key': '1940 WWII campaign'}),
+        ('Pre-WWII World 1936 – all nations', 'Sandbox: any nation.', {'key': 'Sandbox 1936'}),
+        ('World War II 1940 – all nations', 'Sandbox: any nation.', {'key': 'Sandbox 1940'}),
+        ('World War II 1941 – all nations', 'Sandbox: any nation.', {'key': 'Sandbox 1941'}),
+        ('World War II 1942 – all nations', 'Sandbox: any nation.', {'key': 'Sandbox 1942'})]),
     dict(id='ww2-scen', n='1936 Remastered · Historical scenarios', k='campaign', dlc='1936 Remastered', d='Set-piece scenarios for a faster game.', items=[
-        ('Invasion of Poland', '1939.'), ('Winter War', '1939 – 40.'), ('Battle of France', '1940.'), ('Operation Sea Lion', '1940, alternative history.'),
-        ('Greco-Italian War', '1940.'), ('Operation Compass', '1940.'), ('Barbarossa', '1941.'), ('Battle of Gazala', '1942.'), ('Case Blue', '1942.')]),
+        ('Invasion of Poland', '1939.'), ('Winter War', '1939 – 40: Finland against the Soviet Union.'), ('Battle of France', '1940.'),
+        ('Operation Sea Lion', '1940, alternative history: the German invasion of Britain.'), ('Greco-Italian War', '1940.'),
+        ('Operation Compass', '1940: the British offensive in the Western Desert.'), ('Operation Barbarossa', '1941.', {'key': 'Barbarossa'}),
+        ('Battle of Gazala', '1942.'), ('Case Blue', '1942: the German summer offensive in southern Russia.')]),
     dict(id='p2025', n='Project 2025', k='campaign', dlc='Project 2025', d='Donald Trump\'s second term.', items=[
         ('Project 2025', 'Starts March 2025: enact the Make America Great Again agenda.', {'side': 'United States'}),
-        ('Sandbox 2025', 'Any nation, from Inauguration Day, 20 January 2025.')]),
+        ('Modern World 2025 – all nations', 'Sandbox: any nation, from Inauguration Day, 20 January 2025.', {'key': 'Sandbox 2025'})]),
     dict(id='go', n='Global Outbreak', k='campaign', dlc='Global Outbreak', d='Pandemics and a zombie apocalypse: three campaigns, two sandboxes and a scenario.', items=[
         ('Pandemic', 'A renewed COVID outbreak in 2030.', {'side': 'New Zealand'}),
         ('Zombie Outbreak', 'The zombie invasion begins in 2020.', {'side': 'Japan'}),
-        ('American Wasteland', '', {'side': 'Canada'}),
-        ('Defense of Ireland', 'Scenario.'),
-        ('Global Pandemic sandbox', 'Any nation.'), ('Zombie Outbreak sandbox', 'Any nation.')]),
+        ('American Wasteland', 'Survive the zombie apocalypse.', {'side': 'Canada'}),
+        ('Defense of Ireland', 'Scenario, played as France or Germany.'),
+        ('Global Pandemic – all nations', 'Sandbox: any nation.', {'key': 'Global Pandemic sandbox'}),
+        ('Zombie Outbreak – all nations', 'Sandbox: any nation.', {'key': 'Zombie Outbreak sandbox'})]),
 ]
 WARPLAN = [
     dict(id='europe', n='Grand campaigns', k='campaign', d='The war in Europe from the chosen year to the end.', items=[
