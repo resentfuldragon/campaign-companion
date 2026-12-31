@@ -8,40 +8,68 @@ Every achievement, mission list, icon, rarity figure and wiki note is baked into
 
 ## Install
 
-### Linux (Ubuntu, Debian, Mint, Pop!_OS, Fedora, Arch, …)
+Download the file for your computer, then follow the steps below. Everything the app needs is inside the download: you don't need Node.js, Python or any other tools, and nothing is downloaded during installation or while the app runs.
 
-Paste this into a terminal:
+| Your computer | Download |
+|---|---|
+| **Windows 10 / 11** (64-bit) | [CampaignCompanion-Setup-Windows-x64.exe](https://github.com/resentfuldragon/campaign-companion/releases/latest/download/CampaignCompanion-Setup-Windows-x64.exe) |
+| **Ubuntu, Debian, Linux Mint, Pop!_OS** (64-bit) | [campaign-companion-linux-amd64.deb](https://github.com/resentfuldragon/campaign-companion/releases/latest/download/campaign-companion-linux-amd64.deb) |
+| **Any Linux** (64-bit), no admin password | [CampaignCompanion-Linux-x86_64.AppImage](https://github.com/resentfuldragon/campaign-companion/releases/latest/download/CampaignCompanion-Linux-x86_64.AppImage) or [CampaignCompanion-Linux-x86_64.tar.gz](https://github.com/resentfuldragon/campaign-companion/releases/latest/download/CampaignCompanion-Linux-x86_64.tar.gz) |
+
+These links always point to the newest version. Checksums are in [SHA256SUMS.txt](https://github.com/resentfuldragon/campaign-companion/releases/latest/download/SHA256SUMS.txt); older versions are on the [Releases page](https://github.com/resentfuldragon/campaign-companion/releases).
+
+### Windows
+
+1. Download **CampaignCompanion-Setup-Windows-x64.exe** and open it.
+2. The installer isn't code-signed yet, so Windows SmartScreen may say "Windows protected your PC". Click **More info**, then **Run anyway**.
+3. Choose whether to install for just you (no admin password) or for everyone, pick a folder if you like, and tick or untick **Create a desktop shortcut**.
+4. Click **Install**, then **Finish**. Campaign Companion is in the Start menu (and on your desktop if you ticked it).
+
+To update, run the newest installer over the old one; your progress is kept. To uninstall, go to **Settings → Apps → Installed apps → Campaign Companion → Uninstall**. Your progress stays in `%APPDATA%\Campaign Companion\` until you delete it.
+
+No install wanted? `CampaignCompanion-Portable-Windows-x64.exe` (a single file that keeps its data in a `CampaignCompanionData` folder beside it) and `CampaignCompanion-Windows-x64.zip` are on the [Releases page](https://github.com/resentfuldragon/campaign-companion/releases/latest).
+
+### Ubuntu, Debian, Linux Mint, Pop!_OS
+
+1. Download **campaign-companion-linux-amd64.deb**.
+2. Double-click it and click **Install** (Software / Software Manager / GDebi), or in a terminal:
+   ```bash
+   sudo apt install ./Downloads/campaign-companion-linux-amd64.deb
+   ```
+3. Open **Campaign Companion** from your app menu, or run `campaign-companion`.
+
+To update, install the newer `.deb` the same way. To uninstall: `sudo apt remove campaign-companion`.
+
+### Any other Linux, or without sudo
+
+**AppImage** (one file, runs anywhere):
+
+1. Download **CampaignCompanion-Linux-x86_64.AppImage**.
+2. Right-click it → **Properties** → **Permissions** → tick **Allow executing file as program** (or `chmod +x CampaignCompanion-Linux-x86_64.AppImage`).
+3. Double-click it. AppImages need FUSE 2; if it doesn't open on Ubuntu 24.04, run `sudo apt install libfuse2t64`, or start it with `./CampaignCompanion-Linux-x86_64.AppImage --appimage-extract-and-run`.
+
+An AppImage doesn't add itself to the app menu. For a menu entry without sudo, use the `.tar.gz` instead:
+
+**Portable .tar.gz with a menu entry:**
+
+```bash
+tar xzf CampaignCompanion-Linux-x86_64.tar.gz
+./CampaignCompanion-Linux-x86_64/install.sh
+```
+
+That copies the app to `~/.local/share/campaign-companion` and adds a menu entry and icon (no sudo, nothing downloaded). Remove it with `~/.local/share/campaign-companion/install.sh --uninstall`. You can also just run `./campaign-companion` from the unpacked folder.
+
+On Linux your progress is saved in `~/.config/Campaign Companion/` and is kept when you uninstall.
+
+### One-line Linux install (optional)
+
+If you prefer a terminal command that picks the right package for you (the `.deb` on apt-based systems, a per-user install everywhere else), this downloads it from this repository's latest release:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/resentfuldragon/campaign-companion/main/install.sh | bash
 ```
 
-Then open **Campaign Companion** from your app menu, or run `campaign-companion`.
-
-- On Ubuntu, Debian and other apt-based systems it installs the `.deb` with apt, which asks for your password once and pulls in anything missing.
-- On other distros it installs for your user only (no sudo, no FUSE needed) into `~/.local/share/campaign-companion`, with a menu entry.
-- **Update:** run the same command again.
-- **Uninstall:** `curl -fsSL https://raw.githubusercontent.com/resentfuldragon/campaign-companion/main/install.sh | bash -s -- --uninstall`. Your saved progress is kept.
-- Other options: `--user` (per-user install even on Ubuntu), `--version 1.1.0`, `--file <downloaded .deb or .AppImage>`. Run with `--help` to see them all.
-
-Prefer to do it by hand? Download from [Releases](https://github.com/resentfuldragon/campaign-companion/releases/latest):
-
-```bash
-sudo apt install ./Campaign-Companion-linux-amd64.deb
-```
-
-or run the `Campaign-Companion-linux-x86_64.AppImage` directly (`chmod +x` it first; AppImages need FUSE 2, which is `sudo apt install libfuse2t64` on Ubuntu 24.04).
-
-Progress is saved in `~/.config/Campaign Companion/`.
-
-### Windows 10 / 11
-
-From [Releases](https://github.com/resentfuldragon/campaign-companion/releases/latest):
-
-- **`Campaign-Companion-Portable.exe`**: a single file, nothing to install. Your data is saved in a `CampaignCompanionData` folder next to the .exe.
-- **`Campaign-Companion-windows-x64.zip`**: extract it anywhere and run `Campaign Companion.exe`. Data is saved in `%APPDATA%\Campaign Companion\`.
-
-The app isn't code-signed, so SmartScreen may warn you the first time. Click **More info**, then **Run anyway**.
+Run it again to update; add `-s -- --uninstall` after `bash` to remove the app. It only works while this repository is public; the downloads above don't depend on it.
 
 ### No install at all (any OS)
 
@@ -167,25 +195,25 @@ Wargames (and RimWorld, Manor Lords and Civ IV) get a **Missions** tab: campaign
 
 ## Building from source
 
-Needs Node.js 20 or newer.
+Most people should use the installers above. To build them yourself you need Node.js 20 or newer:
 
 ```bash
 npm install
+npm test                      # quick checks of the app, data and package settings
 npm start                     # run the desktop app in development
-npm run dist:linux            # AppImage + .deb   → dist/
-npm run dist:win              # portable .exe + zip → dist/ (works on Linux too)
-npm run dist:win-installer    # NSIS installer (run this on Windows, or on Linux with Wine)
+npm run dist:linux            # .deb, AppImage and portable .tar.gz → dist/
+npm run dist:win              # Windows installer, portable .exe and .zip → dist/ (on Windows; on Linux it needs Wine)
 ```
 
 ### Publishing a new version
 
-GitHub Actions (`.github/workflows/build.yml`) builds every package (Linux `.deb` and AppImage; Windows installer, portable `.exe` and `.zip`) and attaches them to a GitHub release:
+GitHub Actions (`.github/workflows/build.yml`) runs the tests, builds every package on GitHub's Windows and Linux runners, installs each one and starts the app to check it works, then uninstalls it, and attaches the packages and `SHA256SUMS.txt` to a GitHub release. The file names never include the version, so the `releases/latest/download/...` links above always get the newest build.
 
-1. Bump `"version"` in `package.json`, update `.github/release-notes.md`, commit and push.
-2. On GitHub, open **Actions → build → Run workflow**. It releases that version (tag `v1.2.0` for version 1.2.0) in about 15 minutes.
-   Or push a matching tag instead: `git tag v1.2.0 && git push origin v1.2.0`.
+1. Bump `"version"` in `package.json` (and `npm install --package-lock-only`), update `.github/release-notes.md`, commit and push.
+2. Push a matching tag: `git tag v1.3.4 && git push origin v1.3.4`. Or open **Actions → build → Run workflow** with **publish** ticked, which releases the version in `package.json`.
+3. About 15 minutes later the release is live. Pull requests run the same build and checks without publishing.
 
-The installer always fetches the newest release, so everyone gets the update by re-running the install command.
+The installers aren't code-signed yet. The workflow has a marked spot (in the Windows job) where a signing step goes once there's a certificate.
 
 ### Updating the baked-in data (developer only)
 
@@ -206,7 +234,9 @@ app/            the whole UI: plain HTML, CSS and JS with no framework, runs fro
   data/weekly.js, data/picks.js  hand-written playthrough ideas
   assets/       achievement icons, cover art, fonts (OFL), app icon
 electron/       desktop shell: file storage, backups, network blocked
-build/          app icons and the Windows icon-embedding hook
+build/          app icons, the Windows icon-embedding hook, NSIS installer additions (installer.nsh),
+                Linux portable install script (linux/) and the CI smoke test (ci/)
+tests/          npm test
 tools/          data-refresh scripts and the raw snapshot they build from
 ```
 
@@ -216,4 +246,5 @@ tools/          data-refresh scripts and the raw snapshot they build from
 - Europa Universalis V starting conditions, requirements, notes and difficulty ratings: [Europa Universalis 5 Wiki](https://eu5.paradoxwikis.com/Achievements), CC BY-SA 3.0.
 - Mission lists: the games' Steam store pages and news posts, Steam community guides, and the WARNO, Steel Division, Wargame, Gates of Hell, Grand Tactician, RimWorld and Manor Lords community wikis.
 - Fonts: Plus Jakarta Sans and Outfit (SIL Open Font License).
+- Everything bundled into the installers, with its licence: [THIRD-PARTY-LICENSES.txt](THIRD-PARTY-LICENSES.txt).
 - Not affiliated with Paradox Interactive, Creative Assembly, SEGA, Firaxis, 2K, TaleWorlds, Ludeon Studios, Slavic Magic, Hooded Horse, Graviteam, Steel Balalaika, Petroglyph, Frontier Foundry, Grand Engineer Corps, Naval Warfare Simulations, Kube Games, Foxy Voxel, Long Jaunt, Eugen Systems, Battlefront, Slitherine/Matrix Games, Fury Software, Barbedwire Studios, Digitalmindsoft, Triassic Games, MicroProse or Valve. Game names and art belong to their owners. This is a personal companion tool.

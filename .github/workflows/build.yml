@@ -1,15 +1,23 @@
-# Builds the Linux (.deb, AppImage) and Windows (installer, portable .exe, .zip) packages
-# and attaches them to a GitHub release, which is what install.sh downloads.
+# Tests, builds and smoke-tests the installers, and publishes them to a GitHub release.
+#
+#   Windows: CampaignCompanion-Setup-Windows-x64.exe (installer), CampaignCompanion-Portable-Windows-x64.exe,
+#            CampaignCompanion-Windows-x64.zip
+#   Linux:   campaign-companion-linux-amd64.deb, CampaignCompanion-Linux-x86_64.AppImage,
+#            CampaignCompanion-Linux-x86_64.tar.gz (no-sudo install script inside)
+#   Plus SHA256SUMS.txt.
+#
+# Asset names never contain the version, so this always fetches the newest release:
+#   https://github.com/resentfuldragon/campaign-companion/releases/latest/download/<asset>
 #
 # Publish a release, either way:
-#   - Actions tab -> "build" -> Run workflow (leave "publish" ticked). It releases the version
-#     in package.json (v1.1.0 -> tag v1.1.0), creating the tag and release if they don't exist.
-#   - Or push a tag that matches package.json:  git tag v1.2.0 && git push origin v1.2.0
-# Untick "publish" to only build; the files then appear under the run's artifacts.
+#   - Bump "version" in package.json, commit, then push a matching tag: git tag v1.3.4 && git push origin v1.3.4
+#   - Or Actions -> build -> Run workflow with "publish" ticked: it releases the version in package.json.
+# Pull requests and runs with "publish" unticked only build and test; the files appear under the run's artifacts.
 name: build
 on:
   push:
     tags: ['v*']
+  pull_request:
   workflow_dispatch:
     inputs:
       publish:
@@ -20,18 +28,10 @@ permissions:
   contents: write
 concurrency:
   group: build-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
-  build:
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - os: ubuntu-latest
-            args: --linux AppImage deb
-          - os: windows-latest
-            args: --win nsis portable zip
-    runs-on: ${{ matrix.os }}
+  test:
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -40,32 +40,177 @@ jobs:
           cache: npm
       - name: Check the tag matches package.json
         if: startsWith(github.ref, 'refs/tags/v')
-        shell: bash
         run: |
           v="$(node -p "require('./package.json').version")"
           [ "v$v" = "$GITHUB_REF_NAME" ] || { echo "::error::tag $GITHUB_REF_NAME does not match package.json version $v"; exit 1; }
       - run: npm ci
-      - run: npx electron-builder ${{ matrix.args }} --publish never
+      - run: npm test
+
+  linux:
+    needs: test
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Build .deb, AppImage and portable .tar.gz
+        run: |
+          npx electron-builder --linux AppImage deb dir --x64 --publish never
+          bash build/linux/make-tarball.sh
+          ls -la dist
+      - name: Smoke test (install each package, start the app on a virtual display, remove it)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb imagemagick >/dev/null
+          mkdir -p shots
+
+          echo "::group::.deb"
+          sudo apt-get install -y ./dist/campaign-companion-linux-amd64.deb
+          test -x "/opt/Campaign Companion/campaign-companion"
+          test -f /usr/share/applications/campaign-companion.desktop
+          test -f /usr/share/icons/hicolor/512x512/apps/campaign-companion.png
+          build/ci/smoke-linux.sh campaign-companion shots/deb.png
+          sudo apt-get purge -y campaign-companion
+          if test -e "/opt/Campaign Companion/campaign-companion"; then echo "::error::still installed after purge"; exit 1; fi
+          echo "::endgroup::"
+
+          echo "::group::portable .tar.gz"
+          work="$(mktemp -d)"
+          tar -C "$work" -xzf dist/CampaignCompanion-Linux-x86_64.tar.gz
+          "$work/CampaignCompanion-Linux-x86_64/install.sh"
+          test -f ~/.local/share/applications/campaign-companion.desktop
+          test -f ~/.local/share/icons/hicolor/512x512/apps/campaign-companion.png
+          build/ci/smoke-linux.sh ~/.local/bin/campaign-companion shots/tarball.png
+          ~/.local/share/campaign-companion/install.sh --uninstall
+          if test -e ~/.local/bin/campaign-companion; then echo "::error::launcher left after uninstall"; exit 1; fi
+          echo "::endgroup::"
+
+          echo "::group::AppImage"
+          chmod +x dist/CampaignCompanion-Linux-x86_64.AppImage
+          APPIMAGE_EXTRACT_AND_RUN=1 build/ci/smoke-linux.sh dist/CampaignCompanion-Linux-x86_64.AppImage shots/appimage.png
+          echo "::endgroup::"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: smoke-screenshots-linux
+          path: shots/
+          if-no-files-found: ignore
       - uses: actions/upload-artifact@v4
         with:
-          name: campaign-companion-${{ runner.os }}
+          name: packages-linux
           if-no-files-found: error
           path: |
-            dist/*.exe
-            dist/*.zip
-            dist/*.AppImage
             dist/*.deb
+            dist/*.AppImage
+            dist/*.tar.gz
+
+  windows:
+    needs: test
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Build installer, portable .exe and .zip
+        run: npx electron-builder --win nsis portable zip --x64 --publish never
+
+      # ---------------------------------------------------------------------------------------
+      # CODE SIGNING GOES HERE (not set up yet: there is no certificate).
+      # When there is one, the simplest route is to let electron-builder sign while it builds:
+      #   1. Add repository secrets WIN_CSC_LINK (the .pfx, base64) and WIN_CSC_KEY_PASSWORD.
+      #   2. In package.json set "build.win.signAndEditExecutable": true.
+      #   3. Add to the build step above:
+      #        env:
+      #          CSC_LINK: ${{ secrets.WIN_CSC_LINK }}
+      #          CSC_KEY_PASSWORD: ${{ secrets.WIN_CSC_KEY_PASSWORD }}
+      # For a cloud signing service (Azure Trusted Signing, SSL.com eSigner ...), add its signing
+      # action here instead, signing dist/*.exe, before the smoke test and upload.
+      # ---------------------------------------------------------------------------------------
+
+      - name: Smoke test (silent install, start the app, silent uninstall)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $setup = Resolve-Path 'dist\CampaignCompanion-Setup-Windows-x64.exe'
+          Write-Host "Installing $setup"
+          $p = Start-Process $setup -ArgumentList '/S','/currentuser' -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "installer exit code $($p.ExitCode)" }
+
+          $key = Get-ChildItem 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall' |
+                 Get-ItemProperty | Where-Object { $_.DisplayName -like 'Campaign Companion*' } | Select-Object -First 1
+          if (-not $key) { throw 'no uninstall entry in the registry (Settings > Apps)' }
+          $key | Format-List DisplayName, DisplayVersion, Publisher, UninstallString, DisplayIcon
+          $version = (Get-Content package.json | ConvertFrom-Json).version
+          if ($key.DisplayVersion -ne $version) { throw "registry DisplayVersion $($key.DisplayVersion) != $version" }
+
+          if ($key.UninstallString -notmatch '^"([^"]+)"') { throw "unexpected UninstallString $($key.UninstallString)" }
+          $uninst = $Matches[1]
+          $dir = Split-Path $uninst
+          Write-Host "Installed in $dir"
+          $exe = Join-Path $dir 'Campaign Companion.exe'
+          foreach ($f in @($exe, (Join-Path $dir 'resources\app.asar'), (Join-Path $dir 'THIRD-PARTY-LICENSES.txt'), (Join-Path $dir 'LICENSE.electron.txt'))) {
+            if (-not (Test-Path $f)) { throw "missing $f" }
+          }
+          $startMenu = Join-Path ([Environment]::GetFolderPath('Programs')) 'Campaign Companion.lnk'
+          $desktop = Join-Path ([Environment]::GetFolderPath('Desktop')) 'Campaign Companion.lnk'
+          if (-not (Test-Path $startMenu)) { throw "missing Start menu shortcut $startMenu" }
+          if (-not (Test-Path $desktop)) { throw "missing desktop shortcut $desktop" }
+          Write-Host 'Installed files, uninstall entry and shortcuts are in place.'
+
+          $data = Join-Path $env:APPDATA 'Campaign Companion'
+          if (Test-Path $data) { Remove-Item -Recurse -Force $data }
+          $app = Start-Process $exe -PassThru
+          $ok = $false
+          for ($i = 0; $i -lt 45; $i++) {
+            Start-Sleep -Seconds 1
+            if ($app.HasExited) { throw "the app exited early with code $($app.ExitCode)" }
+            if ($i -ge 10 -and (Test-Path (Join-Path $data 'backups'))) { $ok = $true; break }
+          }
+          if (-not $ok) { throw 'the app did not create its data folder' }
+          Write-Host "The app started (pid $($app.Id)), stayed up and created $data"
+          Get-Process | Where-Object { $_.Path -like "$dir*" } | Stop-Process -Force
+          Start-Sleep -Seconds 3
+
+          Write-Host "Uninstalling with $uninst"
+          Start-Process $uninst -ArgumentList '/S','/currentuser' -Wait
+          for ($i = 0; $i -lt 60 -and (Test-Path $exe); $i++) { Start-Sleep -Seconds 1 }
+          if (Test-Path $exe) { throw 'the app is still there after uninstalling' }
+          $left = Get-ChildItem 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall' |
+                  Get-ItemProperty | Where-Object { $_.DisplayName -like 'Campaign Companion*' }
+          if ($left) { throw 'the uninstall entry is still in the registry' }
+          if ((Test-Path $startMenu) -or (Test-Path $desktop)) { throw 'shortcuts left behind' }
+          Write-Host 'Uninstalled cleanly.'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: packages-windows
+          if-no-files-found: error
+          path: |
+            dist/CampaignCompanion-Setup-Windows-x64.exe
+            dist/CampaignCompanion-Portable-Windows-x64.exe
+            dist/CampaignCompanion-Windows-x64.zip
 
   release:
     if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.publish)
-    needs: build
+    needs: [linux, windows]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
+          pattern: packages-*
           path: dist
           merge-multiple: true
+      - name: Checksums
+        working-directory: dist
+        run: |
+          sha256sum -- * > SHA256SUMS.txt
+          cat SHA256SUMS.txt
       - name: Attach the packages to the release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -74,5 +219,6 @@ jobs:
           echo "Release: $tag"
           ls -la dist
           gh release view "$tag" >/dev/null 2>&1 \
-            || gh release create "$tag" --target "$GITHUB_SHA" --title "Campaign Companion ${tag#v}" --notes-file .github/release-notes.md
+            || gh release create "$tag" --target "$GITHUB_SHA" --title "Campaign Companion ${tag#v}" --notes-file .github/release-notes.md --latest
           gh release upload "$tag" --clobber dist/*
+          echo "Published: $(gh release view "$tag" --json url --jq .url)"

@@ -18,8 +18,8 @@
 set -euo pipefail
 
 REPO="${CC_REPO:-resentfuldragon/campaign-companion}"
-DEB_NAME="Campaign-Companion-linux-amd64.deb"
-APPIMAGE_NAME="Campaign-Companion-linux-x86_64.AppImage"
+DEB_NAME="campaign-companion-linux-amd64.deb"
+APPIMAGE_NAME="CampaignCompanion-Linux-x86_64.AppImage"
 PKG="campaign-companion"
 DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
 APP_DIR="$DATA_HOME/campaign-companion"
