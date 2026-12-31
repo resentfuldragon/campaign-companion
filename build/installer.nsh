@@ -20,35 +20,36 @@
     ${EndIf}
   !macroend
 
+  ; Inserted where electron-builder declares its pages, after the Modern UI is loaded.
   !macro customPageAfterChangeDir
     Page custom ccShortcutPageCreate ccShortcutPageLeave
+
+    Function ccShortcutPageCreate
+      !insertmacro MUI_HEADER_TEXT "Shortcuts" "Choose where Campaign Companion can be started from."
+      nsDialogs::Create 1018
+      Pop $0
+      ${If} $0 == error
+        Abort
+      ${EndIf}
+      ${NSD_CreateLabel} 0 0 100% 24u "A shortcut is always added to the Start menu."
+      Pop $0
+      ${NSD_CreateCheckbox} 0 30u 100% 12u "Create a &desktop shortcut"
+      Pop $ccDesktopCheckbox
+      ${If} $ccDesktopShortcut == "1"
+        ${NSD_Check} $ccDesktopCheckbox
+      ${EndIf}
+      nsDialogs::Show
+    FunctionEnd
+
+    Function ccShortcutPageLeave
+      ${NSD_GetState} $ccDesktopCheckbox $0
+      ${If} $0 == ${BST_CHECKED}
+        StrCpy $ccDesktopShortcut "1"
+      ${Else}
+        StrCpy $ccDesktopShortcut "0"
+      ${EndIf}
+    FunctionEnd
   !macroend
-
-  Function ccShortcutPageCreate
-    !insertmacro MUI_HEADER_TEXT "Shortcuts" "Choose where Campaign Companion can be started from."
-    nsDialogs::Create 1018
-    Pop $0
-    ${If} $0 == error
-      Abort
-    ${EndIf}
-    ${NSD_CreateLabel} 0 0 100% 24u "A shortcut is always added to the Start menu."
-    Pop $0
-    ${NSD_CreateCheckbox} 0 30u 100% 12u "Create a &desktop shortcut"
-    Pop $ccDesktopCheckbox
-    ${If} $ccDesktopShortcut == "1"
-      ${NSD_Check} $ccDesktopCheckbox
-    ${EndIf}
-    nsDialogs::Show
-  FunctionEnd
-
-  Function ccShortcutPageLeave
-    ${NSD_GetState} $ccDesktopCheckbox $0
-    ${If} $0 == ${BST_CHECKED}
-      StrCpy $ccDesktopShortcut "1"
-    ${Else}
-      StrCpy $ccDesktopShortcut "0"
-    ${EndIf}
-  FunctionEnd
 
   !macro customInstall
     ${If} $ccDesktopShortcut == "1"
