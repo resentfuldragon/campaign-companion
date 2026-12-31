@@ -1,7 +1,7 @@
 {
   "name": "campaign-companion",
   "productName": "Campaign Companion",
-  "version": "1.3.3",
+  "version": "1.3.4",
   "description": "Offline achievement, mission and playthrough tracker for Paradox, Total War, wargames, Civilization, Mount & Blade and colony builders",
   "author": "Campaign Companion",
   "license": "UNLICENSED",
@@ -9,9 +9,9 @@
   "main": "electron/main.js",
   "scripts": {
     "start": "electron .",
-    "dist:linux": "electron-builder --linux",
-    "dist:win": "electron-builder --win",
-    "dist:win-installer": "electron-builder --win nsis",
+    "test": "node --test tests/*.test.js",
+    "dist:linux": "electron-builder --linux AppImage deb dir && bash build/linux/make-tarball.sh",
+    "dist:win": "electron-builder --win nsis portable zip",
     "data:refresh": "bash tools/refresh_data.sh",
     "data:build": "python3 tools/build_data.py tools/raw/steam tools/raw/store/store_cache.json tools/raw/eu5_parsed.json app/data/data.js"
   },
@@ -37,16 +37,23 @@
       "category": "Utility",
       "icon": "build/icon.png",
       "synopsis": "Offline achievement and mission tracker for strategy games",
-      "artifactName": "Campaign-Companion-linux-${arch}.${ext}",
+      "artifactName": "CampaignCompanion-Linux-${arch}.${ext}",
       "maintainer": "Campaign Companion <noreply@example.com>",
       "syncDesktopName": true,
       "executableName": "campaign-companion"
     },
     "deb": {
-      "packageName": "campaign-companion"
+      "packageName": "campaign-companion",
+      "artifactName": "campaign-companion-linux-amd64.${ext}"
     },
     "win": {
       "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
         {
           "target": "portable",
           "arch": [
@@ -62,21 +69,35 @@
       ],
       "icon": "build/icon.ico",
       "signAndEditExecutable": false,
-      "artifactName": "Campaign-Companion-windows-x64.${ext}"
+      "artifactName": "CampaignCompanion-Windows-x64.${ext}"
     },
     "nsis": {
       "oneClick": false,
       "perMachine": false,
       "allowToChangeInstallationDirectory": true,
-      "createDesktopShortcut": true,
+      "createDesktopShortcut": false,
+      "createStartMenuShortcut": true,
       "shortcutName": "Campaign Companion",
-      "artifactName": "Campaign-Companion-Setup.${ext}"
+      "uninstallDisplayName": "Campaign Companion",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "include": "build/installer.nsh",
+      "artifactName": "CampaignCompanion-Setup-Windows-x64.${ext}"
     },
     "portable": {
-      "artifactName": "Campaign-Companion-Portable.${ext}"
+      "artifactName": "CampaignCompanion-Portable-Windows-x64.${ext}"
     },
     "publish": null,
-    "afterPack": "build/afterPack.js"
+    "afterPack": "build/afterPack.js",
+    "extraFiles": [
+      {
+        "from": "THIRD-PARTY-LICENSES.txt",
+        "to": "THIRD-PARTY-LICENSES.txt"
+      }
+    ],
+    "appImage": {
+      "artifactName": "CampaignCompanion-Linux-x86_64.${ext}"
+    }
   },
   "devDependencies": {
     "electron": "^45.7.0",

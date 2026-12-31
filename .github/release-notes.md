@@ -1,16 +1,22 @@
-## Install
+## Download
 
-**Linux** (Ubuntu, Debian, Mint, Pop!_OS, Fedora, Arch, …), one command:
+| Your computer | File |
+|---|---|
+| Windows 10 / 11 (64-bit) | **CampaignCompanion-Setup-Windows-x64.exe**: installer with Start menu entry, optional desktop shortcut and an uninstaller in Settings → Apps |
+| Ubuntu, Debian, Linux Mint, Pop!_OS | **campaign-companion-linux-amd64.deb**: `sudo apt install ./campaign-companion-linux-amd64.deb`, or double-click it |
+| Any 64-bit Linux | **CampaignCompanion-Linux-x86_64.AppImage** (single file, `chmod +x` and run) or **CampaignCompanion-Linux-x86_64.tar.gz** (unpack and run `./install.sh` for a menu entry, no sudo) |
 
-```bash
-curl -fsSL https://raw.githubusercontent.com/resentfuldragon/campaign-companion/main/install.sh | bash
-```
+Also here: `CampaignCompanion-Portable-Windows-x64.exe` and `CampaignCompanion-Windows-x64.zip` (no install), and `SHA256SUMS.txt`.
+Everything the app needs is inside each download; nothing is fetched while installing or running.
 
-Run it again to update. Add `bash -s -- --uninstall` instead of `bash` to remove it (your progress is kept).
+The Windows installer isn't code-signed yet, so SmartScreen may warn you: click **More info**, then **Run anyway**.
 
-Or by hand: `sudo apt install ./Campaign-Companion-linux-amd64.deb`, or run the AppImage.
+## What's new in 1.3.4
 
-**Windows 10/11:** `Campaign-Companion-Portable.exe` (single file, no install) or `Campaign-Companion-windows-x64.zip`. The app isn't code-signed, so SmartScreen may warn you: click **More info**, then **Run anyway**.
+- **Proper installers:** a Windows setup wizard (Start menu shortcut, optional desktop shortcut, uninstall from Settings → Apps) and a no-sudo Linux `.tar.gz` with a menu entry, alongside the `.deb` and AppImage.
+- **Download links that don't change:** file names no longer include the version, so `releases/latest/download/<file>` always gets the newest build. (The files were renamed in this release.)
+- Every package is now installed, started and uninstalled automatically on GitHub's Windows and Linux machines before it is published.
+- Third-party licences are listed in `THIRD-PARTY-LICENSES.txt`, shipped next to the app.
 
 ## What's new in 1.3.3
 

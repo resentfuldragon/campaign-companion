@@ -1,0 +1,110 @@
+Campaign Companion: third-party components
+==========================================
+
+This file lists everything from other people that is bundled into the Campaign Companion
+installers and packages (Windows setup .exe, portable .exe and .zip; Linux .deb, AppImage and
+.tar.gz). The app's own code (app/, electron/, build/) is not open source ("UNLICENSED").
+
+The app has no npm runtime dependencies: app.asar holds only the app's own HTML, CSS, JS, data
+and assets. Build tools (electron-builder, resedit, fpm, 7-Zip, mksquashfs) are used to make the
+packages but are not shipped in them.
+
+
+1. Runtime shipped with every package
+-------------------------------------
+
+Electron 45 (the desktop shell)                      MIT
+  https://github.com/electron/electron
+  Full text: LICENSE.electron.txt, next to the app's executable.
+
+Chromium (inside Electron)                           BSD-3-Clause, plus the licences of its
+  https://www.chromium.org                           third-party parts (mostly BSD, MIT,
+                                                     Apache-2.0, ICU/Unicode, zlib, MPL-2.0
+                                                     and LGPL-2.1 for a few libraries).
+  Full texts: LICENSES.chromium.html, next to the app's executable. Some components in that
+  file are offered under a choice of licences that includes the GPL or AGPL; Electron/Chromium
+  use them under the permissive option, which is why closed-source apps (VS Code, Slack,
+  Discord ...) ship Electron.
+
+Node.js (inside Electron)                            MIT (+ its bundled libraries' licences,
+  https://nodejs.org                                 included in LICENSES.chromium.html)
+
+V8 JavaScript engine (inside Electron)               BSD-3-Clause
+
+FFmpeg (libffmpeg.so / ffmpeg.dll)                   LGPL-2.1-or-later
+  https://ffmpeg.org                                 Electron's build has no GPL or
+                                                     patent-encumbered codecs and is a separate
+                                                     shared library, which the LGPL allows in
+                                                     closed-source software. Source:
+                                                     https://github.com/electron/electron/releases
+                                                     (ffmpeg build) and https://ffmpeg.org
+
+SwiftShader (libvk_swiftshader, vk_swiftshader)      Apache-2.0
+ANGLE (libEGL, libGLESv2; Windows)                   BSD-3-Clause
+Vulkan loader (libvulkan.so.1, vulkan-1.dll)         Apache-2.0
+ICU data (icudtl.dat)                                Unicode License v3 (ICU)
+D3DCompiler_47.dll (Windows)                         Microsoft redistributable, shipped by
+                                                     Electron under Microsoft's terms
+
+
+2. Fonts (app/assets/fonts)
+---------------------------
+
+Plus Jakarta Sans                                    SIL Open Font License 1.1
+  Copyright 2020 The Plus Jakarta Sans Project Authors
+  Full text: app/assets/fonts/OFL-PlusJakartaSans.txt (inside app.asar)
+
+Outfit                                               SIL Open Font License 1.1
+  Copyright 2021 The Outfit Project Authors
+  Full text: app/assets/fonts/OFL-Outfit.txt (inside app.asar)
+
+The OFL allows bundling the fonts in commercial software; the fonts themselves may not be
+sold on their own.
+
+
+3. Windows installer only (CampaignCompanion-Setup-Windows-x64.exe)
+-------------------------------------------------------------------
+
+These run only while installing or uninstalling. They are not part of the installed app.
+
+NSIS 3 (Nullsoft Scriptable Install System)          zlib/libpng; bzip2 module: bzip2
+  https://nsis.sourceforge.io                        licence; LZMA module: CPL-1.0
+NSIS plug-ins bundled by electron-builder's NSIS templates:
+  UAC plug-in (Anders Kjersem)                       zlib/libpng
+  StdUtils (LoRd_MuldeR)                             LGPL-2.1 (author's licence; check
+                                                     before selling, see note below)
+  Nsis7z (Igor Pavlov et al., 7-Zip code)            LGPL-2.1 (7-Zip)
+  WinShell, nsProcess, SpiderBanner                  freeware NSIS plug-ins redistributed by
+                                                     electron-builder (MIT) in its
+                                                     nsis-resources bundle; no licence text is
+                                                     embedded in the DLLs
+electron-builder NSIS scripts                        MIT
+  https://github.com/electron-userland/electron-builder
+
+The LGPL-2.1 plug-ins are separate DLLs that the installer unpacks to a temporary folder and
+loads at install time. Using them does not make the app itself LGPL.
+
+
+4. Linux AppImage only (CampaignCompanion-Linux-x86_64.AppImage)
+----------------------------------------------------------------
+
+AppImage type 2 runtime                              MIT
+  https://github.com/AppImage/type2-runtime
+squashfuse (inside the runtime)                      BSD-2-Clause
+The runtime loads the system's libfuse.so.2 (LGPL-2.1) at run time; libfuse is not bundled.
+
+
+5. Data and artwork (not software)
+----------------------------------
+
+These are not code licences, but anyone selling the app should know about them:
+
+- Achievement names, descriptions, icons, cover art and unlock rates come from Steam and belong
+  to each game's publisher. They are used here for identification in a personal companion tool;
+  there is no licence for commercial redistribution.
+- Europa Universalis V requirements, notes and difficulty ratings come from the Europa
+  Universalis 5 Wiki (eu5.paradoxwikis.com) under CC BY-SA 3.0, which requires attribution and
+  that adapted text stays under CC BY-SA.
+- Mission lists were compiled from Steam store pages and news posts, Steam community guides and
+  community wikis (WARNO, Steel Division, Wargame, Gates of Hell, Grand Tactician, RimWorld,
+  Manor Lords), whose text is typically CC BY-SA or CC BY-NC-SA.
