@@ -145,11 +145,14 @@ jobs:
           $key = Get-ChildItem 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall' |
                  Get-ItemProperty | Where-Object { $_.DisplayName -like 'Campaign Companion*' } | Select-Object -First 1
           if (-not $key) { throw 'no uninstall entry in the registry (Settings > Apps)' }
-          $key | Format-List DisplayName, DisplayVersion, Publisher, InstallLocation, UninstallString, DisplayIcon
+          $key | Format-List DisplayName, DisplayVersion, Publisher, UninstallString, DisplayIcon
           $version = (Get-Content package.json | ConvertFrom-Json).version
           if ($key.DisplayVersion -ne $version) { throw "registry DisplayVersion $($key.DisplayVersion) != $version" }
 
-          $dir = $key.InstallLocation
+          if ($key.UninstallString -notmatch '^"([^"]+)"') { throw "unexpected UninstallString $($key.UninstallString)" }
+          $uninst = $Matches[1]
+          $dir = Split-Path $uninst
+          Write-Host "Installed in $dir"
           $exe = Join-Path $dir 'Campaign Companion.exe'
           foreach ($f in @($exe, (Join-Path $dir 'resources\app.asar'), (Join-Path $dir 'THIRD-PARTY-LICENSES.txt'), (Join-Path $dir 'LICENSE.electron.txt'))) {
             if (-not (Test-Path $f)) { throw "missing $f" }
@@ -174,7 +177,6 @@ jobs:
           Get-Process | Where-Object { $_.Path -like "$dir*" } | Stop-Process -Force
           Start-Sleep -Seconds 3
 
-          $uninst = Join-Path $dir 'Uninstall Campaign Companion.exe'
           Write-Host "Uninstalling with $uninst"
           Start-Process $uninst -ArgumentList '/S','/currentuser' -Wait
           for ($i = 0; $i -lt 60 -and (Test-Path $exe); $i++) { Start-Sleep -Seconds 1 }
